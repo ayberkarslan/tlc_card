@@ -1,0 +1,2767 @@
+ARM GAS  /tmp/ccnyvPUC.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"LoRa.c"
+  16              		.text
+  17              	.Ltext0:
+  18              		.cfi_sections	.debug_frame
+  19              		.file 1 "Src/LoRa.c"
+  20              		.section	.text.newLoRa,"ax",%progbits
+  21              		.align	1
+  22              		.global	newLoRa
+  23              		.syntax unified
+  24              		.thumb
+  25              		.thumb_func
+  27              	newLoRa:
+  28              	.LVL0:
+  29              	.LFB134:
+   1:Src/LoRa.c    **** #include "LoRa.h"
+   2:Src/LoRa.c    **** 
+   3:Src/LoRa.c    **** /* ----------------------------------------------------------------------------- *\
+   4:Src/LoRa.c    **** 		name        : newLoRa
+   5:Src/LoRa.c    **** 
+   6:Src/LoRa.c    **** 		description : it's a constructor for LoRa structure that assign default values
+   7:Src/LoRa.c    **** 									and pass created object (LoRa struct instanse)
+   8:Src/LoRa.c    **** 
+   9:Src/LoRa.c    **** 		arguments   : Nothing
+  10:Src/LoRa.c    **** 
+  11:Src/LoRa.c    **** 		returns     : A LoRa object whith these default values:
+  12:Src/LoRa.c    **** 											----------------------------------------
+  13:Src/LoRa.c    **** 										  |   carrier frequency = 433 MHz        |
+  14:Src/LoRa.c    **** 										  |    spreading factor = 7				       |
+  15:Src/LoRa.c    **** 											|           bandwidth = 125 KHz        |
+  16:Src/LoRa.c    **** 											| 		    coding rate = 4/5            |
+  17:Src/LoRa.c    **** 											----------------------------------------
+  18:Src/LoRa.c    **** \* ----------------------------------------------------------------------------- */
+  19:Src/LoRa.c    **** LoRa newLoRa(){
+  30              		.loc 1 19 15 view -0
+  31              		.cfi_startproc
+  32              		@ args = 0, pretend = 0, frame = 0
+  33              		@ frame_needed = 0, uses_anonymous_args = 0
+  34              		@ link register save eliminated.
+  20:Src/LoRa.c    **** 	LoRa new_LoRa;
+  35              		.loc 1 20 2 view .LVU1
+  21:Src/LoRa.c    **** 
+  22:Src/LoRa.c    **** 	new_LoRa.frequency             = 433       ;
+  36              		.loc 1 22 2 view .LVU2
+ARM GAS  /tmp/ccnyvPUC.s 			page 2
+
+
+  37              		.loc 1 22 33 is_stmt 0 view .LVU3
+  38 0000 40F2B112 		movw	r2, #433
+  39 0004 0262     		str	r2, [r0, #32]
+  23:Src/LoRa.c    **** 	new_LoRa.spredingFactor        = SF_7      ;
+  40              		.loc 1 23 2 is_stmt 1 view .LVU4
+  41              		.loc 1 23 33 is_stmt 0 view .LVU5
+  42 0006 0722     		movs	r2, #7
+  43 0008 80F82420 		strb	r2, [r0, #36]
+  24:Src/LoRa.c    **** 	new_LoRa.bandWidth			   = BW_125KHz ;
+  44              		.loc 1 24 2 is_stmt 1 view .LVU6
+  45              		.loc 1 24 26 is_stmt 0 view .LVU7
+  46 000c 80F82520 		strb	r2, [r0, #37]
+  25:Src/LoRa.c    **** 	new_LoRa.crcRate               = CR_4_5    ;
+  47              		.loc 1 25 2 is_stmt 1 view .LVU8
+  48              		.loc 1 25 33 is_stmt 0 view .LVU9
+  49 0010 0122     		movs	r2, #1
+  50 0012 80F82620 		strb	r2, [r0, #38]
+  26:Src/LoRa.c    **** 	new_LoRa.power				   = POWER_20db;
+  51              		.loc 1 26 2 is_stmt 1 view .LVU10
+  52              		.loc 1 26 23 is_stmt 0 view .LVU11
+  53 0016 FF22     		movs	r2, #255
+  54 0018 80F82A20 		strb	r2, [r0, #42]
+  27:Src/LoRa.c    **** 	new_LoRa.overCurrentProtection = 100       ;
+  55              		.loc 1 27 2 is_stmt 1 view .LVU12
+  56              		.loc 1 27 33 is_stmt 0 view .LVU13
+  57 001c 6422     		movs	r2, #100
+  58 001e 80F82B20 		strb	r2, [r0, #43]
+  28:Src/LoRa.c    **** 	new_LoRa.preamble			   = 8         ;
+  59              		.loc 1 28 2 is_stmt 1 view .LVU14
+  60              		.loc 1 28 25 is_stmt 0 view .LVU15
+  61 0022 0822     		movs	r2, #8
+  62 0024 0285     		strh	r2, [r0, #40]	@ movhi
+  29:Src/LoRa.c    **** 
+  30:Src/LoRa.c    **** 	return new_LoRa;
+  63              		.loc 1 30 2 is_stmt 1 view .LVU16
+  31:Src/LoRa.c    **** }
+  64              		.loc 1 31 1 is_stmt 0 view .LVU17
+  65 0026 7047     		bx	lr
+  66              		.cfi_endproc
+  67              	.LFE134:
+  69              		.section	.text.LoRa_reset,"ax",%progbits
+  70              		.align	1
+  71              		.global	LoRa_reset
+  72              		.syntax unified
+  73              		.thumb
+  74              		.thumb_func
+  76              	LoRa_reset:
+  77              	.LVL1:
+  78              	.LFB135:
+  32:Src/LoRa.c    **** /* ----------------------------------------------------------------------------- *\
+  33:Src/LoRa.c    **** 		name        : LoRa_reset
+  34:Src/LoRa.c    **** 
+  35:Src/LoRa.c    **** 		description : reset module
+  36:Src/LoRa.c    **** 
+  37:Src/LoRa.c    **** 		arguments   :
+  38:Src/LoRa.c    **** 			LoRa* LoRa --> LoRa object handler
+  39:Src/LoRa.c    **** 
+ARM GAS  /tmp/ccnyvPUC.s 			page 3
+
+
+  40:Src/LoRa.c    **** 		returns     : Nothing
+  41:Src/LoRa.c    **** \* ----------------------------------------------------------------------------- */
+  42:Src/LoRa.c    **** void LoRa_reset(LoRa* _LoRa){
+  79              		.loc 1 42 29 is_stmt 1 view -0
+  80              		.cfi_startproc
+  81              		@ args = 0, pretend = 0, frame = 0
+  82              		@ frame_needed = 0, uses_anonymous_args = 0
+  83              		.loc 1 42 29 is_stmt 0 view .LVU19
+  84 0000 10B5     		push	{r4, lr}
+  85              	.LCFI0:
+  86              		.cfi_def_cfa_offset 8
+  87              		.cfi_offset 4, -8
+  88              		.cfi_offset 14, -4
+  89 0002 0446     		mov	r4, r0
+  43:Src/LoRa.c    **** 	HAL_GPIO_WritePin(_LoRa->reset_port, _LoRa->reset_pin, GPIO_PIN_RESET);
+  90              		.loc 1 43 2 is_stmt 1 view .LVU20
+  91 0004 0022     		movs	r2, #0
+  92 0006 8189     		ldrh	r1, [r0, #12]
+  93 0008 8068     		ldr	r0, [r0, #8]
+  94              	.LVL2:
+  95              		.loc 1 43 2 is_stmt 0 view .LVU21
+  96 000a FFF7FEFF 		bl	HAL_GPIO_WritePin
+  97              	.LVL3:
+  44:Src/LoRa.c    **** 	HAL_Delay(1);
+  98              		.loc 1 44 2 is_stmt 1 view .LVU22
+  99 000e 0120     		movs	r0, #1
+ 100 0010 FFF7FEFF 		bl	HAL_Delay
+ 101              	.LVL4:
+  45:Src/LoRa.c    **** 	HAL_GPIO_WritePin(_LoRa->reset_port, _LoRa->reset_pin, GPIO_PIN_SET);
+ 102              		.loc 1 45 2 view .LVU23
+ 103 0014 0122     		movs	r2, #1
+ 104 0016 A189     		ldrh	r1, [r4, #12]
+ 105 0018 A068     		ldr	r0, [r4, #8]
+ 106 001a FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 107              	.LVL5:
+  46:Src/LoRa.c    **** 	HAL_Delay(100);
+ 108              		.loc 1 46 2 view .LVU24
+ 109 001e 6420     		movs	r0, #100
+ 110 0020 FFF7FEFF 		bl	HAL_Delay
+ 111              	.LVL6:
+  47:Src/LoRa.c    **** }
+ 112              		.loc 1 47 1 is_stmt 0 view .LVU25
+ 113 0024 10BD     		pop	{r4, pc}
+ 114              		.loc 1 47 1 view .LVU26
+ 115              		.cfi_endproc
+ 116              	.LFE135:
+ 118              		.section	.text.LoRa_readReg,"ax",%progbits
+ 119              		.align	1
+ 120              		.global	LoRa_readReg
+ 121              		.syntax unified
+ 122              		.thumb
+ 123              		.thumb_func
+ 125              	LoRa_readReg:
+ 126              	.LVL7:
+ 127              	.LFB137:
+  48:Src/LoRa.c    **** 
+  49:Src/LoRa.c    **** /* ----------------------------------------------------------------------------- *\
+ARM GAS  /tmp/ccnyvPUC.s 			page 4
+
+
+  50:Src/LoRa.c    **** 		name        : LoRa_gotoMode
+  51:Src/LoRa.c    **** 
+  52:Src/LoRa.c    **** 		description : set LoRa Op mode
+  53:Src/LoRa.c    **** 
+  54:Src/LoRa.c    **** 		arguments   :
+  55:Src/LoRa.c    **** 			LoRa* LoRa    --> LoRa object handler
+  56:Src/LoRa.c    **** 			mode	        --> select from defined modes
+  57:Src/LoRa.c    **** 
+  58:Src/LoRa.c    **** 		returns     : Nothing
+  59:Src/LoRa.c    **** \* ----------------------------------------------------------------------------- */
+  60:Src/LoRa.c    **** void LoRa_gotoMode(LoRa* _LoRa, int mode){
+  61:Src/LoRa.c    **** 	uint8_t    read;
+  62:Src/LoRa.c    **** 	uint8_t    data;
+  63:Src/LoRa.c    **** 
+  64:Src/LoRa.c    **** 	read = LoRa_read(_LoRa, RegOpMode);
+  65:Src/LoRa.c    **** 	data = read;
+  66:Src/LoRa.c    **** 
+  67:Src/LoRa.c    **** 	if(mode == SLEEP_MODE){
+  68:Src/LoRa.c    **** 		data = (read & 0xF8) | 0x00;
+  69:Src/LoRa.c    **** 		_LoRa->current_mode = SLEEP_MODE;
+  70:Src/LoRa.c    **** 	}else if (mode == STNBY_MODE){
+  71:Src/LoRa.c    **** 		data = (read & 0xF8) | 0x01;
+  72:Src/LoRa.c    **** 		_LoRa->current_mode = STNBY_MODE;
+  73:Src/LoRa.c    **** 	}else if (mode == TRANSMIT_MODE){
+  74:Src/LoRa.c    **** 		data = (read & 0xF8) | 0x03;
+  75:Src/LoRa.c    **** 		_LoRa->current_mode = TRANSMIT_MODE;
+  76:Src/LoRa.c    **** 	}else if (mode == RXCONTIN_MODE){
+  77:Src/LoRa.c    **** 		data = (read & 0xF8) | 0x05;
+  78:Src/LoRa.c    **** 		_LoRa->current_mode = RXCONTIN_MODE;
+  79:Src/LoRa.c    **** 	}else if (mode == RXSINGLE_MODE){
+  80:Src/LoRa.c    **** 		data = (read & 0xF8) | 0x06;
+  81:Src/LoRa.c    **** 		_LoRa->current_mode = RXSINGLE_MODE;
+  82:Src/LoRa.c    **** 	}
+  83:Src/LoRa.c    **** 
+  84:Src/LoRa.c    **** 	LoRa_write(_LoRa, RegOpMode, data);
+  85:Src/LoRa.c    **** 	//HAL_Delay(10);
+  86:Src/LoRa.c    **** }
+  87:Src/LoRa.c    **** 
+  88:Src/LoRa.c    **** 
+  89:Src/LoRa.c    **** /* ----------------------------------------------------------------------------- *\
+  90:Src/LoRa.c    **** 		name        : LoRa_readReg
+  91:Src/LoRa.c    **** 
+  92:Src/LoRa.c    **** 		description : read a register(s) by an address and a length,
+  93:Src/LoRa.c    **** 									then store value(s) at outpur array.
+  94:Src/LoRa.c    **** 		arguments   :
+  95:Src/LoRa.c    **** 			LoRa* LoRa        --> LoRa object handler
+  96:Src/LoRa.c    **** 			uint8_t* address  -->	pointer to the beginning of address array
+  97:Src/LoRa.c    **** 			uint16_t r_length -->	detemines number of addresse bytes that
+  98:Src/LoRa.c    **** 														you want to send
+  99:Src/LoRa.c    **** 			uint8_t* output		--> pointer to the beginning of output array
+ 100:Src/LoRa.c    **** 			uint16_t w_length	--> detemines number of bytes that you want to read
+ 101:Src/LoRa.c    **** 
+ 102:Src/LoRa.c    **** 		returns     : Nothing
+ 103:Src/LoRa.c    **** \* ----------------------------------------------------------------------------- */
+ 104:Src/LoRa.c    **** void LoRa_readReg(LoRa* _LoRa, uint8_t* address, uint16_t r_length, uint8_t* output, uint16_t w_len
+ 128              		.loc 1 104 104 is_stmt 1 view -0
+ 129              		.cfi_startproc
+ARM GAS  /tmp/ccnyvPUC.s 			page 5
+
+
+ 130              		@ args = 4, pretend = 0, frame = 0
+ 131              		@ frame_needed = 0, uses_anonymous_args = 0
+ 132              		.loc 1 104 104 is_stmt 0 view .LVU28
+ 133 0000 F8B5     		push	{r3, r4, r5, r6, r7, lr}
+ 134              	.LCFI1:
+ 135              		.cfi_def_cfa_offset 24
+ 136              		.cfi_offset 3, -24
+ 137              		.cfi_offset 4, -20
+ 138              		.cfi_offset 5, -16
+ 139              		.cfi_offset 6, -12
+ 140              		.cfi_offset 7, -8
+ 141              		.cfi_offset 14, -4
+ 142 0002 0446     		mov	r4, r0
+ 143 0004 0E46     		mov	r6, r1
+ 144 0006 1546     		mov	r5, r2
+ 145 0008 1F46     		mov	r7, r3
+ 105:Src/LoRa.c    **** 	HAL_GPIO_WritePin(_LoRa->CS_port, _LoRa->CS_pin, GPIO_PIN_RESET);
+ 146              		.loc 1 105 2 is_stmt 1 view .LVU29
+ 147 000a 0022     		movs	r2, #0
+ 148              	.LVL8:
+ 149              		.loc 1 105 2 is_stmt 0 view .LVU30
+ 150 000c 8188     		ldrh	r1, [r0, #4]
+ 151              	.LVL9:
+ 152              		.loc 1 105 2 view .LVU31
+ 153 000e 0068     		ldr	r0, [r0]
+ 154              	.LVL10:
+ 155              		.loc 1 105 2 view .LVU32
+ 156 0010 FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 157              	.LVL11:
+ 106:Src/LoRa.c    **** 	HAL_SPI_Transmit(_LoRa->hSPIx, address, r_length, TRANSMIT_TIMEOUT);
+ 158              		.loc 1 106 2 is_stmt 1 view .LVU33
+ 159 0014 4FF4FA63 		mov	r3, #2000
+ 160 0018 2A46     		mov	r2, r5
+ 161 001a 3146     		mov	r1, r6
+ 162 001c A069     		ldr	r0, [r4, #24]
+ 163 001e FFF7FEFF 		bl	HAL_SPI_Transmit
+ 164              	.LVL12:
+ 107:Src/LoRa.c    **** 	while (HAL_SPI_GetState(_LoRa->hSPIx) != HAL_SPI_STATE_READY)
+ 165              		.loc 1 107 2 view .LVU34
+ 166              	.L5:
+ 167              		.loc 1 107 40 discriminator 1 view .LVU35
+ 168              		.loc 1 107 9 is_stmt 0 discriminator 1 view .LVU36
+ 169 0022 A069     		ldr	r0, [r4, #24]
+ 170 0024 FFF7FEFF 		bl	HAL_SPI_GetState
+ 171              	.LVL13:
+ 172              		.loc 1 107 40 discriminator 2 view .LVU37
+ 173 0028 0128     		cmp	r0, #1
+ 174 002a FAD1     		bne	.L5
+ 108:Src/LoRa.c    **** 		;
+ 109:Src/LoRa.c    **** 	HAL_SPI_Receive(_LoRa->hSPIx, output, w_length, RECEIVE_TIMEOUT);
+ 175              		.loc 1 109 2 is_stmt 1 view .LVU38
+ 176 002c 4FF4FA63 		mov	r3, #2000
+ 177 0030 BDF81820 		ldrh	r2, [sp, #24]
+ 178 0034 3946     		mov	r1, r7
+ 179 0036 A069     		ldr	r0, [r4, #24]
+ 180 0038 FFF7FEFF 		bl	HAL_SPI_Receive
+ 181              	.LVL14:
+ARM GAS  /tmp/ccnyvPUC.s 			page 6
+
+
+ 110:Src/LoRa.c    **** 	while (HAL_SPI_GetState(_LoRa->hSPIx) != HAL_SPI_STATE_READY)
+ 182              		.loc 1 110 2 view .LVU39
+ 183              	.L6:
+ 184              		.loc 1 110 40 discriminator 1 view .LVU40
+ 185              		.loc 1 110 9 is_stmt 0 discriminator 1 view .LVU41
+ 186 003c A069     		ldr	r0, [r4, #24]
+ 187 003e FFF7FEFF 		bl	HAL_SPI_GetState
+ 188              	.LVL15:
+ 189              		.loc 1 110 40 discriminator 2 view .LVU42
+ 190 0042 0128     		cmp	r0, #1
+ 191 0044 FAD1     		bne	.L6
+ 111:Src/LoRa.c    **** 		;
+ 112:Src/LoRa.c    **** 	HAL_GPIO_WritePin(_LoRa->CS_port, _LoRa->CS_pin, GPIO_PIN_SET);
+ 192              		.loc 1 112 2 is_stmt 1 view .LVU43
+ 193 0046 0122     		movs	r2, #1
+ 194 0048 A188     		ldrh	r1, [r4, #4]
+ 195 004a 2068     		ldr	r0, [r4]
+ 196 004c FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 197              	.LVL16:
+ 113:Src/LoRa.c    **** }
+ 198              		.loc 1 113 1 is_stmt 0 view .LVU44
+ 199 0050 F8BD     		pop	{r3, r4, r5, r6, r7, pc}
+ 200              		.loc 1 113 1 view .LVU45
+ 201              		.cfi_endproc
+ 202              	.LFE137:
+ 204              		.section	.text.LoRa_writeReg,"ax",%progbits
+ 205              		.align	1
+ 206              		.global	LoRa_writeReg
+ 207              		.syntax unified
+ 208              		.thumb
+ 209              		.thumb_func
+ 211              	LoRa_writeReg:
+ 212              	.LVL17:
+ 213              	.LFB138:
+ 114:Src/LoRa.c    **** 
+ 115:Src/LoRa.c    **** /* ----------------------------------------------------------------------------- *\
+ 116:Src/LoRa.c    **** 		name        : LoRa_writeReg
+ 117:Src/LoRa.c    **** 
+ 118:Src/LoRa.c    **** 		description : write a value(s) in a register(s) by an address
+ 119:Src/LoRa.c    **** 
+ 120:Src/LoRa.c    **** 		arguments   :
+ 121:Src/LoRa.c    **** 			LoRa* LoRa        --> LoRa object handler
+ 122:Src/LoRa.c    **** 			uint8_t* address  -->	pointer to the beginning of address array
+ 123:Src/LoRa.c    **** 			uint16_t r_length -->	detemines number of addresse bytes that
+ 124:Src/LoRa.c    **** 														you want to send
+ 125:Src/LoRa.c    **** 			uint8_t* output		--> pointer to the beginning of values array
+ 126:Src/LoRa.c    **** 			uint16_t w_length	--> detemines number of bytes that you want to send
+ 127:Src/LoRa.c    **** 
+ 128:Src/LoRa.c    **** 		returns     : Nothing
+ 129:Src/LoRa.c    **** \* ----------------------------------------------------------------------------- */
+ 130:Src/LoRa.c    **** void LoRa_writeReg(LoRa* _LoRa, uint8_t* address, uint16_t r_length, uint8_t* values, uint16_t w_le
+ 214              		.loc 1 130 105 is_stmt 1 view -0
+ 215              		.cfi_startproc
+ 216              		@ args = 4, pretend = 0, frame = 0
+ 217              		@ frame_needed = 0, uses_anonymous_args = 0
+ 218              		.loc 1 130 105 is_stmt 0 view .LVU47
+ 219 0000 F8B5     		push	{r3, r4, r5, r6, r7, lr}
+ARM GAS  /tmp/ccnyvPUC.s 			page 7
+
+
+ 220              	.LCFI2:
+ 221              		.cfi_def_cfa_offset 24
+ 222              		.cfi_offset 3, -24
+ 223              		.cfi_offset 4, -20
+ 224              		.cfi_offset 5, -16
+ 225              		.cfi_offset 6, -12
+ 226              		.cfi_offset 7, -8
+ 227              		.cfi_offset 14, -4
+ 228 0002 0446     		mov	r4, r0
+ 229 0004 0E46     		mov	r6, r1
+ 230 0006 1546     		mov	r5, r2
+ 231 0008 1F46     		mov	r7, r3
+ 131:Src/LoRa.c    **** 	HAL_GPIO_WritePin(_LoRa->CS_port, _LoRa->CS_pin, GPIO_PIN_RESET);
+ 232              		.loc 1 131 2 is_stmt 1 view .LVU48
+ 233 000a 0022     		movs	r2, #0
+ 234              	.LVL18:
+ 235              		.loc 1 131 2 is_stmt 0 view .LVU49
+ 236 000c 8188     		ldrh	r1, [r0, #4]
+ 237              	.LVL19:
+ 238              		.loc 1 131 2 view .LVU50
+ 239 000e 0068     		ldr	r0, [r0]
+ 240              	.LVL20:
+ 241              		.loc 1 131 2 view .LVU51
+ 242 0010 FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 243              	.LVL21:
+ 132:Src/LoRa.c    **** 	HAL_SPI_Transmit(_LoRa->hSPIx, address, r_length, TRANSMIT_TIMEOUT);
+ 244              		.loc 1 132 2 is_stmt 1 view .LVU52
+ 245 0014 4FF4FA63 		mov	r3, #2000
+ 246 0018 2A46     		mov	r2, r5
+ 247 001a 3146     		mov	r1, r6
+ 248 001c A069     		ldr	r0, [r4, #24]
+ 249 001e FFF7FEFF 		bl	HAL_SPI_Transmit
+ 250              	.LVL22:
+ 133:Src/LoRa.c    **** 	while (HAL_SPI_GetState(_LoRa->hSPIx) != HAL_SPI_STATE_READY)
+ 251              		.loc 1 133 2 view .LVU53
+ 252              	.L9:
+ 253              		.loc 1 133 40 discriminator 1 view .LVU54
+ 254              		.loc 1 133 9 is_stmt 0 discriminator 1 view .LVU55
+ 255 0022 A069     		ldr	r0, [r4, #24]
+ 256 0024 FFF7FEFF 		bl	HAL_SPI_GetState
+ 257              	.LVL23:
+ 258              		.loc 1 133 40 discriminator 2 view .LVU56
+ 259 0028 0128     		cmp	r0, #1
+ 260 002a FAD1     		bne	.L9
+ 134:Src/LoRa.c    **** 		;
+ 135:Src/LoRa.c    **** 	HAL_SPI_Transmit(_LoRa->hSPIx, values, w_length, TRANSMIT_TIMEOUT);
+ 261              		.loc 1 135 2 is_stmt 1 view .LVU57
+ 262 002c 4FF4FA63 		mov	r3, #2000
+ 263 0030 BDF81820 		ldrh	r2, [sp, #24]
+ 264 0034 3946     		mov	r1, r7
+ 265 0036 A069     		ldr	r0, [r4, #24]
+ 266 0038 FFF7FEFF 		bl	HAL_SPI_Transmit
+ 267              	.LVL24:
+ 136:Src/LoRa.c    **** 	while (HAL_SPI_GetState(_LoRa->hSPIx) != HAL_SPI_STATE_READY)
+ 268              		.loc 1 136 2 view .LVU58
+ 269              	.L10:
+ 270              		.loc 1 136 40 discriminator 1 view .LVU59
+ARM GAS  /tmp/ccnyvPUC.s 			page 8
+
+
+ 271              		.loc 1 136 9 is_stmt 0 discriminator 1 view .LVU60
+ 272 003c A069     		ldr	r0, [r4, #24]
+ 273 003e FFF7FEFF 		bl	HAL_SPI_GetState
+ 274              	.LVL25:
+ 275              		.loc 1 136 40 discriminator 2 view .LVU61
+ 276 0042 0128     		cmp	r0, #1
+ 277 0044 FAD1     		bne	.L10
+ 137:Src/LoRa.c    **** 		;
+ 138:Src/LoRa.c    **** 	HAL_GPIO_WritePin(_LoRa->CS_port, _LoRa->CS_pin, GPIO_PIN_SET);
+ 278              		.loc 1 138 2 is_stmt 1 view .LVU62
+ 279 0046 0122     		movs	r2, #1
+ 280 0048 A188     		ldrh	r1, [r4, #4]
+ 281 004a 2068     		ldr	r0, [r4]
+ 282 004c FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 283              	.LVL26:
+ 139:Src/LoRa.c    **** }
+ 284              		.loc 1 139 1 is_stmt 0 view .LVU63
+ 285 0050 F8BD     		pop	{r3, r4, r5, r6, r7, pc}
+ 286              		.loc 1 139 1 view .LVU64
+ 287              		.cfi_endproc
+ 288              	.LFE138:
+ 290              		.section	.text.LoRa_read,"ax",%progbits
+ 291              		.align	1
+ 292              		.global	LoRa_read
+ 293              		.syntax unified
+ 294              		.thumb
+ 295              		.thumb_func
+ 297              	LoRa_read:
+ 298              	.LVL27:
+ 299              	.LFB147:
+ 140:Src/LoRa.c    **** 
+ 141:Src/LoRa.c    **** /* ----------------------------------------------------------------------------- *\
+ 142:Src/LoRa.c    **** 		name        : LoRa_setLowDaraRateOptimization
+ 143:Src/LoRa.c    **** 
+ 144:Src/LoRa.c    **** 		description : set the LowDataRateOptimization flag. Is is mandated for when the symbol length exc
+ 145:Src/LoRa.c    **** 
+ 146:Src/LoRa.c    **** 		arguments   :
+ 147:Src/LoRa.c    **** 			LoRa*	LoRa         --> LoRa object handler
+ 148:Src/LoRa.c    **** 			uint8_t	value        --> 0 to disable, otherwise to enable
+ 149:Src/LoRa.c    **** 
+ 150:Src/LoRa.c    **** 		returns     : Nothing
+ 151:Src/LoRa.c    **** \* ----------------------------------------------------------------------------- */
+ 152:Src/LoRa.c    **** void LoRa_setLowDaraRateOptimization(LoRa* _LoRa, uint8_t value){
+ 153:Src/LoRa.c    **** 	uint8_t	data;
+ 154:Src/LoRa.c    **** 	uint8_t	read;
+ 155:Src/LoRa.c    **** 
+ 156:Src/LoRa.c    **** 	read = LoRa_read(_LoRa, RegModemConfig3);
+ 157:Src/LoRa.c    **** 	
+ 158:Src/LoRa.c    **** 	if(value)
+ 159:Src/LoRa.c    **** 		data = read | 0x08;
+ 160:Src/LoRa.c    **** 	else
+ 161:Src/LoRa.c    **** 		data = read & 0xF7;
+ 162:Src/LoRa.c    **** 
+ 163:Src/LoRa.c    **** 	LoRa_write(_LoRa, RegModemConfig3, data);
+ 164:Src/LoRa.c    **** 	HAL_Delay(10);
+ 165:Src/LoRa.c    **** }
+ 166:Src/LoRa.c    **** 
+ARM GAS  /tmp/ccnyvPUC.s 			page 9
+
+
+ 167:Src/LoRa.c    **** /* ----------------------------------------------------------------------------- *\
+ 168:Src/LoRa.c    **** 		name        : LoRa_setAutoLDO
+ 169:Src/LoRa.c    **** 
+ 170:Src/LoRa.c    **** 		description : set the LowDataRateOptimization flag automatically based on the symbol length.
+ 171:Src/LoRa.c    **** 
+ 172:Src/LoRa.c    **** 		arguments   :
+ 173:Src/LoRa.c    **** 			LoRa*	LoRa         --> LoRa object handler
+ 174:Src/LoRa.c    **** 
+ 175:Src/LoRa.c    **** 		returns     : Nothing
+ 176:Src/LoRa.c    **** \* ----------------------------------------------------------------------------- */
+ 177:Src/LoRa.c    **** void LoRa_setAutoLDO(LoRa* _LoRa){
+ 178:Src/LoRa.c    **** 	double BW[] = {7.8, 10.4, 15.6, 20.8, 31.25, 41.7, 62.5, 125.0, 250.0, 500.0};
+ 179:Src/LoRa.c    **** 	
+ 180:Src/LoRa.c    **** 	LoRa_setLowDaraRateOptimization(_LoRa, (long)((1 << _LoRa->spredingFactor) / ((double)BW[_LoRa->ba
+ 181:Src/LoRa.c    **** }
+ 182:Src/LoRa.c    **** 
+ 183:Src/LoRa.c    **** /* ----------------------------------------------------------------------------- *\
+ 184:Src/LoRa.c    **** 		name        : LoRa_setFrequency
+ 185:Src/LoRa.c    **** 
+ 186:Src/LoRa.c    **** 		description : set carrier frequency e.g 433 MHz
+ 187:Src/LoRa.c    **** 
+ 188:Src/LoRa.c    **** 		arguments   :
+ 189:Src/LoRa.c    **** 			LoRa* LoRa        --> LoRa object handler
+ 190:Src/LoRa.c    **** 			int   freq        --> desired frequency in MHz unit, e.g 434
+ 191:Src/LoRa.c    **** 
+ 192:Src/LoRa.c    **** 		returns     : Nothing
+ 193:Src/LoRa.c    **** \* ----------------------------------------------------------------------------- */
+ 194:Src/LoRa.c    **** void LoRa_setFrequency(LoRa* _LoRa, int freq){
+ 195:Src/LoRa.c    **** 	uint8_t  data;
+ 196:Src/LoRa.c    **** 	uint32_t F;
+ 197:Src/LoRa.c    **** 	F = (freq * 524288)>>5;
+ 198:Src/LoRa.c    **** 
+ 199:Src/LoRa.c    **** 	// write Msb:
+ 200:Src/LoRa.c    **** 	data = F >> 16;
+ 201:Src/LoRa.c    **** 	LoRa_write(_LoRa, RegFrMsb, data);
+ 202:Src/LoRa.c    **** 	HAL_Delay(5);
+ 203:Src/LoRa.c    **** 
+ 204:Src/LoRa.c    **** 	// write Mid:
+ 205:Src/LoRa.c    **** 	data = F >> 8;
+ 206:Src/LoRa.c    **** 	LoRa_write(_LoRa, RegFrMid, data);
+ 207:Src/LoRa.c    **** 	HAL_Delay(5);
+ 208:Src/LoRa.c    **** 
+ 209:Src/LoRa.c    **** 	// write Lsb:
+ 210:Src/LoRa.c    **** 	data = F >> 0;
+ 211:Src/LoRa.c    **** 	LoRa_write(_LoRa, RegFrLsb, data);
+ 212:Src/LoRa.c    **** 	HAL_Delay(5);
+ 213:Src/LoRa.c    **** }
+ 214:Src/LoRa.c    **** 
+ 215:Src/LoRa.c    **** /* ----------------------------------------------------------------------------- *\
+ 216:Src/LoRa.c    **** 		name        : LoRa_setSpreadingFactor
+ 217:Src/LoRa.c    **** 
+ 218:Src/LoRa.c    **** 		description : set spreading factor, from 7 to 12.
+ 219:Src/LoRa.c    **** 
+ 220:Src/LoRa.c    **** 		arguments   :
+ 221:Src/LoRa.c    **** 			LoRa* LoRa        --> LoRa object handler
+ 222:Src/LoRa.c    **** 			int   SP          --> desired spreading factor e.g 7
+ 223:Src/LoRa.c    **** 
+ARM GAS  /tmp/ccnyvPUC.s 			page 10
+
+
+ 224:Src/LoRa.c    **** 		returns     : Nothing
+ 225:Src/LoRa.c    **** \* ----------------------------------------------------------------------------- */
+ 226:Src/LoRa.c    **** void LoRa_setSpreadingFactor(LoRa* _LoRa, int SF){
+ 227:Src/LoRa.c    **** 	uint8_t	data;
+ 228:Src/LoRa.c    **** 	uint8_t	read;
+ 229:Src/LoRa.c    **** 
+ 230:Src/LoRa.c    **** 	if(SF>12)
+ 231:Src/LoRa.c    **** 		SF = 12;
+ 232:Src/LoRa.c    **** 	if(SF<7)
+ 233:Src/LoRa.c    **** 		SF = 7;
+ 234:Src/LoRa.c    **** 
+ 235:Src/LoRa.c    **** 	read = LoRa_read(_LoRa, RegModemConfig2);
+ 236:Src/LoRa.c    **** 	HAL_Delay(10);
+ 237:Src/LoRa.c    **** 
+ 238:Src/LoRa.c    **** 	data = (SF << 4) + (read & 0x0F);
+ 239:Src/LoRa.c    **** 	LoRa_write(_LoRa, RegModemConfig2, data);
+ 240:Src/LoRa.c    **** 	HAL_Delay(10);
+ 241:Src/LoRa.c    **** 	
+ 242:Src/LoRa.c    **** 	LoRa_setAutoLDO(_LoRa);
+ 243:Src/LoRa.c    **** }
+ 244:Src/LoRa.c    **** 
+ 245:Src/LoRa.c    **** /* ----------------------------------------------------------------------------- *\
+ 246:Src/LoRa.c    **** 		name        : LoRa_setPower
+ 247:Src/LoRa.c    **** 
+ 248:Src/LoRa.c    **** 		description : set power gain.
+ 249:Src/LoRa.c    **** 
+ 250:Src/LoRa.c    **** 		arguments   :
+ 251:Src/LoRa.c    **** 			LoRa* LoRa        --> LoRa object handler
+ 252:Src/LoRa.c    **** 			int   power       --> desired power like POWER_17db
+ 253:Src/LoRa.c    **** 
+ 254:Src/LoRa.c    **** 		returns     : Nothing
+ 255:Src/LoRa.c    **** \* ----------------------------------------------------------------------------- */
+ 256:Src/LoRa.c    **** void LoRa_setPower(LoRa* _LoRa, uint8_t power){
+ 257:Src/LoRa.c    **** 	LoRa_write(_LoRa, RegPaConfig, power);
+ 258:Src/LoRa.c    **** 	HAL_Delay(10);
+ 259:Src/LoRa.c    **** }
+ 260:Src/LoRa.c    **** 
+ 261:Src/LoRa.c    **** /* ----------------------------------------------------------------------------- *\
+ 262:Src/LoRa.c    **** 		name        : LoRa_setOCP
+ 263:Src/LoRa.c    **** 
+ 264:Src/LoRa.c    **** 		description : set maximum allowed current.
+ 265:Src/LoRa.c    **** 
+ 266:Src/LoRa.c    **** 		arguments   :
+ 267:Src/LoRa.c    **** 			LoRa* LoRa        --> LoRa object handler
+ 268:Src/LoRa.c    **** 			int   current     --> desired max currnet in mA, e.g 120
+ 269:Src/LoRa.c    **** 
+ 270:Src/LoRa.c    **** 		returns     : Nothing
+ 271:Src/LoRa.c    **** \* ----------------------------------------------------------------------------- */
+ 272:Src/LoRa.c    **** void LoRa_setOCP(LoRa* _LoRa, uint8_t current){
+ 273:Src/LoRa.c    **** 	uint8_t	OcpTrim = 0;
+ 274:Src/LoRa.c    **** 
+ 275:Src/LoRa.c    **** 	if(current<45)
+ 276:Src/LoRa.c    **** 		current = 45;
+ 277:Src/LoRa.c    **** 	if(current>240)
+ 278:Src/LoRa.c    **** 		current = 240;
+ 279:Src/LoRa.c    **** 
+ 280:Src/LoRa.c    **** 	if(current <= 120)
+ARM GAS  /tmp/ccnyvPUC.s 			page 11
+
+
+ 281:Src/LoRa.c    **** 		OcpTrim = (current - 45)/5;
+ 282:Src/LoRa.c    **** 	else if(current <= 240)
+ 283:Src/LoRa.c    **** 		OcpTrim = (current + 30)/10;
+ 284:Src/LoRa.c    **** 
+ 285:Src/LoRa.c    **** 	OcpTrim = OcpTrim + (1 << 5);
+ 286:Src/LoRa.c    **** 	LoRa_write(_LoRa, RegOcp, OcpTrim);
+ 287:Src/LoRa.c    **** 	HAL_Delay(10);
+ 288:Src/LoRa.c    **** }
+ 289:Src/LoRa.c    **** 
+ 290:Src/LoRa.c    **** /* ----------------------------------------------------------------------------- *\
+ 291:Src/LoRa.c    **** 		name        : LoRa_setTOMsb_setCRCon
+ 292:Src/LoRa.c    **** 
+ 293:Src/LoRa.c    **** 		description : set timeout msb to 0xFF + set CRC enable.
+ 294:Src/LoRa.c    **** 
+ 295:Src/LoRa.c    **** 		arguments   :
+ 296:Src/LoRa.c    **** 			LoRa* LoRa        --> LoRa object handler
+ 297:Src/LoRa.c    **** 
+ 298:Src/LoRa.c    **** 		returns     : Nothing
+ 299:Src/LoRa.c    **** \* ----------------------------------------------------------------------------- */
+ 300:Src/LoRa.c    **** void LoRa_setTOMsb_setCRCon(LoRa* _LoRa){
+ 301:Src/LoRa.c    **** 	uint8_t read, data;
+ 302:Src/LoRa.c    **** 
+ 303:Src/LoRa.c    **** 	read = LoRa_read(_LoRa, RegModemConfig2);
+ 304:Src/LoRa.c    **** 
+ 305:Src/LoRa.c    **** 	data = read | 0x07;
+ 306:Src/LoRa.c    **** 	LoRa_write(_LoRa, RegModemConfig2, data);\
+ 307:Src/LoRa.c    **** 	HAL_Delay(10);
+ 308:Src/LoRa.c    **** }
+ 309:Src/LoRa.c    **** 
+ 310:Src/LoRa.c    **** /* ----------------------------------------------------------------------------- *\
+ 311:Src/LoRa.c    **** 		name        : LoRa_setTOMsb_setCRCon
+ 312:Src/LoRa.c    **** 
+ 313:Src/LoRa.c    **** 		description : set timeout msb to 0xFF + set CRC enable.
+ 314:Src/LoRa.c    **** 
+ 315:Src/LoRa.c    **** 		arguments   :
+ 316:Src/LoRa.c    **** 			LoRa* LoRa        --> LoRa object handler
+ 317:Src/LoRa.c    **** 
+ 318:Src/LoRa.c    **** 		returns     : Nothing
+ 319:Src/LoRa.c    **** \* ----------------------------------------------------------------------------- */
+ 320:Src/LoRa.c    **** void LoRa_setSyncWord(LoRa* _LoRa, uint8_t syncword){
+ 321:Src/LoRa.c    **** 	LoRa_write(_LoRa, RegSyncWord, syncword);
+ 322:Src/LoRa.c    **** 	HAL_Delay(10);
+ 323:Src/LoRa.c    **** }
+ 324:Src/LoRa.c    **** 
+ 325:Src/LoRa.c    **** /* ----------------------------------------------------------------------------- *\
+ 326:Src/LoRa.c    **** 		name        : LoRa_read
+ 327:Src/LoRa.c    **** 
+ 328:Src/LoRa.c    **** 		description : read a register by an address
+ 329:Src/LoRa.c    **** 
+ 330:Src/LoRa.c    **** 		arguments   :
+ 331:Src/LoRa.c    **** 			LoRa*   LoRa        --> LoRa object handler
+ 332:Src/LoRa.c    **** 			uint8_t address     -->	address of the register e.g 0x1D
+ 333:Src/LoRa.c    **** 
+ 334:Src/LoRa.c    **** 		returns     : register value
+ 335:Src/LoRa.c    **** \* ----------------------------------------------------------------------------- */
+ 336:Src/LoRa.c    **** uint8_t LoRa_read(LoRa* _LoRa, uint8_t address){
+ 300              		.loc 1 336 48 is_stmt 1 view -0
+ARM GAS  /tmp/ccnyvPUC.s 			page 12
+
+
+ 301              		.cfi_startproc
+ 302              		@ args = 0, pretend = 0, frame = 8
+ 303              		@ frame_needed = 0, uses_anonymous_args = 0
+ 304              		.loc 1 336 48 is_stmt 0 view .LVU66
+ 305 0000 00B5     		push	{lr}
+ 306              	.LCFI3:
+ 307              		.cfi_def_cfa_offset 4
+ 308              		.cfi_offset 14, -4
+ 309 0002 85B0     		sub	sp, sp, #20
+ 310              	.LCFI4:
+ 311              		.cfi_def_cfa_offset 24
+ 337:Src/LoRa.c    **** 	uint8_t read_data;
+ 312              		.loc 1 337 2 is_stmt 1 view .LVU67
+ 338:Src/LoRa.c    **** 	uint8_t data_addr;
+ 313              		.loc 1 338 2 view .LVU68
+ 339:Src/LoRa.c    **** 
+ 340:Src/LoRa.c    **** 	data_addr = address & 0x7F;
+ 314              		.loc 1 340 2 view .LVU69
+ 315              		.loc 1 340 22 is_stmt 0 view .LVU70
+ 316 0004 01F07F01 		and	r1, r1, #127
+ 317              	.LVL28:
+ 318              		.loc 1 340 12 view .LVU71
+ 319 0008 8DF80E10 		strb	r1, [sp, #14]
+ 341:Src/LoRa.c    **** 	LoRa_readReg(_LoRa, &data_addr, 1, &read_data, 1);
+ 320              		.loc 1 341 2 is_stmt 1 view .LVU72
+ 321 000c 0122     		movs	r2, #1
+ 322 000e 0092     		str	r2, [sp]
+ 323 0010 0DF10F03 		add	r3, sp, #15
+ 324 0014 0DF10E01 		add	r1, sp, #14
+ 325 0018 FFF7FEFF 		bl	LoRa_readReg
+ 326              	.LVL29:
+ 342:Src/LoRa.c    **** 	//HAL_Delay(5);
+ 343:Src/LoRa.c    **** 
+ 344:Src/LoRa.c    **** 	return read_data;
+ 327              		.loc 1 344 2 view .LVU73
+ 345:Src/LoRa.c    **** }
+ 328              		.loc 1 345 1 is_stmt 0 view .LVU74
+ 329 001c 9DF80F00 		ldrb	r0, [sp, #15]	@ zero_extendqisi2
+ 330 0020 05B0     		add	sp, sp, #20
+ 331              	.LCFI5:
+ 332              		.cfi_def_cfa_offset 4
+ 333              		@ sp needed
+ 334 0022 00BD     		pop	{pc}
+ 335              		.cfi_endproc
+ 336              	.LFE147:
+ 338              		.section	.text.LoRa_write,"ax",%progbits
+ 339              		.align	1
+ 340              		.global	LoRa_write
+ 341              		.syntax unified
+ 342              		.thumb
+ 343              		.thumb_func
+ 345              	LoRa_write:
+ 346              	.LVL30:
+ 347              	.LFB148:
+ 346:Src/LoRa.c    **** 
+ 347:Src/LoRa.c    **** /* ----------------------------------------------------------------------------- *\
+ 348:Src/LoRa.c    **** 		name        : LoRa_write
+ARM GAS  /tmp/ccnyvPUC.s 			page 13
+
+
+ 349:Src/LoRa.c    **** 
+ 350:Src/LoRa.c    **** 		description : write a value in a register by an address
+ 351:Src/LoRa.c    **** 
+ 352:Src/LoRa.c    **** 		arguments   :
+ 353:Src/LoRa.c    **** 			LoRa*   LoRa        --> LoRa object handler
+ 354:Src/LoRa.c    **** 			uint8_t address     -->	address of the register e.g 0x1D
+ 355:Src/LoRa.c    **** 			uint8_t value       --> value that you want to write
+ 356:Src/LoRa.c    **** 
+ 357:Src/LoRa.c    **** 		returns     : Nothing
+ 358:Src/LoRa.c    **** \* ----------------------------------------------------------------------------- */
+ 359:Src/LoRa.c    **** void LoRa_write(LoRa* _LoRa, uint8_t address, uint8_t value){
+ 348              		.loc 1 359 61 is_stmt 1 view -0
+ 349              		.cfi_startproc
+ 350              		@ args = 0, pretend = 0, frame = 8
+ 351              		@ frame_needed = 0, uses_anonymous_args = 0
+ 352              		.loc 1 359 61 is_stmt 0 view .LVU76
+ 353 0000 00B5     		push	{lr}
+ 354              	.LCFI6:
+ 355              		.cfi_def_cfa_offset 4
+ 356              		.cfi_offset 14, -4
+ 357 0002 85B0     		sub	sp, sp, #20
+ 358              	.LCFI7:
+ 359              		.cfi_def_cfa_offset 24
+ 360:Src/LoRa.c    **** 	uint8_t data;
+ 360              		.loc 1 360 2 is_stmt 1 view .LVU77
+ 361:Src/LoRa.c    **** 	uint8_t addr;
+ 361              		.loc 1 361 2 view .LVU78
+ 362:Src/LoRa.c    **** 
+ 363:Src/LoRa.c    **** 	addr = address | 0x80;
+ 362              		.loc 1 363 2 view .LVU79
+ 363              		.loc 1 363 7 is_stmt 0 view .LVU80
+ 364 0004 61F07F01 		orn	r1, r1, #127
+ 365              	.LVL31:
+ 366              		.loc 1 363 7 view .LVU81
+ 367 0008 8DF80E10 		strb	r1, [sp, #14]
+ 364:Src/LoRa.c    **** 	data = value;
+ 368              		.loc 1 364 2 is_stmt 1 view .LVU82
+ 369              		.loc 1 364 7 is_stmt 0 view .LVU83
+ 370 000c 8DF80F20 		strb	r2, [sp, #15]
+ 365:Src/LoRa.c    **** 	LoRa_writeReg(_LoRa, &addr, 1, &data, 1);
+ 371              		.loc 1 365 2 is_stmt 1 view .LVU84
+ 372 0010 0122     		movs	r2, #1
+ 373              	.LVL32:
+ 374              		.loc 1 365 2 is_stmt 0 view .LVU85
+ 375 0012 0092     		str	r2, [sp]
+ 376 0014 0DF10F03 		add	r3, sp, #15
+ 377              	.LVL33:
+ 378              		.loc 1 365 2 view .LVU86
+ 379 0018 0DF10E01 		add	r1, sp, #14
+ 380 001c FFF7FEFF 		bl	LoRa_writeReg
+ 381              	.LVL34:
+ 366:Src/LoRa.c    **** 	//HAL_Delay(5);
+ 367:Src/LoRa.c    **** }
+ 382              		.loc 1 367 1 view .LVU87
+ 383 0020 05B0     		add	sp, sp, #20
+ 384              	.LCFI8:
+ 385              		.cfi_def_cfa_offset 4
+ARM GAS  /tmp/ccnyvPUC.s 			page 14
+
+
+ 386              		@ sp needed
+ 387 0022 00BD     		pop	{pc}
+ 388              		.cfi_endproc
+ 389              	.LFE148:
+ 391              		.section	.text.LoRa_gotoMode,"ax",%progbits
+ 392              		.align	1
+ 393              		.global	LoRa_gotoMode
+ 394              		.syntax unified
+ 395              		.thumb
+ 396              		.thumb_func
+ 398              	LoRa_gotoMode:
+ 399              	.LVL35:
+ 400              	.LFB136:
+  60:Src/LoRa.c    **** 	uint8_t    read;
+ 401              		.loc 1 60 42 is_stmt 1 view -0
+ 402              		.cfi_startproc
+ 403              		@ args = 0, pretend = 0, frame = 0
+ 404              		@ frame_needed = 0, uses_anonymous_args = 0
+  60:Src/LoRa.c    **** 	uint8_t    read;
+ 405              		.loc 1 60 42 is_stmt 0 view .LVU89
+ 406 0000 38B5     		push	{r3, r4, r5, lr}
+ 407              	.LCFI9:
+ 408              		.cfi_def_cfa_offset 16
+ 409              		.cfi_offset 3, -16
+ 410              		.cfi_offset 4, -12
+ 411              		.cfi_offset 5, -8
+ 412              		.cfi_offset 14, -4
+ 413 0002 0546     		mov	r5, r0
+ 414 0004 0C46     		mov	r4, r1
+  61:Src/LoRa.c    **** 	uint8_t    data;
+ 415              		.loc 1 61 2 is_stmt 1 view .LVU90
+  62:Src/LoRa.c    **** 
+ 416              		.loc 1 62 2 view .LVU91
+  64:Src/LoRa.c    **** 	data = read;
+ 417              		.loc 1 64 2 view .LVU92
+  64:Src/LoRa.c    **** 	data = read;
+ 418              		.loc 1 64 9 is_stmt 0 view .LVU93
+ 419 0006 0121     		movs	r1, #1
+ 420              	.LVL36:
+  64:Src/LoRa.c    **** 	data = read;
+ 421              		.loc 1 64 9 view .LVU94
+ 422 0008 FFF7FEFF 		bl	LoRa_read
+ 423              	.LVL37:
+  64:Src/LoRa.c    **** 	data = read;
+ 424              		.loc 1 64 9 view .LVU95
+ 425 000c 0246     		mov	r2, r0
+ 426              	.LVL38:
+  65:Src/LoRa.c    **** 
+ 427              		.loc 1 65 2 is_stmt 1 view .LVU96
+  67:Src/LoRa.c    **** 		data = (read & 0xF8) | 0x00;
+ 428              		.loc 1 67 2 view .LVU97
+ 429 000e 062C     		cmp	r4, #6
+ 430 0010 09D8     		bhi	.L17
+ 431 0012 DFE804F0 		tbb	[pc, r4]
+ 432              	.L19:
+ 433 0016 04       		.byte	(.L23-.L19)/2
+ 434 0017 0D       		.byte	(.L22-.L19)/2
+ARM GAS  /tmp/ccnyvPUC.s 			page 15
+
+
+ 435 0018 08       		.byte	(.L17-.L19)/2
+ 436 0019 15       		.byte	(.L21-.L19)/2
+ 437 001a 08       		.byte	(.L17-.L19)/2
+ 438 001b 1D       		.byte	(.L20-.L19)/2
+ 439 001c 25       		.byte	(.L18-.L19)/2
+ 440 001d 00       		.p2align 1
+ 441              	.L23:
+  68:Src/LoRa.c    **** 		_LoRa->current_mode = SLEEP_MODE;
+ 442              		.loc 1 68 3 view .LVU98
+  68:Src/LoRa.c    **** 		_LoRa->current_mode = SLEEP_MODE;
+ 443              		.loc 1 68 8 is_stmt 0 view .LVU99
+ 444 001e 00F0F802 		and	r2, r0, #248
+ 445              	.LVL39:
+  69:Src/LoRa.c    **** 	}else if (mode == STNBY_MODE){
+ 446              		.loc 1 69 3 is_stmt 1 view .LVU100
+  69:Src/LoRa.c    **** 	}else if (mode == STNBY_MODE){
+ 447              		.loc 1 69 23 is_stmt 0 view .LVU101
+ 448 0022 0023     		movs	r3, #0
+ 449 0024 EB61     		str	r3, [r5, #28]
+ 450              	.LVL40:
+ 451              	.L17:
+  84:Src/LoRa.c    **** 	//HAL_Delay(10);
+ 452              		.loc 1 84 2 is_stmt 1 view .LVU102
+ 453 0026 0121     		movs	r1, #1
+ 454 0028 2846     		mov	r0, r5
+ 455              	.LVL41:
+  84:Src/LoRa.c    **** 	//HAL_Delay(10);
+ 456              		.loc 1 84 2 is_stmt 0 view .LVU103
+ 457 002a FFF7FEFF 		bl	LoRa_write
+ 458              	.LVL42:
+  86:Src/LoRa.c    **** 
+ 459              		.loc 1 86 1 view .LVU104
+ 460 002e 38BD     		pop	{r3, r4, r5, pc}
+ 461              	.LVL43:
+ 462              	.L22:
+  71:Src/LoRa.c    **** 		_LoRa->current_mode = STNBY_MODE;
+ 463              		.loc 1 71 3 is_stmt 1 view .LVU105
+ 464 0030 20F00702 		bic	r2, r0, #7
+ 465 0034 42F00102 		orr	r2, r2, #1
+ 466 0038 D2B2     		uxtb	r2, r2
+ 467              	.LVL44:
+  72:Src/LoRa.c    **** 	}else if (mode == TRANSMIT_MODE){
+ 468              		.loc 1 72 3 view .LVU106
+  72:Src/LoRa.c    **** 	}else if (mode == TRANSMIT_MODE){
+ 469              		.loc 1 72 23 is_stmt 0 view .LVU107
+ 470 003a 0123     		movs	r3, #1
+ 471 003c EB61     		str	r3, [r5, #28]
+ 472 003e F2E7     		b	.L17
+ 473              	.LVL45:
+ 474              	.L21:
+  74:Src/LoRa.c    **** 		_LoRa->current_mode = TRANSMIT_MODE;
+ 475              		.loc 1 74 3 is_stmt 1 view .LVU108
+ 476 0040 20F00702 		bic	r2, r0, #7
+ 477 0044 42F00302 		orr	r2, r2, #3
+ 478 0048 D2B2     		uxtb	r2, r2
+ 479              	.LVL46:
+  75:Src/LoRa.c    **** 	}else if (mode == RXCONTIN_MODE){
+ARM GAS  /tmp/ccnyvPUC.s 			page 16
+
+
+ 480              		.loc 1 75 3 view .LVU109
+  75:Src/LoRa.c    **** 	}else if (mode == RXCONTIN_MODE){
+ 481              		.loc 1 75 23 is_stmt 0 view .LVU110
+ 482 004a 0323     		movs	r3, #3
+ 483 004c EB61     		str	r3, [r5, #28]
+ 484 004e EAE7     		b	.L17
+ 485              	.LVL47:
+ 486              	.L20:
+  77:Src/LoRa.c    **** 		_LoRa->current_mode = RXCONTIN_MODE;
+ 487              		.loc 1 77 3 is_stmt 1 view .LVU111
+ 488 0050 20F00702 		bic	r2, r0, #7
+ 489 0054 42F00502 		orr	r2, r2, #5
+ 490 0058 D2B2     		uxtb	r2, r2
+ 491              	.LVL48:
+  78:Src/LoRa.c    **** 	}else if (mode == RXSINGLE_MODE){
+ 492              		.loc 1 78 3 view .LVU112
+  78:Src/LoRa.c    **** 	}else if (mode == RXSINGLE_MODE){
+ 493              		.loc 1 78 23 is_stmt 0 view .LVU113
+ 494 005a 0523     		movs	r3, #5
+ 495 005c EB61     		str	r3, [r5, #28]
+ 496 005e E2E7     		b	.L17
+ 497              	.LVL49:
+ 498              	.L18:
+  80:Src/LoRa.c    **** 		_LoRa->current_mode = RXSINGLE_MODE;
+ 499              		.loc 1 80 3 is_stmt 1 view .LVU114
+ 500 0060 20F00702 		bic	r2, r0, #7
+ 501 0064 42F00602 		orr	r2, r2, #6
+ 502 0068 D2B2     		uxtb	r2, r2
+ 503              	.LVL50:
+  81:Src/LoRa.c    **** 	}
+ 504              		.loc 1 81 3 view .LVU115
+  81:Src/LoRa.c    **** 	}
+ 505              		.loc 1 81 23 is_stmt 0 view .LVU116
+ 506 006a 0623     		movs	r3, #6
+ 507 006c EB61     		str	r3, [r5, #28]
+ 508 006e DAE7     		b	.L17
+ 509              		.cfi_endproc
+ 510              	.LFE136:
+ 512              		.section	.text.LoRa_setLowDaraRateOptimization,"ax",%progbits
+ 513              		.align	1
+ 514              		.global	LoRa_setLowDaraRateOptimization
+ 515              		.syntax unified
+ 516              		.thumb
+ 517              		.thumb_func
+ 519              	LoRa_setLowDaraRateOptimization:
+ 520              	.LVL51:
+ 521              	.LFB139:
+ 152:Src/LoRa.c    **** 	uint8_t	data;
+ 522              		.loc 1 152 65 is_stmt 1 view -0
+ 523              		.cfi_startproc
+ 524              		@ args = 0, pretend = 0, frame = 0
+ 525              		@ frame_needed = 0, uses_anonymous_args = 0
+ 152:Src/LoRa.c    **** 	uint8_t	data;
+ 526              		.loc 1 152 65 is_stmt 0 view .LVU118
+ 527 0000 38B5     		push	{r3, r4, r5, lr}
+ 528              	.LCFI10:
+ 529              		.cfi_def_cfa_offset 16
+ARM GAS  /tmp/ccnyvPUC.s 			page 17
+
+
+ 530              		.cfi_offset 3, -16
+ 531              		.cfi_offset 4, -12
+ 532              		.cfi_offset 5, -8
+ 533              		.cfi_offset 14, -4
+ 534 0002 0546     		mov	r5, r0
+ 535 0004 0C46     		mov	r4, r1
+ 153:Src/LoRa.c    **** 	uint8_t	read;
+ 536              		.loc 1 153 2 is_stmt 1 view .LVU119
+ 154:Src/LoRa.c    **** 
+ 537              		.loc 1 154 2 view .LVU120
+ 156:Src/LoRa.c    **** 	
+ 538              		.loc 1 156 2 view .LVU121
+ 156:Src/LoRa.c    **** 	
+ 539              		.loc 1 156 9 is_stmt 0 view .LVU122
+ 540 0006 2621     		movs	r1, #38
+ 541              	.LVL52:
+ 156:Src/LoRa.c    **** 	
+ 542              		.loc 1 156 9 view .LVU123
+ 543 0008 FFF7FEFF 		bl	LoRa_read
+ 544              	.LVL53:
+ 158:Src/LoRa.c    **** 		data = read | 0x08;
+ 545              		.loc 1 158 2 is_stmt 1 view .LVU124
+ 158:Src/LoRa.c    **** 		data = read | 0x08;
+ 546              		.loc 1 158 4 is_stmt 0 view .LVU125
+ 547 000c 54B1     		cbz	r4, .L27
+ 159:Src/LoRa.c    **** 	else
+ 548              		.loc 1 159 3 is_stmt 1 view .LVU126
+ 159:Src/LoRa.c    **** 	else
+ 549              		.loc 1 159 8 is_stmt 0 view .LVU127
+ 550 000e 40F00802 		orr	r2, r0, #8
+ 551 0012 D2B2     		uxtb	r2, r2
+ 552              	.LVL54:
+ 553              	.L28:
+ 163:Src/LoRa.c    **** 	HAL_Delay(10);
+ 554              		.loc 1 163 2 is_stmt 1 view .LVU128
+ 555 0014 2621     		movs	r1, #38
+ 556 0016 2846     		mov	r0, r5
+ 557              	.LVL55:
+ 163:Src/LoRa.c    **** 	HAL_Delay(10);
+ 558              		.loc 1 163 2 is_stmt 0 view .LVU129
+ 559 0018 FFF7FEFF 		bl	LoRa_write
+ 560              	.LVL56:
+ 164:Src/LoRa.c    **** }
+ 561              		.loc 1 164 2 is_stmt 1 view .LVU130
+ 562 001c 0A20     		movs	r0, #10
+ 563 001e FFF7FEFF 		bl	HAL_Delay
+ 564              	.LVL57:
+ 165:Src/LoRa.c    **** 
+ 565              		.loc 1 165 1 is_stmt 0 view .LVU131
+ 566 0022 38BD     		pop	{r3, r4, r5, pc}
+ 567              	.LVL58:
+ 568              	.L27:
+ 161:Src/LoRa.c    **** 
+ 569              		.loc 1 161 3 is_stmt 1 view .LVU132
+ 161:Src/LoRa.c    **** 
+ 570              		.loc 1 161 8 is_stmt 0 view .LVU133
+ 571 0024 00F0F702 		and	r2, r0, #247
+ARM GAS  /tmp/ccnyvPUC.s 			page 18
+
+
+ 572 0028 F4E7     		b	.L28
+ 573              		.cfi_endproc
+ 574              	.LFE139:
+ 576              		.section	.text.LoRa_setAutoLDO,"ax",%progbits
+ 577              		.align	1
+ 578              		.global	LoRa_setAutoLDO
+ 579              		.syntax unified
+ 580              		.thumb
+ 581              		.thumb_func
+ 583              	LoRa_setAutoLDO:
+ 584              	.LVL59:
+ 585              	.LFB140:
+ 177:Src/LoRa.c    **** 	double BW[] = {7.8, 10.4, 15.6, 20.8, 31.25, 41.7, 62.5, 125.0, 250.0, 500.0};
+ 586              		.loc 1 177 34 is_stmt 1 view -0
+ 587              		.cfi_startproc
+ 588              		@ args = 0, pretend = 0, frame = 80
+ 589              		@ frame_needed = 0, uses_anonymous_args = 0
+ 177:Src/LoRa.c    **** 	double BW[] = {7.8, 10.4, 15.6, 20.8, 31.25, 41.7, 62.5, 125.0, 250.0, 500.0};
+ 590              		.loc 1 177 34 is_stmt 0 view .LVU135
+ 591 0000 10B5     		push	{r4, lr}
+ 592              	.LCFI11:
+ 593              		.cfi_def_cfa_offset 8
+ 594              		.cfi_offset 4, -8
+ 595              		.cfi_offset 14, -4
+ 596 0002 2DED028B 		vpush.64	{d8}
+ 597              	.LCFI12:
+ 598              		.cfi_def_cfa_offset 16
+ 599              		.cfi_offset 80, -16
+ 600              		.cfi_offset 81, -12
+ 601 0006 94B0     		sub	sp, sp, #80
+ 602              	.LCFI13:
+ 603              		.cfi_def_cfa_offset 96
+ 604 0008 0446     		mov	r4, r0
+ 178:Src/LoRa.c    **** 	
+ 605              		.loc 1 178 2 is_stmt 1 view .LVU136
+ 178:Src/LoRa.c    **** 	
+ 606              		.loc 1 178 9 is_stmt 0 view .LVU137
+ 607 000a 5022     		movs	r2, #80
+ 608 000c 1249     		ldr	r1, .L32
+ 609 000e 6846     		mov	r0, sp
+ 610              	.LVL60:
+ 178:Src/LoRa.c    **** 	
+ 611              		.loc 1 178 9 view .LVU138
+ 612 0010 FFF7FEFF 		bl	memcpy
+ 613              	.LVL61:
+ 180:Src/LoRa.c    **** }
+ 614              		.loc 1 180 2 is_stmt 1 view .LVU139
+ 180:Src/LoRa.c    **** }
+ 615              		.loc 1 180 59 is_stmt 0 view .LVU140
+ 616 0014 94F82420 		ldrb	r2, [r4, #36]	@ zero_extendqisi2
+ 180:Src/LoRa.c    **** }
+ 617              		.loc 1 180 96 view .LVU141
+ 618 0018 94F82530 		ldrb	r3, [r4, #37]	@ zero_extendqisi2
+ 180:Src/LoRa.c    **** }
+ 619              		.loc 1 180 90 view .LVU142
+ 620 001c 14A9     		add	r1, sp, #80
+ 621 001e 01EBC303 		add	r3, r1, r3, lsl #3
+ARM GAS  /tmp/ccnyvPUC.s 			page 19
+
+
+ 622 0022 13ED147B 		vldr.64	d7, [r3, #-80]
+ 623 0026 B0EE478A 		vmov.f32	s16, s14
+ 624 002a F0EE678A 		vmov.f32	s17, s15
+ 180:Src/LoRa.c    **** }
+ 625              		.loc 1 180 77 view .LVU143
+ 626 002e 0120     		movs	r0, #1
+ 627 0030 9040     		lsls	r0, r0, r2
+ 628 0032 FFF7FEFF 		bl	__aeabi_i2d
+ 629              	.LVL62:
+ 630 0036 53EC182B 		vmov	r2, r3, d8
+ 631 003a FFF7FEFF 		bl	__aeabi_ddiv
+ 632              	.LVL63:
+ 180:Src/LoRa.c    **** }
+ 633              		.loc 1 180 41 view .LVU144
+ 634 003e FFF7FEFF 		bl	__aeabi_d2iz
+ 635              	.LVL64:
+ 180:Src/LoRa.c    **** }
+ 636              		.loc 1 180 2 view .LVU145
+ 637 0042 1028     		cmp	r0, #16
+ 638 0044 D4BF     		ite	le
+ 639 0046 0021     		movle	r1, #0
+ 640 0048 0121     		movgt	r1, #1
+ 641 004a 2046     		mov	r0, r4
+ 642 004c FFF7FEFF 		bl	LoRa_setLowDaraRateOptimization
+ 643              	.LVL65:
+ 181:Src/LoRa.c    **** 
+ 644              		.loc 1 181 1 view .LVU146
+ 645 0050 14B0     		add	sp, sp, #80
+ 646              	.LCFI14:
+ 647              		.cfi_def_cfa_offset 16
+ 648              		@ sp needed
+ 649 0052 BDEC028B 		vldm	sp!, {d8}
+ 650              	.LCFI15:
+ 651              		.cfi_restore 80
+ 652              		.cfi_restore 81
+ 653              		.cfi_def_cfa_offset 8
+ 654 0056 10BD     		pop	{r4, pc}
+ 655              	.LVL66:
+ 656              	.L33:
+ 181:Src/LoRa.c    **** 
+ 657              		.loc 1 181 1 view .LVU147
+ 658              		.align	2
+ 659              	.L32:
+ 660 0058 00000000 		.word	.LANCHOR0
+ 661              		.cfi_endproc
+ 662              	.LFE140:
+ 664              		.section	.text.LoRa_setFrequency,"ax",%progbits
+ 665              		.align	1
+ 666              		.global	LoRa_setFrequency
+ 667              		.syntax unified
+ 668              		.thumb
+ 669              		.thumb_func
+ 671              	LoRa_setFrequency:
+ 672              	.LVL67:
+ 673              	.LFB141:
+ 194:Src/LoRa.c    **** 	uint8_t  data;
+ 674              		.loc 1 194 46 is_stmt 1 view -0
+ARM GAS  /tmp/ccnyvPUC.s 			page 20
+
+
+ 675              		.cfi_startproc
+ 676              		@ args = 0, pretend = 0, frame = 0
+ 677              		@ frame_needed = 0, uses_anonymous_args = 0
+ 194:Src/LoRa.c    **** 	uint8_t  data;
+ 678              		.loc 1 194 46 is_stmt 0 view .LVU149
+ 679 0000 38B5     		push	{r3, r4, r5, lr}
+ 680              	.LCFI16:
+ 681              		.cfi_def_cfa_offset 16
+ 682              		.cfi_offset 3, -16
+ 683              		.cfi_offset 4, -12
+ 684              		.cfi_offset 5, -8
+ 685              		.cfi_offset 14, -4
+ 686 0002 0546     		mov	r5, r0
+ 195:Src/LoRa.c    **** 	uint32_t F;
+ 687              		.loc 1 195 2 is_stmt 1 view .LVU150
+ 196:Src/LoRa.c    **** 	F = (freq * 524288)>>5;
+ 688              		.loc 1 196 2 view .LVU151
+ 197:Src/LoRa.c    **** 
+ 689              		.loc 1 197 2 view .LVU152
+ 197:Src/LoRa.c    **** 
+ 690              		.loc 1 197 12 is_stmt 0 view .LVU153
+ 691 0004 CA04     		lsls	r2, r1, #19
+ 197:Src/LoRa.c    **** 
+ 692              		.loc 1 197 21 view .LVU154
+ 693 0006 5411     		asrs	r4, r2, #5
+ 694              	.LVL68:
+ 200:Src/LoRa.c    **** 	LoRa_write(_LoRa, RegFrMsb, data);
+ 695              		.loc 1 200 2 is_stmt 1 view .LVU155
+ 201:Src/LoRa.c    **** 	HAL_Delay(5);
+ 696              		.loc 1 201 2 view .LVU156
+ 697 0008 C2F34752 		ubfx	r2, r2, #21, #8
+ 698              	.LVL69:
+ 201:Src/LoRa.c    **** 	HAL_Delay(5);
+ 699              		.loc 1 201 2 is_stmt 0 view .LVU157
+ 700 000c 0621     		movs	r1, #6
+ 701              	.LVL70:
+ 201:Src/LoRa.c    **** 	HAL_Delay(5);
+ 702              		.loc 1 201 2 view .LVU158
+ 703 000e FFF7FEFF 		bl	LoRa_write
+ 704              	.LVL71:
+ 202:Src/LoRa.c    **** 
+ 705              		.loc 1 202 2 is_stmt 1 view .LVU159
+ 706 0012 0520     		movs	r0, #5
+ 707 0014 FFF7FEFF 		bl	HAL_Delay
+ 708              	.LVL72:
+ 205:Src/LoRa.c    **** 	LoRa_write(_LoRa, RegFrMid, data);
+ 709              		.loc 1 205 2 view .LVU160
+ 205:Src/LoRa.c    **** 	LoRa_write(_LoRa, RegFrMid, data);
+ 710              		.loc 1 205 11 is_stmt 0 view .LVU161
+ 711 0018 220A     		lsrs	r2, r4, #8
+ 712              	.LVL73:
+ 206:Src/LoRa.c    **** 	HAL_Delay(5);
+ 713              		.loc 1 206 2 is_stmt 1 view .LVU162
+ 714 001a D2B2     		uxtb	r2, r2
+ 206:Src/LoRa.c    **** 	HAL_Delay(5);
+ 715              		.loc 1 206 2 is_stmt 0 view .LVU163
+ 716 001c 0721     		movs	r1, #7
+ARM GAS  /tmp/ccnyvPUC.s 			page 21
+
+
+ 717 001e 2846     		mov	r0, r5
+ 718 0020 FFF7FEFF 		bl	LoRa_write
+ 719              	.LVL74:
+ 207:Src/LoRa.c    **** 
+ 720              		.loc 1 207 2 is_stmt 1 view .LVU164
+ 721 0024 0520     		movs	r0, #5
+ 722 0026 FFF7FEFF 		bl	HAL_Delay
+ 723              	.LVL75:
+ 210:Src/LoRa.c    **** 	LoRa_write(_LoRa, RegFrLsb, data);
+ 724              		.loc 1 210 2 view .LVU165
+ 211:Src/LoRa.c    **** 	HAL_Delay(5);
+ 725              		.loc 1 211 2 view .LVU166
+ 726 002a 0022     		movs	r2, #0
+ 727 002c 0821     		movs	r1, #8
+ 728 002e 2846     		mov	r0, r5
+ 729 0030 FFF7FEFF 		bl	LoRa_write
+ 730              	.LVL76:
+ 212:Src/LoRa.c    **** }
+ 731              		.loc 1 212 2 view .LVU167
+ 732 0034 0520     		movs	r0, #5
+ 733 0036 FFF7FEFF 		bl	HAL_Delay
+ 734              	.LVL77:
+ 213:Src/LoRa.c    **** 
+ 735              		.loc 1 213 1 is_stmt 0 view .LVU168
+ 736 003a 38BD     		pop	{r3, r4, r5, pc}
+ 213:Src/LoRa.c    **** 
+ 737              		.loc 1 213 1 view .LVU169
+ 738              		.cfi_endproc
+ 739              	.LFE141:
+ 741              		.section	.text.LoRa_setSpreadingFactor,"ax",%progbits
+ 742              		.align	1
+ 743              		.global	LoRa_setSpreadingFactor
+ 744              		.syntax unified
+ 745              		.thumb
+ 746              		.thumb_func
+ 748              	LoRa_setSpreadingFactor:
+ 749              	.LVL78:
+ 750              	.LFB142:
+ 226:Src/LoRa.c    **** 	uint8_t	data;
+ 751              		.loc 1 226 50 is_stmt 1 view -0
+ 752              		.cfi_startproc
+ 753              		@ args = 0, pretend = 0, frame = 0
+ 754              		@ frame_needed = 0, uses_anonymous_args = 0
+ 226:Src/LoRa.c    **** 	uint8_t	data;
+ 755              		.loc 1 226 50 is_stmt 0 view .LVU171
+ 756 0000 70B5     		push	{r4, r5, r6, lr}
+ 757              	.LCFI17:
+ 758              		.cfi_def_cfa_offset 16
+ 759              		.cfi_offset 4, -16
+ 760              		.cfi_offset 5, -12
+ 761              		.cfi_offset 6, -8
+ 762              		.cfi_offset 14, -4
+ 763 0002 0546     		mov	r5, r0
+ 227:Src/LoRa.c    **** 	uint8_t	read;
+ 764              		.loc 1 227 2 is_stmt 1 view .LVU172
+ 228:Src/LoRa.c    **** 
+ 765              		.loc 1 228 2 view .LVU173
+ARM GAS  /tmp/ccnyvPUC.s 			page 22
+
+
+ 230:Src/LoRa.c    **** 		SF = 12;
+ 766              		.loc 1 230 2 view .LVU174
+ 230:Src/LoRa.c    **** 		SF = 12;
+ 767              		.loc 1 230 4 is_stmt 0 view .LVU175
+ 768 0004 0C29     		cmp	r1, #12
+ 769 0006 04DC     		bgt	.L38
+ 770 0008 0C46     		mov	r4, r1
+ 232:Src/LoRa.c    **** 		SF = 7;
+ 771              		.loc 1 232 2 is_stmt 1 view .LVU176
+ 232:Src/LoRa.c    **** 		SF = 7;
+ 772              		.loc 1 232 4 is_stmt 0 view .LVU177
+ 773 000a 0629     		cmp	r1, #6
+ 774 000c 02DC     		bgt	.L37
+ 233:Src/LoRa.c    **** 
+ 775              		.loc 1 233 6 view .LVU178
+ 776 000e 0724     		movs	r4, #7
+ 777 0010 00E0     		b	.L37
+ 778              	.L38:
+ 231:Src/LoRa.c    **** 	if(SF<7)
+ 779              		.loc 1 231 6 view .LVU179
+ 780 0012 0C24     		movs	r4, #12
+ 781              	.L37:
+ 782              	.LVL79:
+ 235:Src/LoRa.c    **** 	HAL_Delay(10);
+ 783              		.loc 1 235 2 is_stmt 1 view .LVU180
+ 235:Src/LoRa.c    **** 	HAL_Delay(10);
+ 784              		.loc 1 235 9 is_stmt 0 view .LVU181
+ 785 0014 1E21     		movs	r1, #30
+ 786 0016 2846     		mov	r0, r5
+ 787              	.LVL80:
+ 235:Src/LoRa.c    **** 	HAL_Delay(10);
+ 788              		.loc 1 235 9 view .LVU182
+ 789 0018 FFF7FEFF 		bl	LoRa_read
+ 790              	.LVL81:
+ 791 001c 0646     		mov	r6, r0
+ 792              	.LVL82:
+ 236:Src/LoRa.c    **** 
+ 793              		.loc 1 236 2 is_stmt 1 view .LVU183
+ 794 001e 0A20     		movs	r0, #10
+ 795 0020 FFF7FEFF 		bl	HAL_Delay
+ 796              	.LVL83:
+ 238:Src/LoRa.c    **** 	LoRa_write(_LoRa, RegModemConfig2, data);
+ 797              		.loc 1 238 2 view .LVU184
+ 238:Src/LoRa.c    **** 	LoRa_write(_LoRa, RegModemConfig2, data);
+ 798              		.loc 1 238 13 is_stmt 0 view .LVU185
+ 799 0024 2201     		lsls	r2, r4, #4
+ 800 0026 D2B2     		uxtb	r2, r2
+ 238:Src/LoRa.c    **** 	LoRa_write(_LoRa, RegModemConfig2, data);
+ 801              		.loc 1 238 27 view .LVU186
+ 802 0028 06F00F00 		and	r0, r6, #15
+ 238:Src/LoRa.c    **** 	LoRa_write(_LoRa, RegModemConfig2, data);
+ 803              		.loc 1 238 7 view .LVU187
+ 804 002c 0244     		add	r2, r2, r0
+ 805              	.LVL84:
+ 239:Src/LoRa.c    **** 	HAL_Delay(10);
+ 806              		.loc 1 239 2 is_stmt 1 view .LVU188
+ 807 002e D2B2     		uxtb	r2, r2
+ARM GAS  /tmp/ccnyvPUC.s 			page 23
+
+
+ 239:Src/LoRa.c    **** 	HAL_Delay(10);
+ 808              		.loc 1 239 2 is_stmt 0 view .LVU189
+ 809 0030 1E21     		movs	r1, #30
+ 810 0032 2846     		mov	r0, r5
+ 811 0034 FFF7FEFF 		bl	LoRa_write
+ 812              	.LVL85:
+ 240:Src/LoRa.c    **** 	
+ 813              		.loc 1 240 2 is_stmt 1 view .LVU190
+ 814 0038 0A20     		movs	r0, #10
+ 815 003a FFF7FEFF 		bl	HAL_Delay
+ 816              	.LVL86:
+ 242:Src/LoRa.c    **** }
+ 817              		.loc 1 242 2 view .LVU191
+ 818 003e 2846     		mov	r0, r5
+ 819 0040 FFF7FEFF 		bl	LoRa_setAutoLDO
+ 820              	.LVL87:
+ 243:Src/LoRa.c    **** 
+ 821              		.loc 1 243 1 is_stmt 0 view .LVU192
+ 822 0044 70BD     		pop	{r4, r5, r6, pc}
+ 243:Src/LoRa.c    **** 
+ 823              		.loc 1 243 1 view .LVU193
+ 824              		.cfi_endproc
+ 825              	.LFE142:
+ 827              		.section	.text.LoRa_setPower,"ax",%progbits
+ 828              		.align	1
+ 829              		.global	LoRa_setPower
+ 830              		.syntax unified
+ 831              		.thumb
+ 832              		.thumb_func
+ 834              	LoRa_setPower:
+ 835              	.LVL88:
+ 836              	.LFB143:
+ 256:Src/LoRa.c    **** 	LoRa_write(_LoRa, RegPaConfig, power);
+ 837              		.loc 1 256 47 is_stmt 1 view -0
+ 838              		.cfi_startproc
+ 839              		@ args = 0, pretend = 0, frame = 0
+ 840              		@ frame_needed = 0, uses_anonymous_args = 0
+ 256:Src/LoRa.c    **** 	LoRa_write(_LoRa, RegPaConfig, power);
+ 841              		.loc 1 256 47 is_stmt 0 view .LVU195
+ 842 0000 08B5     		push	{r3, lr}
+ 843              	.LCFI18:
+ 844              		.cfi_def_cfa_offset 8
+ 845              		.cfi_offset 3, -8
+ 846              		.cfi_offset 14, -4
+ 847 0002 0A46     		mov	r2, r1
+ 257:Src/LoRa.c    **** 	HAL_Delay(10);
+ 848              		.loc 1 257 2 is_stmt 1 view .LVU196
+ 849 0004 0921     		movs	r1, #9
+ 850              	.LVL89:
+ 257:Src/LoRa.c    **** 	HAL_Delay(10);
+ 851              		.loc 1 257 2 is_stmt 0 view .LVU197
+ 852 0006 FFF7FEFF 		bl	LoRa_write
+ 853              	.LVL90:
+ 258:Src/LoRa.c    **** }
+ 854              		.loc 1 258 2 is_stmt 1 view .LVU198
+ 855 000a 0A20     		movs	r0, #10
+ 856 000c FFF7FEFF 		bl	HAL_Delay
+ARM GAS  /tmp/ccnyvPUC.s 			page 24
+
+
+ 857              	.LVL91:
+ 259:Src/LoRa.c    **** 
+ 858              		.loc 1 259 1 is_stmt 0 view .LVU199
+ 859 0010 08BD     		pop	{r3, pc}
+ 860              		.cfi_endproc
+ 861              	.LFE143:
+ 863              		.section	.text.LoRa_setOCP,"ax",%progbits
+ 864              		.align	1
+ 865              		.global	LoRa_setOCP
+ 866              		.syntax unified
+ 867              		.thumb
+ 868              		.thumb_func
+ 870              	LoRa_setOCP:
+ 871              	.LVL92:
+ 872              	.LFB144:
+ 272:Src/LoRa.c    **** 	uint8_t	OcpTrim = 0;
+ 873              		.loc 1 272 47 is_stmt 1 view -0
+ 874              		.cfi_startproc
+ 875              		@ args = 0, pretend = 0, frame = 0
+ 876              		@ frame_needed = 0, uses_anonymous_args = 0
+ 272:Src/LoRa.c    **** 	uint8_t	OcpTrim = 0;
+ 877              		.loc 1 272 47 is_stmt 0 view .LVU201
+ 878 0000 08B5     		push	{r3, lr}
+ 879              	.LCFI19:
+ 880              		.cfi_def_cfa_offset 8
+ 881              		.cfi_offset 3, -8
+ 882              		.cfi_offset 14, -4
+ 273:Src/LoRa.c    **** 
+ 883              		.loc 1 273 2 is_stmt 1 view .LVU202
+ 884              	.LVL93:
+ 275:Src/LoRa.c    **** 		current = 45;
+ 885              		.loc 1 275 2 view .LVU203
+ 275:Src/LoRa.c    **** 		current = 45;
+ 886              		.loc 1 275 4 is_stmt 0 view .LVU204
+ 887 0002 2C29     		cmp	r1, #44
+ 888 0004 0DD9     		bls	.L47
+ 277:Src/LoRa.c    **** 		current = 240;
+ 889              		.loc 1 277 2 is_stmt 1 view .LVU205
+ 277:Src/LoRa.c    **** 		current = 240;
+ 890              		.loc 1 277 4 is_stmt 0 view .LVU206
+ 891 0006 F029     		cmp	r1, #240
+ 892 0008 0CD9     		bls	.L44
+ 278:Src/LoRa.c    **** 
+ 893              		.loc 1 278 11 view .LVU207
+ 894 000a F021     		movs	r1, #240
+ 895              	.LVL94:
+ 896              	.L45:
+ 282:Src/LoRa.c    **** 		OcpTrim = (current + 30)/10;
+ 897              		.loc 1 282 7 is_stmt 1 view .LVU208
+ 282:Src/LoRa.c    **** 		OcpTrim = (current + 30)/10;
+ 898              		.loc 1 282 9 is_stmt 0 view .LVU209
+ 899 000c F029     		cmp	r1, #240
+ 900 000e 1CD8     		bhi	.L49
+ 283:Src/LoRa.c    **** 
+ 901              		.loc 1 283 3 is_stmt 1 view .LVU210
+ 283:Src/LoRa.c    **** 
+ 902              		.loc 1 283 22 is_stmt 0 view .LVU211
+ARM GAS  /tmp/ccnyvPUC.s 			page 25
+
+
+ 903 0010 1E31     		adds	r1, r1, #30
+ 283:Src/LoRa.c    **** 
+ 904              		.loc 1 283 27 view .LVU212
+ 905 0012 0F4B     		ldr	r3, .L51
+ 906 0014 83FB0123 		smull	r2, r3, r3, r1
+ 907 0018 CA17     		asrs	r2, r1, #31
+ 908 001a C2EBA302 		rsb	r2, r2, r3, asr #2
+ 283:Src/LoRa.c    **** 
+ 909              		.loc 1 283 11 view .LVU213
+ 910 001e D2B2     		uxtb	r2, r2
+ 911              	.LVL95:
+ 283:Src/LoRa.c    **** 
+ 912              		.loc 1 283 11 view .LVU214
+ 913 0020 0AE0     		b	.L46
+ 914              	.LVL96:
+ 915              	.L47:
+ 276:Src/LoRa.c    **** 	if(current>240)
+ 916              		.loc 1 276 11 view .LVU215
+ 917 0022 2D21     		movs	r1, #45
+ 918              	.LVL97:
+ 919              	.L44:
+ 280:Src/LoRa.c    **** 		OcpTrim = (current - 45)/5;
+ 920              		.loc 1 280 2 is_stmt 1 view .LVU216
+ 280:Src/LoRa.c    **** 		OcpTrim = (current - 45)/5;
+ 921              		.loc 1 280 4 is_stmt 0 view .LVU217
+ 922 0024 7829     		cmp	r1, #120
+ 923 0026 F1D8     		bhi	.L45
+ 281:Src/LoRa.c    **** 	else if(current <= 240)
+ 924              		.loc 1 281 3 is_stmt 1 view .LVU218
+ 281:Src/LoRa.c    **** 	else if(current <= 240)
+ 925              		.loc 1 281 22 is_stmt 0 view .LVU219
+ 926 0028 2D39     		subs	r1, r1, #45
+ 927              	.LVL98:
+ 281:Src/LoRa.c    **** 	else if(current <= 240)
+ 928              		.loc 1 281 27 view .LVU220
+ 929 002a 094B     		ldr	r3, .L51
+ 930 002c 83FB0123 		smull	r2, r3, r3, r1
+ 931 0030 CA17     		asrs	r2, r1, #31
+ 932 0032 C2EB6302 		rsb	r2, r2, r3, asr #1
+ 281:Src/LoRa.c    **** 	else if(current <= 240)
+ 933              		.loc 1 281 11 view .LVU221
+ 934 0036 D2B2     		uxtb	r2, r2
+ 935              	.LVL99:
+ 936              	.L46:
+ 285:Src/LoRa.c    **** 	LoRa_write(_LoRa, RegOcp, OcpTrim);
+ 937              		.loc 1 285 2 is_stmt 1 view .LVU222
+ 285:Src/LoRa.c    **** 	LoRa_write(_LoRa, RegOcp, OcpTrim);
+ 938              		.loc 1 285 10 is_stmt 0 view .LVU223
+ 939 0038 2032     		adds	r2, r2, #32
+ 940              	.LVL100:
+ 286:Src/LoRa.c    **** 	HAL_Delay(10);
+ 941              		.loc 1 286 2 is_stmt 1 view .LVU224
+ 942 003a D2B2     		uxtb	r2, r2
+ 286:Src/LoRa.c    **** 	HAL_Delay(10);
+ 943              		.loc 1 286 2 is_stmt 0 view .LVU225
+ 944 003c 0B21     		movs	r1, #11
+ 945 003e FFF7FEFF 		bl	LoRa_write
+ARM GAS  /tmp/ccnyvPUC.s 			page 26
+
+
+ 946              	.LVL101:
+ 287:Src/LoRa.c    **** }
+ 947              		.loc 1 287 2 is_stmt 1 view .LVU226
+ 948 0042 0A20     		movs	r0, #10
+ 949 0044 FFF7FEFF 		bl	HAL_Delay
+ 950              	.LVL102:
+ 288:Src/LoRa.c    **** 
+ 951              		.loc 1 288 1 is_stmt 0 view .LVU227
+ 952 0048 08BD     		pop	{r3, pc}
+ 953              	.LVL103:
+ 954              	.L49:
+ 273:Src/LoRa.c    **** 
+ 955              		.loc 1 273 10 view .LVU228
+ 956 004a 0022     		movs	r2, #0
+ 957 004c F4E7     		b	.L46
+ 958              	.L52:
+ 959 004e 00BF     		.align	2
+ 960              	.L51:
+ 961 0050 67666666 		.word	1717986919
+ 962              		.cfi_endproc
+ 963              	.LFE144:
+ 965              		.section	.text.LoRa_setTOMsb_setCRCon,"ax",%progbits
+ 966              		.align	1
+ 967              		.global	LoRa_setTOMsb_setCRCon
+ 968              		.syntax unified
+ 969              		.thumb
+ 970              		.thumb_func
+ 972              	LoRa_setTOMsb_setCRCon:
+ 973              	.LVL104:
+ 974              	.LFB145:
+ 300:Src/LoRa.c    **** 	uint8_t read, data;
+ 975              		.loc 1 300 41 is_stmt 1 view -0
+ 976              		.cfi_startproc
+ 977              		@ args = 0, pretend = 0, frame = 0
+ 978              		@ frame_needed = 0, uses_anonymous_args = 0
+ 300:Src/LoRa.c    **** 	uint8_t read, data;
+ 979              		.loc 1 300 41 is_stmt 0 view .LVU230
+ 980 0000 10B5     		push	{r4, lr}
+ 981              	.LCFI20:
+ 982              		.cfi_def_cfa_offset 8
+ 983              		.cfi_offset 4, -8
+ 984              		.cfi_offset 14, -4
+ 985 0002 0446     		mov	r4, r0
+ 301:Src/LoRa.c    **** 
+ 986              		.loc 1 301 2 is_stmt 1 view .LVU231
+ 303:Src/LoRa.c    **** 
+ 987              		.loc 1 303 2 view .LVU232
+ 303:Src/LoRa.c    **** 
+ 988              		.loc 1 303 9 is_stmt 0 view .LVU233
+ 989 0004 1E21     		movs	r1, #30
+ 990 0006 FFF7FEFF 		bl	LoRa_read
+ 991              	.LVL105:
+ 305:Src/LoRa.c    **** 	LoRa_write(_LoRa, RegModemConfig2, data);\
+ 992              		.loc 1 305 2 is_stmt 1 view .LVU234
+ 305:Src/LoRa.c    **** 	LoRa_write(_LoRa, RegModemConfig2, data);\
+ 993              		.loc 1 305 7 is_stmt 0 view .LVU235
+ 994 000a 40F00702 		orr	r2, r0, #7
+ARM GAS  /tmp/ccnyvPUC.s 			page 27
+
+
+ 995              	.LVL106:
+ 306:Src/LoRa.c    **** 	HAL_Delay(10);
+ 996              		.loc 1 306 2 is_stmt 1 view .LVU236
+ 997 000e D2B2     		uxtb	r2, r2
+ 306:Src/LoRa.c    **** 	HAL_Delay(10);
+ 998              		.loc 1 306 2 is_stmt 0 view .LVU237
+ 999 0010 1E21     		movs	r1, #30
+ 1000 0012 2046     		mov	r0, r4
+ 1001              	.LVL107:
+ 306:Src/LoRa.c    **** 	HAL_Delay(10);
+ 1002              		.loc 1 306 2 view .LVU238
+ 1003 0014 FFF7FEFF 		bl	LoRa_write
+ 1004              	.LVL108:
+ 307:Src/LoRa.c    **** }
+ 1005              		.loc 1 307 2 is_stmt 1 view .LVU239
+ 1006 0018 0A20     		movs	r0, #10
+ 1007 001a FFF7FEFF 		bl	HAL_Delay
+ 1008              	.LVL109:
+ 308:Src/LoRa.c    **** 
+ 1009              		.loc 1 308 1 is_stmt 0 view .LVU240
+ 1010 001e 10BD     		pop	{r4, pc}
+ 308:Src/LoRa.c    **** 
+ 1011              		.loc 1 308 1 view .LVU241
+ 1012              		.cfi_endproc
+ 1013              	.LFE145:
+ 1015              		.section	.text.LoRa_setSyncWord,"ax",%progbits
+ 1016              		.align	1
+ 1017              		.global	LoRa_setSyncWord
+ 1018              		.syntax unified
+ 1019              		.thumb
+ 1020              		.thumb_func
+ 1022              	LoRa_setSyncWord:
+ 1023              	.LVL110:
+ 1024              	.LFB146:
+ 320:Src/LoRa.c    **** 	LoRa_write(_LoRa, RegSyncWord, syncword);
+ 1025              		.loc 1 320 53 is_stmt 1 view -0
+ 1026              		.cfi_startproc
+ 1027              		@ args = 0, pretend = 0, frame = 0
+ 1028              		@ frame_needed = 0, uses_anonymous_args = 0
+ 320:Src/LoRa.c    **** 	LoRa_write(_LoRa, RegSyncWord, syncword);
+ 1029              		.loc 1 320 53 is_stmt 0 view .LVU243
+ 1030 0000 08B5     		push	{r3, lr}
+ 1031              	.LCFI21:
+ 1032              		.cfi_def_cfa_offset 8
+ 1033              		.cfi_offset 3, -8
+ 1034              		.cfi_offset 14, -4
+ 1035 0002 0A46     		mov	r2, r1
+ 321:Src/LoRa.c    **** 	HAL_Delay(10);
+ 1036              		.loc 1 321 2 is_stmt 1 view .LVU244
+ 1037 0004 3921     		movs	r1, #57
+ 1038              	.LVL111:
+ 321:Src/LoRa.c    **** 	HAL_Delay(10);
+ 1039              		.loc 1 321 2 is_stmt 0 view .LVU245
+ 1040 0006 FFF7FEFF 		bl	LoRa_write
+ 1041              	.LVL112:
+ 322:Src/LoRa.c    **** }
+ 1042              		.loc 1 322 2 is_stmt 1 view .LVU246
+ARM GAS  /tmp/ccnyvPUC.s 			page 28
+
+
+ 1043 000a 0A20     		movs	r0, #10
+ 1044 000c FFF7FEFF 		bl	HAL_Delay
+ 1045              	.LVL113:
+ 323:Src/LoRa.c    **** 
+ 1046              		.loc 1 323 1 is_stmt 0 view .LVU247
+ 1047 0010 08BD     		pop	{r3, pc}
+ 1048              		.cfi_endproc
+ 1049              	.LFE146:
+ 1051              		.section	.text.LoRa_BurstWrite,"ax",%progbits
+ 1052              		.align	1
+ 1053              		.global	LoRa_BurstWrite
+ 1054              		.syntax unified
+ 1055              		.thumb
+ 1056              		.thumb_func
+ 1058              	LoRa_BurstWrite:
+ 1059              	.LVL114:
+ 1060              	.LFB149:
+ 368:Src/LoRa.c    **** 
+ 369:Src/LoRa.c    **** /* ----------------------------------------------------------------------------- *\
+ 370:Src/LoRa.c    **** 		name        : LoRa_BurstWrite
+ 371:Src/LoRa.c    **** 
+ 372:Src/LoRa.c    **** 		description : write a set of values in a register by an address respectively
+ 373:Src/LoRa.c    **** 
+ 374:Src/LoRa.c    **** 		arguments   :
+ 375:Src/LoRa.c    **** 			LoRa*   LoRa        --> LoRa object handler
+ 376:Src/LoRa.c    **** 			uint8_t address     -->	address of the register e.g 0x1D
+ 377:Src/LoRa.c    **** 			uint8_t *value      --> address of values that you want to write
+ 378:Src/LoRa.c    **** 
+ 379:Src/LoRa.c    **** 		returns     : Nothing
+ 380:Src/LoRa.c    **** \* ----------------------------------------------------------------------------- */
+ 381:Src/LoRa.c    **** void LoRa_BurstWrite(LoRa* _LoRa, uint8_t address, uint8_t *value, uint8_t length){
+ 1061              		.loc 1 381 83 is_stmt 1 view -0
+ 1062              		.cfi_startproc
+ 1063              		@ args = 0, pretend = 0, frame = 8
+ 1064              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1065              		.loc 1 381 83 is_stmt 0 view .LVU249
+ 1066 0000 70B5     		push	{r4, r5, r6, lr}
+ 1067              	.LCFI22:
+ 1068              		.cfi_def_cfa_offset 16
+ 1069              		.cfi_offset 4, -16
+ 1070              		.cfi_offset 5, -12
+ 1071              		.cfi_offset 6, -8
+ 1072              		.cfi_offset 14, -4
+ 1073 0002 82B0     		sub	sp, sp, #8
+ 1074              	.LCFI23:
+ 1075              		.cfi_def_cfa_offset 24
+ 1076 0004 0446     		mov	r4, r0
+ 1077 0006 1546     		mov	r5, r2
+ 1078 0008 1E46     		mov	r6, r3
+ 382:Src/LoRa.c    **** 	uint8_t addr;
+ 1079              		.loc 1 382 2 is_stmt 1 view .LVU250
+ 383:Src/LoRa.c    **** 	addr = address | 0x80;
+ 1080              		.loc 1 383 2 view .LVU251
+ 1081              		.loc 1 383 7 is_stmt 0 view .LVU252
+ 1082 000a 61F07F01 		orn	r1, r1, #127
+ 1083              	.LVL115:
+ 1084              		.loc 1 383 7 view .LVU253
+ARM GAS  /tmp/ccnyvPUC.s 			page 29
+
+
+ 1085 000e 8DF80710 		strb	r1, [sp, #7]
+ 384:Src/LoRa.c    **** 
+ 385:Src/LoRa.c    **** 	//NSS = 1
+ 386:Src/LoRa.c    **** 	HAL_GPIO_WritePin(_LoRa->CS_port, _LoRa->CS_pin, GPIO_PIN_RESET);
+ 1086              		.loc 1 386 2 is_stmt 1 view .LVU254
+ 1087 0012 0022     		movs	r2, #0
+ 1088              	.LVL116:
+ 1089              		.loc 1 386 2 is_stmt 0 view .LVU255
+ 1090 0014 8188     		ldrh	r1, [r0, #4]
+ 1091 0016 0068     		ldr	r0, [r0]
+ 1092              	.LVL117:
+ 1093              		.loc 1 386 2 view .LVU256
+ 1094 0018 FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 1095              	.LVL118:
+ 387:Src/LoRa.c    **** 	
+ 388:Src/LoRa.c    **** 	HAL_SPI_Transmit(_LoRa->hSPIx, &addr, 1, TRANSMIT_TIMEOUT);
+ 1096              		.loc 1 388 2 is_stmt 1 view .LVU257
+ 1097 001c 4FF4FA63 		mov	r3, #2000
+ 1098 0020 0122     		movs	r2, #1
+ 1099 0022 0DF10701 		add	r1, sp, #7
+ 1100 0026 A069     		ldr	r0, [r4, #24]
+ 1101 0028 FFF7FEFF 		bl	HAL_SPI_Transmit
+ 1102              	.LVL119:
+ 389:Src/LoRa.c    **** 	while (HAL_SPI_GetState(_LoRa->hSPIx) != HAL_SPI_STATE_READY)
+ 1103              		.loc 1 389 2 view .LVU258
+ 1104              	.L58:
+ 1105              		.loc 1 389 40 discriminator 1 view .LVU259
+ 1106              		.loc 1 389 9 is_stmt 0 discriminator 1 view .LVU260
+ 1107 002c A069     		ldr	r0, [r4, #24]
+ 1108 002e FFF7FEFF 		bl	HAL_SPI_GetState
+ 1109              	.LVL120:
+ 1110              		.loc 1 389 40 discriminator 2 view .LVU261
+ 1111 0032 0128     		cmp	r0, #1
+ 1112 0034 FAD1     		bne	.L58
+ 390:Src/LoRa.c    **** 		;
+ 391:Src/LoRa.c    **** 	//Write data in FiFo
+ 392:Src/LoRa.c    **** 	HAL_SPI_Transmit(_LoRa->hSPIx, value, length, TRANSMIT_TIMEOUT);
+ 1113              		.loc 1 392 2 is_stmt 1 view .LVU262
+ 1114 0036 4FF4FA63 		mov	r3, #2000
+ 1115 003a 3246     		mov	r2, r6
+ 1116 003c 2946     		mov	r1, r5
+ 1117 003e A069     		ldr	r0, [r4, #24]
+ 1118 0040 FFF7FEFF 		bl	HAL_SPI_Transmit
+ 1119              	.LVL121:
+ 393:Src/LoRa.c    **** 	while (HAL_SPI_GetState(_LoRa->hSPIx) != HAL_SPI_STATE_READY)
+ 1120              		.loc 1 393 2 view .LVU263
+ 1121              	.L59:
+ 1122              		.loc 1 393 40 discriminator 1 view .LVU264
+ 1123              		.loc 1 393 9 is_stmt 0 discriminator 1 view .LVU265
+ 1124 0044 A069     		ldr	r0, [r4, #24]
+ 1125 0046 FFF7FEFF 		bl	HAL_SPI_GetState
+ 1126              	.LVL122:
+ 1127              		.loc 1 393 40 discriminator 2 view .LVU266
+ 1128 004a 0128     		cmp	r0, #1
+ 1129 004c FAD1     		bne	.L59
+ 394:Src/LoRa.c    **** 		;
+ 395:Src/LoRa.c    **** 	//NSS = 0
+ARM GAS  /tmp/ccnyvPUC.s 			page 30
+
+
+ 396:Src/LoRa.c    **** 	//HAL_Delay(5);
+ 397:Src/LoRa.c    **** 	HAL_GPIO_WritePin(_LoRa->CS_port, _LoRa->CS_pin, GPIO_PIN_SET);
+ 1130              		.loc 1 397 2 is_stmt 1 view .LVU267
+ 1131 004e 0122     		movs	r2, #1
+ 1132 0050 A188     		ldrh	r1, [r4, #4]
+ 1133 0052 2068     		ldr	r0, [r4]
+ 1134 0054 FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 1135              	.LVL123:
+ 398:Src/LoRa.c    **** }
+ 1136              		.loc 1 398 1 is_stmt 0 view .LVU268
+ 1137 0058 02B0     		add	sp, sp, #8
+ 1138              	.LCFI24:
+ 1139              		.cfi_def_cfa_offset 16
+ 1140              		@ sp needed
+ 1141 005a 70BD     		pop	{r4, r5, r6, pc}
+ 1142              		.loc 1 398 1 view .LVU269
+ 1143              		.cfi_endproc
+ 1144              	.LFE149:
+ 1146              		.section	.text.LoRa_isvalid,"ax",%progbits
+ 1147              		.align	1
+ 1148              		.global	LoRa_isvalid
+ 1149              		.syntax unified
+ 1150              		.thumb
+ 1151              		.thumb_func
+ 1153              	LoRa_isvalid:
+ 1154              	.LVL124:
+ 1155              	.LFB150:
+ 399:Src/LoRa.c    **** /* ----------------------------------------------------------------------------- *\
+ 400:Src/LoRa.c    **** 		name        : LoRa_isvalid
+ 401:Src/LoRa.c    **** 
+ 402:Src/LoRa.c    **** 		description : check the LoRa instruct values
+ 403:Src/LoRa.c    **** 
+ 404:Src/LoRa.c    **** 		arguments   :
+ 405:Src/LoRa.c    **** 			LoRa* LoRa --> LoRa object handler
+ 406:Src/LoRa.c    **** 
+ 407:Src/LoRa.c    **** 		returns     : returns 1 if all of the values were given, otherwise returns 0
+ 408:Src/LoRa.c    **** \* ----------------------------------------------------------------------------- */
+ 409:Src/LoRa.c    **** uint8_t LoRa_isvalid(LoRa* _LoRa){
+ 1156              		.loc 1 409 34 is_stmt 1 view -0
+ 1157              		.cfi_startproc
+ 1158              		@ args = 0, pretend = 0, frame = 0
+ 1159              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1160              		@ link register save eliminated.
+ 410:Src/LoRa.c    **** 
+ 411:Src/LoRa.c    **** 	return 1;
+ 1161              		.loc 1 411 2 view .LVU271
+ 412:Src/LoRa.c    **** }
+ 1162              		.loc 1 412 1 is_stmt 0 view .LVU272
+ 1163 0000 0120     		movs	r0, #1
+ 1164              	.LVL125:
+ 1165              		.loc 1 412 1 view .LVU273
+ 1166 0002 7047     		bx	lr
+ 1167              		.cfi_endproc
+ 1168              	.LFE150:
+ 1170              		.section	.text.LoRa_transmit,"ax",%progbits
+ 1171              		.align	1
+ 1172              		.global	LoRa_transmit
+ARM GAS  /tmp/ccnyvPUC.s 			page 31
+
+
+ 1173              		.syntax unified
+ 1174              		.thumb
+ 1175              		.thumb_func
+ 1177              	LoRa_transmit:
+ 1178              	.LVL126:
+ 1179              	.LFB151:
+ 413:Src/LoRa.c    **** 
+ 414:Src/LoRa.c    **** /* ----------------------------------------------------------------------------- *\
+ 415:Src/LoRa.c    **** 		name        : LoRa_transmit
+ 416:Src/LoRa.c    **** 
+ 417:Src/LoRa.c    **** 		description : Transmit data
+ 418:Src/LoRa.c    **** 
+ 419:Src/LoRa.c    **** 		arguments   :
+ 420:Src/LoRa.c    **** 			LoRa*    LoRa     --> LoRa object handler
+ 421:Src/LoRa.c    **** 			uint8_t  data			--> A pointer to the data you wanna send
+ 422:Src/LoRa.c    **** 			uint8_t	 length   --> Size of your data in Bytes
+ 423:Src/LoRa.c    **** 			uint16_t timeOut	--> Timeout in milliseconds
+ 424:Src/LoRa.c    **** 		returns     : 1 in case of success, 0 in case of timeout
+ 425:Src/LoRa.c    **** \* ----------------------------------------------------------------------------- */
+ 426:Src/LoRa.c    **** uint8_t LoRa_transmit(LoRa* _LoRa, uint8_t* data, uint8_t length, uint16_t timeout){
+ 1180              		.loc 1 426 84 is_stmt 1 view -0
+ 1181              		.cfi_startproc
+ 1182              		@ args = 0, pretend = 0, frame = 0
+ 1183              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1184              		.loc 1 426 84 is_stmt 0 view .LVU275
+ 1185 0000 2DE9F041 		push	{r4, r5, r6, r7, r8, lr}
+ 1186              	.LCFI25:
+ 1187              		.cfi_def_cfa_offset 24
+ 1188              		.cfi_offset 4, -24
+ 1189              		.cfi_offset 5, -20
+ 1190              		.cfi_offset 6, -16
+ 1191              		.cfi_offset 7, -12
+ 1192              		.cfi_offset 8, -8
+ 1193              		.cfi_offset 14, -4
+ 1194 0004 0646     		mov	r6, r0
+ 1195 0006 0F46     		mov	r7, r1
+ 1196 0008 1546     		mov	r5, r2
+ 1197 000a 1C46     		mov	r4, r3
+ 427:Src/LoRa.c    **** 	uint8_t read;
+ 1198              		.loc 1 427 2 is_stmt 1 view .LVU276
+ 428:Src/LoRa.c    **** 
+ 429:Src/LoRa.c    **** 	int mode = _LoRa->current_mode;
+ 1199              		.loc 1 429 2 view .LVU277
+ 1200              		.loc 1 429 6 is_stmt 0 view .LVU278
+ 1201 000c C369     		ldr	r3, [r0, #28]
+ 1202              	.LVL127:
+ 1203              		.loc 1 429 6 view .LVU279
+ 1204 000e 9846     		mov	r8, r3
+ 1205              	.LVL128:
+ 430:Src/LoRa.c    **** 	LoRa_gotoMode(_LoRa, STNBY_MODE);
+ 1206              		.loc 1 430 2 is_stmt 1 view .LVU280
+ 1207 0010 0121     		movs	r1, #1
+ 1208              	.LVL129:
+ 1209              		.loc 1 430 2 is_stmt 0 view .LVU281
+ 1210 0012 FFF7FEFF 		bl	LoRa_gotoMode
+ 1211              	.LVL130:
+ 431:Src/LoRa.c    **** 	read = LoRa_read(_LoRa, RegFiFoTxBaseAddr);
+ARM GAS  /tmp/ccnyvPUC.s 			page 32
+
+
+ 1212              		.loc 1 431 2 is_stmt 1 view .LVU282
+ 1213              		.loc 1 431 9 is_stmt 0 view .LVU283
+ 1214 0016 0E21     		movs	r1, #14
+ 1215 0018 3046     		mov	r0, r6
+ 1216 001a FFF7FEFF 		bl	LoRa_read
+ 1217              	.LVL131:
+ 1218 001e 0246     		mov	r2, r0
+ 1219              	.LVL132:
+ 432:Src/LoRa.c    **** 	LoRa_write(_LoRa, RegFiFoAddPtr, read);
+ 1220              		.loc 1 432 2 is_stmt 1 view .LVU284
+ 1221 0020 0D21     		movs	r1, #13
+ 1222 0022 3046     		mov	r0, r6
+ 1223 0024 FFF7FEFF 		bl	LoRa_write
+ 1224              	.LVL133:
+ 433:Src/LoRa.c    **** 	LoRa_write(_LoRa, RegPayloadLength, length);
+ 1225              		.loc 1 433 2 view .LVU285
+ 1226 0028 2A46     		mov	r2, r5
+ 1227 002a 2221     		movs	r1, #34
+ 1228 002c 3046     		mov	r0, r6
+ 1229 002e FFF7FEFF 		bl	LoRa_write
+ 1230              	.LVL134:
+ 434:Src/LoRa.c    **** 	LoRa_BurstWrite(_LoRa, RegFiFo, data, length);
+ 1231              		.loc 1 434 2 view .LVU286
+ 1232 0032 2B46     		mov	r3, r5
+ 1233 0034 3A46     		mov	r2, r7
+ 1234 0036 0021     		movs	r1, #0
+ 1235 0038 3046     		mov	r0, r6
+ 1236 003a FFF7FEFF 		bl	LoRa_BurstWrite
+ 1237              	.LVL135:
+ 435:Src/LoRa.c    **** 	LoRa_gotoMode(_LoRa, TRANSMIT_MODE);
+ 1238              		.loc 1 435 2 view .LVU287
+ 1239 003e 0321     		movs	r1, #3
+ 1240 0040 3046     		mov	r0, r6
+ 1241 0042 FFF7FEFF 		bl	LoRa_gotoMode
+ 1242              	.LVL136:
+ 1243 0046 0FE0     		b	.L66
+ 1244              	.LVL137:
+ 1245              	.L68:
+ 436:Src/LoRa.c    **** 	while(1){
+ 437:Src/LoRa.c    **** 		read = LoRa_read(_LoRa, RegIrqFlags);
+ 438:Src/LoRa.c    **** 		if((read & 0x08)!=0){
+ 439:Src/LoRa.c    **** 			LoRa_write(_LoRa, RegIrqFlags, 0xFF);
+ 1246              		.loc 1 439 4 view .LVU288
+ 1247 0048 FF22     		movs	r2, #255
+ 1248 004a 1221     		movs	r1, #18
+ 1249 004c 3046     		mov	r0, r6
+ 1250              	.LVL138:
+ 1251              		.loc 1 439 4 is_stmt 0 view .LVU289
+ 1252 004e FFF7FEFF 		bl	LoRa_write
+ 1253              	.LVL139:
+ 440:Src/LoRa.c    **** 			LoRa_gotoMode(_LoRa, mode);
+ 1254              		.loc 1 440 4 is_stmt 1 view .LVU290
+ 1255 0052 4146     		mov	r1, r8
+ 1256 0054 3046     		mov	r0, r6
+ 1257 0056 FFF7FEFF 		bl	LoRa_gotoMode
+ 1258              	.LVL140:
+ 441:Src/LoRa.c    **** 			return 1;
+ARM GAS  /tmp/ccnyvPUC.s 			page 33
+
+
+ 1259              		.loc 1 441 4 view .LVU291
+ 1260              		.loc 1 441 11 is_stmt 0 view .LVU292
+ 1261 005a 0125     		movs	r5, #1
+ 1262              	.L64:
+ 442:Src/LoRa.c    **** 		}
+ 443:Src/LoRa.c    **** 		else{
+ 444:Src/LoRa.c    **** 			if(--timeout==0){
+ 445:Src/LoRa.c    **** 				LoRa_gotoMode(_LoRa, mode);
+ 446:Src/LoRa.c    **** 				return 0;
+ 447:Src/LoRa.c    **** 			}
+ 448:Src/LoRa.c    **** 		}
+ 449:Src/LoRa.c    **** 		HAL_Delay(1);
+ 450:Src/LoRa.c    **** 	}
+ 451:Src/LoRa.c    **** }
+ 1263              		.loc 1 451 1 view .LVU293
+ 1264 005c 2846     		mov	r0, r5
+ 1265 005e BDE8F081 		pop	{r4, r5, r6, r7, r8, pc}
+ 1266              	.LVL141:
+ 1267              	.L65:
+ 449:Src/LoRa.c    **** 	}
+ 1268              		.loc 1 449 3 is_stmt 1 view .LVU294
+ 1269 0062 0120     		movs	r0, #1
+ 1270              	.LVL142:
+ 449:Src/LoRa.c    **** 	}
+ 1271              		.loc 1 449 3 is_stmt 0 view .LVU295
+ 1272 0064 FFF7FEFF 		bl	HAL_Delay
+ 1273              	.LVL143:
+ 436:Src/LoRa.c    **** 		read = LoRa_read(_LoRa, RegIrqFlags);
+ 1274              		.loc 1 436 7 is_stmt 1 discriminator 1 view .LVU296
+ 1275              	.L66:
+ 436:Src/LoRa.c    **** 		read = LoRa_read(_LoRa, RegIrqFlags);
+ 1276              		.loc 1 436 2 view .LVU297
+ 437:Src/LoRa.c    **** 		if((read & 0x08)!=0){
+ 1277              		.loc 1 437 3 view .LVU298
+ 437:Src/LoRa.c    **** 		if((read & 0x08)!=0){
+ 1278              		.loc 1 437 10 is_stmt 0 view .LVU299
+ 1279 0068 1221     		movs	r1, #18
+ 1280 006a 3046     		mov	r0, r6
+ 1281 006c FFF7FEFF 		bl	LoRa_read
+ 1282              	.LVL144:
+ 438:Src/LoRa.c    **** 			LoRa_write(_LoRa, RegIrqFlags, 0xFF);
+ 1283              		.loc 1 438 3 is_stmt 1 view .LVU300
+ 438:Src/LoRa.c    **** 			LoRa_write(_LoRa, RegIrqFlags, 0xFF);
+ 1284              		.loc 1 438 5 is_stmt 0 view .LVU301
+ 1285 0070 10F00805 		ands	r5, r0, #8
+ 1286 0074 E8D1     		bne	.L68
+ 444:Src/LoRa.c    **** 				LoRa_gotoMode(_LoRa, mode);
+ 1287              		.loc 1 444 4 is_stmt 1 view .LVU302
+ 444:Src/LoRa.c    **** 				LoRa_gotoMode(_LoRa, mode);
+ 1288              		.loc 1 444 6 is_stmt 0 view .LVU303
+ 1289 0076 013C     		subs	r4, r4, #1
+ 1290              	.LVL145:
+ 444:Src/LoRa.c    **** 				LoRa_gotoMode(_LoRa, mode);
+ 1291              		.loc 1 444 6 view .LVU304
+ 1292 0078 A4B2     		uxth	r4, r4
+ 1293              	.LVL146:
+ 444:Src/LoRa.c    **** 				LoRa_gotoMode(_LoRa, mode);
+ARM GAS  /tmp/ccnyvPUC.s 			page 34
+
+
+ 1294              		.loc 1 444 6 view .LVU305
+ 1295 007a 002C     		cmp	r4, #0
+ 1296 007c F1D1     		bne	.L65
+ 445:Src/LoRa.c    **** 				return 0;
+ 1297              		.loc 1 445 5 is_stmt 1 view .LVU306
+ 1298 007e 4146     		mov	r1, r8
+ 1299 0080 3046     		mov	r0, r6
+ 1300              	.LVL147:
+ 445:Src/LoRa.c    **** 				return 0;
+ 1301              		.loc 1 445 5 is_stmt 0 view .LVU307
+ 1302 0082 FFF7FEFF 		bl	LoRa_gotoMode
+ 1303              	.LVL148:
+ 446:Src/LoRa.c    **** 			}
+ 1304              		.loc 1 446 5 is_stmt 1 view .LVU308
+ 446:Src/LoRa.c    **** 			}
+ 1305              		.loc 1 446 12 is_stmt 0 view .LVU309
+ 1306 0086 E9E7     		b	.L64
+ 1307              		.cfi_endproc
+ 1308              	.LFE151:
+ 1310              		.section	.text.LoRa_startReceiving,"ax",%progbits
+ 1311              		.align	1
+ 1312              		.global	LoRa_startReceiving
+ 1313              		.syntax unified
+ 1314              		.thumb
+ 1315              		.thumb_func
+ 1317              	LoRa_startReceiving:
+ 1318              	.LVL149:
+ 1319              	.LFB152:
+ 452:Src/LoRa.c    **** 
+ 453:Src/LoRa.c    **** /* ----------------------------------------------------------------------------- *\
+ 454:Src/LoRa.c    **** 		name        : LoRa_startReceiving
+ 455:Src/LoRa.c    **** 
+ 456:Src/LoRa.c    **** 		description : Start receiving continuously
+ 457:Src/LoRa.c    **** 
+ 458:Src/LoRa.c    **** 		arguments   :
+ 459:Src/LoRa.c    **** 			LoRa*    LoRa     --> LoRa object handler
+ 460:Src/LoRa.c    **** 
+ 461:Src/LoRa.c    **** 		returns     : Nothing
+ 462:Src/LoRa.c    **** \* ----------------------------------------------------------------------------- */
+ 463:Src/LoRa.c    **** void LoRa_startReceiving(LoRa* _LoRa){
+ 1320              		.loc 1 463 38 is_stmt 1 view -0
+ 1321              		.cfi_startproc
+ 1322              		@ args = 0, pretend = 0, frame = 0
+ 1323              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1324              		.loc 1 463 38 is_stmt 0 view .LVU311
+ 1325 0000 08B5     		push	{r3, lr}
+ 1326              	.LCFI26:
+ 1327              		.cfi_def_cfa_offset 8
+ 1328              		.cfi_offset 3, -8
+ 1329              		.cfi_offset 14, -4
+ 464:Src/LoRa.c    **** 	LoRa_gotoMode(_LoRa, RXCONTIN_MODE);
+ 1330              		.loc 1 464 2 is_stmt 1 view .LVU312
+ 1331 0002 0521     		movs	r1, #5
+ 1332 0004 FFF7FEFF 		bl	LoRa_gotoMode
+ 1333              	.LVL150:
+ 465:Src/LoRa.c    **** }
+ 1334              		.loc 1 465 1 is_stmt 0 view .LVU313
+ARM GAS  /tmp/ccnyvPUC.s 			page 35
+
+
+ 1335 0008 08BD     		pop	{r3, pc}
+ 1336              		.cfi_endproc
+ 1337              	.LFE152:
+ 1339              		.section	.text.LoRa_receive,"ax",%progbits
+ 1340              		.align	1
+ 1341              		.global	LoRa_receive
+ 1342              		.syntax unified
+ 1343              		.thumb
+ 1344              		.thumb_func
+ 1346              	LoRa_receive:
+ 1347              	.LVL151:
+ 1348              	.LFB153:
+ 466:Src/LoRa.c    **** 
+ 467:Src/LoRa.c    **** /* ----------------------------------------------------------------------------- *\
+ 468:Src/LoRa.c    **** 		name        : LoRa_Receive
+ 469:Src/LoRa.c    **** 
+ 470:Src/LoRa.c    **** 		description : Read received data from module
+ 471:Src/LoRa.c    **** 
+ 472:Src/LoRa.c    **** 		arguments   :
+ 473:Src/LoRa.c    **** 			LoRa*    LoRa     --> LoRa object handler
+ 474:Src/LoRa.c    **** 			uint8_t  data			--> A pointer to the array that you want to write bytes in it
+ 475:Src/LoRa.c    **** 			uint8_t	 length   --> Determines how many bytes you want to read
+ 476:Src/LoRa.c    **** 
+ 477:Src/LoRa.c    **** 		returns     : The number of bytes received
+ 478:Src/LoRa.c    **** \* ----------------------------------------------------------------------------- */
+ 479:Src/LoRa.c    **** uint8_t LoRa_receive(LoRa* _LoRa, uint8_t* data, uint8_t length){
+ 1349              		.loc 1 479 65 is_stmt 1 view -0
+ 1350              		.cfi_startproc
+ 1351              		@ args = 0, pretend = 0, frame = 0
+ 1352              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1353              		.loc 1 479 65 is_stmt 0 view .LVU315
+ 1354 0000 F8B5     		push	{r3, r4, r5, r6, r7, lr}
+ 1355              	.LCFI27:
+ 1356              		.cfi_def_cfa_offset 24
+ 1357              		.cfi_offset 3, -24
+ 1358              		.cfi_offset 4, -20
+ 1359              		.cfi_offset 5, -16
+ 1360              		.cfi_offset 6, -12
+ 1361              		.cfi_offset 7, -8
+ 1362              		.cfi_offset 14, -4
+ 1363 0002 0646     		mov	r6, r0
+ 1364 0004 0C46     		mov	r4, r1
+ 1365 0006 1546     		mov	r5, r2
+ 480:Src/LoRa.c    **** 	uint8_t read;
+ 1366              		.loc 1 480 2 is_stmt 1 view .LVU316
+ 481:Src/LoRa.c    **** 	uint8_t number_of_bytes;
+ 1367              		.loc 1 481 2 view .LVU317
+ 482:Src/LoRa.c    **** 	uint8_t min = 0;
+ 1368              		.loc 1 482 2 view .LVU318
+ 1369              	.LVL152:
+ 483:Src/LoRa.c    **** 
+ 484:Src/LoRa.c    **** 	for(int i=0; i<length; i++)
+ 1370              		.loc 1 484 2 view .LVU319
+ 1371              	.LBB2:
+ 1372              		.loc 1 484 6 view .LVU320
+ 1373              		.loc 1 484 10 is_stmt 0 view .LVU321
+ 1374 0008 0023     		movs	r3, #0
+ARM GAS  /tmp/ccnyvPUC.s 			page 36
+
+
+ 1375              		.loc 1 484 2 view .LVU322
+ 1376 000a 04E0     		b	.L72
+ 1377              	.LVL153:
+ 1378              	.L73:
+ 485:Src/LoRa.c    **** 		data[i]=0;
+ 1379              		.loc 1 485 3 is_stmt 1 view .LVU323
+ 1380              		.loc 1 485 10 is_stmt 0 view .LVU324
+ 1381 000c 4FF0000C 		mov	ip, #0
+ 1382 0010 04F803C0 		strb	ip, [r4, r3]
+ 484:Src/LoRa.c    **** 		data[i]=0;
+ 1383              		.loc 1 484 26 is_stmt 1 discriminator 1 view .LVU325
+ 1384 0014 0133     		adds	r3, r3, #1
+ 1385              	.LVL154:
+ 1386              	.L72:
+ 484:Src/LoRa.c    **** 		data[i]=0;
+ 1387              		.loc 1 484 16 discriminator 2 view .LVU326
+ 1388 0016 9D42     		cmp	r5, r3
+ 1389 0018 F8DC     		bgt	.L73
+ 1390              	.LBE2:
+ 486:Src/LoRa.c    **** 
+ 487:Src/LoRa.c    **** 	LoRa_gotoMode(_LoRa, STNBY_MODE);
+ 1391              		.loc 1 487 2 view .LVU327
+ 1392 001a 0121     		movs	r1, #1
+ 1393              	.LVL155:
+ 1394              		.loc 1 487 2 is_stmt 0 view .LVU328
+ 1395 001c 3046     		mov	r0, r6
+ 1396              	.LVL156:
+ 1397              		.loc 1 487 2 view .LVU329
+ 1398 001e FFF7FEFF 		bl	LoRa_gotoMode
+ 1399              	.LVL157:
+ 488:Src/LoRa.c    **** 	read = LoRa_read(_LoRa, RegIrqFlags);
+ 1400              		.loc 1 488 2 is_stmt 1 view .LVU330
+ 1401              		.loc 1 488 9 is_stmt 0 view .LVU331
+ 1402 0022 1221     		movs	r1, #18
+ 1403 0024 3046     		mov	r0, r6
+ 1404 0026 FFF7FEFF 		bl	LoRa_read
+ 1405              	.LVL158:
+ 489:Src/LoRa.c    **** 	if((read & 0x40) != 0){
+ 1406              		.loc 1 489 2 is_stmt 1 view .LVU332
+ 1407              		.loc 1 489 4 is_stmt 0 view .LVU333
+ 1408 002a 10F04007 		ands	r7, r0, #64
+ 1409 002e 05D1     		bne	.L78
+ 1410              	.LVL159:
+ 1411              	.L74:
+ 490:Src/LoRa.c    **** 		LoRa_write(_LoRa, RegIrqFlags, 0xFF);
+ 491:Src/LoRa.c    **** 		number_of_bytes = LoRa_read(_LoRa, RegRxNbBytes);
+ 492:Src/LoRa.c    **** 		read = LoRa_read(_LoRa, RegFiFoRxCurrentAddr);
+ 493:Src/LoRa.c    **** 		LoRa_write(_LoRa, RegFiFoAddPtr, read);
+ 494:Src/LoRa.c    **** 		min = length >= number_of_bytes ? number_of_bytes : length;
+ 495:Src/LoRa.c    **** 		for(int i=0; i<min; i++)
+ 496:Src/LoRa.c    **** 			data[i] = LoRa_read(_LoRa, RegFiFo);
+ 497:Src/LoRa.c    **** 	}
+ 498:Src/LoRa.c    **** 	LoRa_gotoMode(_LoRa, RXCONTIN_MODE);
+ 1412              		.loc 1 498 2 is_stmt 1 view .LVU334
+ 1413 0030 0521     		movs	r1, #5
+ 1414 0032 3046     		mov	r0, r6
+ 1415 0034 FFF7FEFF 		bl	LoRa_gotoMode
+ARM GAS  /tmp/ccnyvPUC.s 			page 37
+
+
+ 1416              	.LVL160:
+ 499:Src/LoRa.c    ****     return min;
+ 1417              		.loc 1 499 5 view .LVU335
+ 500:Src/LoRa.c    **** }
+ 1418              		.loc 1 500 1 is_stmt 0 view .LVU336
+ 1419 0038 3846     		mov	r0, r7
+ 1420 003a F8BD     		pop	{r3, r4, r5, r6, r7, pc}
+ 1421              	.LVL161:
+ 1422              	.L78:
+ 490:Src/LoRa.c    **** 		LoRa_write(_LoRa, RegIrqFlags, 0xFF);
+ 1423              		.loc 1 490 3 is_stmt 1 view .LVU337
+ 1424 003c FF22     		movs	r2, #255
+ 1425 003e 1221     		movs	r1, #18
+ 1426 0040 3046     		mov	r0, r6
+ 1427              	.LVL162:
+ 490:Src/LoRa.c    **** 		LoRa_write(_LoRa, RegIrqFlags, 0xFF);
+ 1428              		.loc 1 490 3 is_stmt 0 view .LVU338
+ 1429 0042 FFF7FEFF 		bl	LoRa_write
+ 1430              	.LVL163:
+ 491:Src/LoRa.c    **** 		read = LoRa_read(_LoRa, RegFiFoRxCurrentAddr);
+ 1431              		.loc 1 491 3 is_stmt 1 view .LVU339
+ 491:Src/LoRa.c    **** 		read = LoRa_read(_LoRa, RegFiFoRxCurrentAddr);
+ 1432              		.loc 1 491 21 is_stmt 0 view .LVU340
+ 1433 0046 1321     		movs	r1, #19
+ 1434 0048 3046     		mov	r0, r6
+ 1435 004a FFF7FEFF 		bl	LoRa_read
+ 1436              	.LVL164:
+ 1437 004e 0746     		mov	r7, r0
+ 1438              	.LVL165:
+ 492:Src/LoRa.c    **** 		LoRa_write(_LoRa, RegFiFoAddPtr, read);
+ 1439              		.loc 1 492 3 is_stmt 1 view .LVU341
+ 492:Src/LoRa.c    **** 		LoRa_write(_LoRa, RegFiFoAddPtr, read);
+ 1440              		.loc 1 492 10 is_stmt 0 view .LVU342
+ 1441 0050 1021     		movs	r1, #16
+ 1442 0052 3046     		mov	r0, r6
+ 1443 0054 FFF7FEFF 		bl	LoRa_read
+ 1444              	.LVL166:
+ 1445 0058 0246     		mov	r2, r0
+ 1446              	.LVL167:
+ 493:Src/LoRa.c    **** 		min = length >= number_of_bytes ? number_of_bytes : length;
+ 1447              		.loc 1 493 3 is_stmt 1 view .LVU343
+ 1448 005a 0D21     		movs	r1, #13
+ 1449 005c 3046     		mov	r0, r6
+ 1450 005e FFF7FEFF 		bl	LoRa_write
+ 1451              	.LVL168:
+ 494:Src/LoRa.c    **** 		for(int i=0; i<min; i++)
+ 1452              		.loc 1 494 3 view .LVU344
+ 494:Src/LoRa.c    **** 		for(int i=0; i<min; i++)
+ 1453              		.loc 1 494 7 is_stmt 0 view .LVU345
+ 1454 0062 BD42     		cmp	r5, r7
+ 1455 0064 28BF     		it	cs
+ 1456 0066 3D46     		movcs	r5, r7
+ 1457 0068 EFB2     		uxtb	r7, r5
+ 1458              	.LVL169:
+ 495:Src/LoRa.c    **** 			data[i] = LoRa_read(_LoRa, RegFiFo);
+ 1459              		.loc 1 495 3 is_stmt 1 view .LVU346
+ 1460              	.LBB3:
+ARM GAS  /tmp/ccnyvPUC.s 			page 38
+
+
+ 495:Src/LoRa.c    **** 			data[i] = LoRa_read(_LoRa, RegFiFo);
+ 1461              		.loc 1 495 7 view .LVU347
+ 495:Src/LoRa.c    **** 			data[i] = LoRa_read(_LoRa, RegFiFo);
+ 1462              		.loc 1 495 11 is_stmt 0 view .LVU348
+ 1463 006a 0025     		movs	r5, #0
+ 495:Src/LoRa.c    **** 			data[i] = LoRa_read(_LoRa, RegFiFo);
+ 1464              		.loc 1 495 3 view .LVU349
+ 1465 006c 05E0     		b	.L75
+ 1466              	.LVL170:
+ 1467              	.L76:
+ 496:Src/LoRa.c    **** 	}
+ 1468              		.loc 1 496 4 is_stmt 1 view .LVU350
+ 496:Src/LoRa.c    **** 	}
+ 1469              		.loc 1 496 14 is_stmt 0 view .LVU351
+ 1470 006e 0021     		movs	r1, #0
+ 1471 0070 3046     		mov	r0, r6
+ 1472 0072 FFF7FEFF 		bl	LoRa_read
+ 1473              	.LVL171:
+ 496:Src/LoRa.c    **** 	}
+ 1474              		.loc 1 496 12 discriminator 1 view .LVU352
+ 1475 0076 6055     		strb	r0, [r4, r5]
+ 495:Src/LoRa.c    **** 			data[i] = LoRa_read(_LoRa, RegFiFo);
+ 1476              		.loc 1 495 24 is_stmt 1 discriminator 1 view .LVU353
+ 1477 0078 0135     		adds	r5, r5, #1
+ 1478              	.LVL172:
+ 1479              	.L75:
+ 495:Src/LoRa.c    **** 			data[i] = LoRa_read(_LoRa, RegFiFo);
+ 1480              		.loc 1 495 17 discriminator 2 view .LVU354
+ 1481 007a AF42     		cmp	r7, r5
+ 1482 007c F7DC     		bgt	.L76
+ 1483 007e D7E7     		b	.L74
+ 1484              	.LBE3:
+ 1485              		.cfi_endproc
+ 1486              	.LFE153:
+ 1488              		.section	.text.LoRa_getRSSI,"ax",%progbits
+ 1489              		.align	1
+ 1490              		.global	LoRa_getRSSI
+ 1491              		.syntax unified
+ 1492              		.thumb
+ 1493              		.thumb_func
+ 1495              	LoRa_getRSSI:
+ 1496              	.LVL173:
+ 1497              	.LFB154:
+ 501:Src/LoRa.c    **** 
+ 502:Src/LoRa.c    **** /* ----------------------------------------------------------------------------- *\
+ 503:Src/LoRa.c    **** 		name        : LoRa_getRSSI
+ 504:Src/LoRa.c    **** 
+ 505:Src/LoRa.c    **** 		description : initialize and set the right setting according to LoRa sruct vars
+ 506:Src/LoRa.c    **** 
+ 507:Src/LoRa.c    **** 		arguments   :
+ 508:Src/LoRa.c    **** 			LoRa* LoRa        --> LoRa object handler
+ 509:Src/LoRa.c    **** 
+ 510:Src/LoRa.c    **** 		returns     : Returns the RSSI value of last received packet.
+ 511:Src/LoRa.c    **** \* ----------------------------------------------------------------------------- */
+ 512:Src/LoRa.c    **** int LoRa_getRSSI(LoRa* _LoRa){
+ 1498              		.loc 1 512 30 view -0
+ 1499              		.cfi_startproc
+ARM GAS  /tmp/ccnyvPUC.s 			page 39
+
+
+ 1500              		@ args = 0, pretend = 0, frame = 0
+ 1501              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1502              		.loc 1 512 30 is_stmt 0 view .LVU356
+ 1503 0000 08B5     		push	{r3, lr}
+ 1504              	.LCFI28:
+ 1505              		.cfi_def_cfa_offset 8
+ 1506              		.cfi_offset 3, -8
+ 1507              		.cfi_offset 14, -4
+ 513:Src/LoRa.c    **** 	uint8_t read;
+ 1508              		.loc 1 513 2 is_stmt 1 view .LVU357
+ 514:Src/LoRa.c    **** 	read = LoRa_read(_LoRa, RegPktRssiValue);
+ 1509              		.loc 1 514 2 view .LVU358
+ 1510              		.loc 1 514 9 is_stmt 0 view .LVU359
+ 1511 0002 1A21     		movs	r1, #26
+ 1512 0004 FFF7FEFF 		bl	LoRa_read
+ 1513              	.LVL174:
+ 515:Src/LoRa.c    **** 	return -164 + read;
+ 1514              		.loc 1 515 2 is_stmt 1 view .LVU360
+ 516:Src/LoRa.c    **** }
+ 1515              		.loc 1 516 1 is_stmt 0 view .LVU361
+ 1516 0008 A438     		subs	r0, r0, #164
+ 1517              	.LVL175:
+ 1518              		.loc 1 516 1 view .LVU362
+ 1519 000a 08BD     		pop	{r3, pc}
+ 1520              		.cfi_endproc
+ 1521              	.LFE154:
+ 1523              		.section	.text.LoRa_init,"ax",%progbits
+ 1524              		.align	1
+ 1525              		.global	LoRa_init
+ 1526              		.syntax unified
+ 1527              		.thumb
+ 1528              		.thumb_func
+ 1530              	LoRa_init:
+ 1531              	.LVL176:
+ 1532              	.LFB155:
+ 517:Src/LoRa.c    **** 
+ 518:Src/LoRa.c    **** /* ----------------------------------------------------------------------------- *\
+ 519:Src/LoRa.c    **** 		name        : LoRa_init
+ 520:Src/LoRa.c    **** 
+ 521:Src/LoRa.c    **** 		description : initialize and set the right setting according to LoRa sruct vars
+ 522:Src/LoRa.c    **** 
+ 523:Src/LoRa.c    **** 		arguments   :
+ 524:Src/LoRa.c    **** 			LoRa* LoRa        --> LoRa object handler
+ 525:Src/LoRa.c    **** 
+ 526:Src/LoRa.c    **** 		returns     : Nothing
+ 527:Src/LoRa.c    **** \* ----------------------------------------------------------------------------- */
+ 528:Src/LoRa.c    **** uint16_t LoRa_init(LoRa* _LoRa){
+ 1533              		.loc 1 528 32 is_stmt 1 view -0
+ 1534              		.cfi_startproc
+ 1535              		@ args = 0, pretend = 0, frame = 0
+ 1536              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1537              		.loc 1 528 32 is_stmt 0 view .LVU364
+ 1538 0000 38B5     		push	{r3, r4, r5, lr}
+ 1539              	.LCFI29:
+ 1540              		.cfi_def_cfa_offset 16
+ 1541              		.cfi_offset 3, -16
+ 1542              		.cfi_offset 4, -12
+ARM GAS  /tmp/ccnyvPUC.s 			page 40
+
+
+ 1543              		.cfi_offset 5, -8
+ 1544              		.cfi_offset 14, -4
+ 1545 0002 0446     		mov	r4, r0
+ 529:Src/LoRa.c    **** 	uint8_t    data;
+ 1546              		.loc 1 529 2 is_stmt 1 view .LVU365
+ 530:Src/LoRa.c    **** 	uint8_t    read;
+ 1547              		.loc 1 530 2 view .LVU366
+ 531:Src/LoRa.c    **** 
+ 532:Src/LoRa.c    **** 	if(LoRa_isvalid(_LoRa)){
+ 1548              		.loc 1 532 2 view .LVU367
+ 1549              		.loc 1 532 5 is_stmt 0 view .LVU368
+ 1550 0004 FFF7FEFF 		bl	LoRa_isvalid
+ 1551              	.LVL177:
+ 1552              		.loc 1 532 4 discriminator 1 view .LVU369
+ 1553 0008 10B9     		cbnz	r0, .L86
+ 533:Src/LoRa.c    **** 		// goto sleep mode:
+ 534:Src/LoRa.c    **** 			LoRa_gotoMode(_LoRa, SLEEP_MODE);
+ 535:Src/LoRa.c    **** 			HAL_Delay(10);
+ 536:Src/LoRa.c    **** 
+ 537:Src/LoRa.c    **** 		// turn on LoRa mode:
+ 538:Src/LoRa.c    **** 			read = LoRa_read(_LoRa, RegOpMode);
+ 539:Src/LoRa.c    **** 			HAL_Delay(10);
+ 540:Src/LoRa.c    **** 			data = read | 0x80;
+ 541:Src/LoRa.c    **** 			LoRa_write(_LoRa, RegOpMode, data);
+ 542:Src/LoRa.c    **** 			HAL_Delay(100);
+ 543:Src/LoRa.c    **** 
+ 544:Src/LoRa.c    **** 		// set frequency:
+ 545:Src/LoRa.c    **** 			LoRa_setFrequency(_LoRa, _LoRa->frequency);
+ 546:Src/LoRa.c    **** 
+ 547:Src/LoRa.c    **** 		// set output power gain:
+ 548:Src/LoRa.c    **** 			LoRa_setPower(_LoRa, _LoRa->power);
+ 549:Src/LoRa.c    **** 
+ 550:Src/LoRa.c    **** 		// set over current protection:
+ 551:Src/LoRa.c    **** 			LoRa_setOCP(_LoRa, _LoRa->overCurrentProtection);
+ 552:Src/LoRa.c    **** 
+ 553:Src/LoRa.c    **** 		// set LNA gain:
+ 554:Src/LoRa.c    **** 			LoRa_write(_LoRa, RegLna, 0x23);
+ 555:Src/LoRa.c    **** 
+ 556:Src/LoRa.c    **** 		// set spreading factor, CRC on, and Timeout Msb:
+ 557:Src/LoRa.c    **** 			LoRa_setTOMsb_setCRCon(_LoRa);
+ 558:Src/LoRa.c    **** 			LoRa_setSpreadingFactor(_LoRa, _LoRa->spredingFactor);
+ 559:Src/LoRa.c    **** 
+ 560:Src/LoRa.c    **** 		// set Timeout Lsb:
+ 561:Src/LoRa.c    **** 			LoRa_write(_LoRa, RegSymbTimeoutL, 0xFF);
+ 562:Src/LoRa.c    **** 
+ 563:Src/LoRa.c    **** 		// set bandwidth, coding rate and expilicit mode:
+ 564:Src/LoRa.c    **** 			// 8 bit RegModemConfig --> | X | X | X | X | X | X | X | X |
+ 565:Src/LoRa.c    **** 			//       bits represent --> |   bandwidth   |     CR    |I/E|
+ 566:Src/LoRa.c    **** 			data = 0;
+ 567:Src/LoRa.c    **** 			data = (_LoRa->bandWidth << 4) + (_LoRa->crcRate << 1);
+ 568:Src/LoRa.c    **** 			LoRa_write(_LoRa, RegModemConfig1, data);
+ 569:Src/LoRa.c    **** 			LoRa_setAutoLDO(_LoRa);
+ 570:Src/LoRa.c    **** 
+ 571:Src/LoRa.c    **** 		// set preamble:
+ 572:Src/LoRa.c    **** 			LoRa_write(_LoRa, RegPreambleMsb, _LoRa->preamble >> 8);
+ 573:Src/LoRa.c    **** 			LoRa_write(_LoRa, RegPreambleLsb, _LoRa->preamble >> 0);
+ 574:Src/LoRa.c    **** 
+ARM GAS  /tmp/ccnyvPUC.s 			page 41
+
+
+ 575:Src/LoRa.c    **** 		// DIO mapping:   --> DIO: RxDone
+ 576:Src/LoRa.c    **** 			read = LoRa_read(_LoRa, RegDioMapping1);
+ 577:Src/LoRa.c    **** 			data = read | 0x3F;
+ 578:Src/LoRa.c    **** 			LoRa_write(_LoRa, RegDioMapping1, data);
+ 579:Src/LoRa.c    **** 
+ 580:Src/LoRa.c    **** 		// goto standby mode:
+ 581:Src/LoRa.c    **** 			LoRa_gotoMode(_LoRa, STNBY_MODE);
+ 582:Src/LoRa.c    **** 			_LoRa->current_mode = STNBY_MODE;
+ 583:Src/LoRa.c    **** 			HAL_Delay(10);
+ 584:Src/LoRa.c    **** 
+ 585:Src/LoRa.c    **** 			read = LoRa_read(_LoRa, RegVersion);
+ 586:Src/LoRa.c    **** 			if(read == 0x12)
+ 587:Src/LoRa.c    **** 				return LORA_OK;
+ 588:Src/LoRa.c    **** 			else
+ 589:Src/LoRa.c    **** 				return LORA_NOT_FOUND;
+ 590:Src/LoRa.c    **** 	}
+ 591:Src/LoRa.c    **** 	else {
+ 592:Src/LoRa.c    **** 		return LORA_UNAVAILABLE;
+ 1554              		.loc 1 592 10 view .LVU370
+ 1555 000a 40F2F710 		movw	r0, #503
+ 1556              	.L82:
+ 593:Src/LoRa.c    **** 	}
+ 594:Src/LoRa.c    **** }
+ 1557              		.loc 1 594 1 view .LVU371
+ 1558 000e 38BD     		pop	{r3, r4, r5, pc}
+ 1559              	.LVL178:
+ 1560              	.L86:
+ 534:Src/LoRa.c    **** 			HAL_Delay(10);
+ 1561              		.loc 1 534 4 is_stmt 1 view .LVU372
+ 1562 0010 0021     		movs	r1, #0
+ 1563 0012 2046     		mov	r0, r4
+ 1564 0014 FFF7FEFF 		bl	LoRa_gotoMode
+ 1565              	.LVL179:
+ 535:Src/LoRa.c    **** 
+ 1566              		.loc 1 535 4 view .LVU373
+ 1567 0018 0A20     		movs	r0, #10
+ 1568 001a FFF7FEFF 		bl	HAL_Delay
+ 1569              	.LVL180:
+ 538:Src/LoRa.c    **** 			HAL_Delay(10);
+ 1570              		.loc 1 538 4 view .LVU374
+ 538:Src/LoRa.c    **** 			HAL_Delay(10);
+ 1571              		.loc 1 538 11 is_stmt 0 view .LVU375
+ 1572 001e 0121     		movs	r1, #1
+ 1573 0020 2046     		mov	r0, r4
+ 1574 0022 FFF7FEFF 		bl	LoRa_read
+ 1575              	.LVL181:
+ 1576 0026 0546     		mov	r5, r0
+ 1577              	.LVL182:
+ 539:Src/LoRa.c    **** 			data = read | 0x80;
+ 1578              		.loc 1 539 4 is_stmt 1 view .LVU376
+ 1579 0028 0A20     		movs	r0, #10
+ 1580 002a FFF7FEFF 		bl	HAL_Delay
+ 1581              	.LVL183:
+ 540:Src/LoRa.c    **** 			LoRa_write(_LoRa, RegOpMode, data);
+ 1582              		.loc 1 540 4 view .LVU377
+ 540:Src/LoRa.c    **** 			LoRa_write(_LoRa, RegOpMode, data);
+ 1583              		.loc 1 540 9 is_stmt 0 view .LVU378
+ARM GAS  /tmp/ccnyvPUC.s 			page 42
+
+
+ 1584 002e 65F07F02 		orn	r2, r5, #127
+ 1585              	.LVL184:
+ 541:Src/LoRa.c    **** 			HAL_Delay(100);
+ 1586              		.loc 1 541 4 is_stmt 1 view .LVU379
+ 1587 0032 D2B2     		uxtb	r2, r2
+ 541:Src/LoRa.c    **** 			HAL_Delay(100);
+ 1588              		.loc 1 541 4 is_stmt 0 view .LVU380
+ 1589 0034 0121     		movs	r1, #1
+ 1590 0036 2046     		mov	r0, r4
+ 1591 0038 FFF7FEFF 		bl	LoRa_write
+ 1592              	.LVL185:
+ 542:Src/LoRa.c    **** 
+ 1593              		.loc 1 542 4 is_stmt 1 view .LVU381
+ 1594 003c 6420     		movs	r0, #100
+ 1595 003e FFF7FEFF 		bl	HAL_Delay
+ 1596              	.LVL186:
+ 545:Src/LoRa.c    **** 
+ 1597              		.loc 1 545 4 view .LVU382
+ 1598 0042 216A     		ldr	r1, [r4, #32]
+ 1599 0044 2046     		mov	r0, r4
+ 1600 0046 FFF7FEFF 		bl	LoRa_setFrequency
+ 1601              	.LVL187:
+ 548:Src/LoRa.c    **** 
+ 1602              		.loc 1 548 4 view .LVU383
+ 1603 004a 94F82A10 		ldrb	r1, [r4, #42]	@ zero_extendqisi2
+ 1604 004e 2046     		mov	r0, r4
+ 1605 0050 FFF7FEFF 		bl	LoRa_setPower
+ 1606              	.LVL188:
+ 551:Src/LoRa.c    **** 
+ 1607              		.loc 1 551 4 view .LVU384
+ 1608 0054 94F82B10 		ldrb	r1, [r4, #43]	@ zero_extendqisi2
+ 1609 0058 2046     		mov	r0, r4
+ 1610 005a FFF7FEFF 		bl	LoRa_setOCP
+ 1611              	.LVL189:
+ 554:Src/LoRa.c    **** 
+ 1612              		.loc 1 554 4 view .LVU385
+ 1613 005e 2322     		movs	r2, #35
+ 1614 0060 0C21     		movs	r1, #12
+ 1615 0062 2046     		mov	r0, r4
+ 1616 0064 FFF7FEFF 		bl	LoRa_write
+ 1617              	.LVL190:
+ 557:Src/LoRa.c    **** 			LoRa_setSpreadingFactor(_LoRa, _LoRa->spredingFactor);
+ 1618              		.loc 1 557 4 view .LVU386
+ 1619 0068 2046     		mov	r0, r4
+ 1620 006a FFF7FEFF 		bl	LoRa_setTOMsb_setCRCon
+ 1621              	.LVL191:
+ 558:Src/LoRa.c    **** 
+ 1622              		.loc 1 558 4 view .LVU387
+ 1623 006e 94F82410 		ldrb	r1, [r4, #36]	@ zero_extendqisi2
+ 1624 0072 2046     		mov	r0, r4
+ 1625 0074 FFF7FEFF 		bl	LoRa_setSpreadingFactor
+ 1626              	.LVL192:
+ 561:Src/LoRa.c    **** 
+ 1627              		.loc 1 561 4 view .LVU388
+ 1628 0078 FF22     		movs	r2, #255
+ 1629 007a 1F21     		movs	r1, #31
+ 1630 007c 2046     		mov	r0, r4
+ARM GAS  /tmp/ccnyvPUC.s 			page 43
+
+
+ 1631 007e FFF7FEFF 		bl	LoRa_write
+ 1632              	.LVL193:
+ 566:Src/LoRa.c    **** 			data = (_LoRa->bandWidth << 4) + (_LoRa->crcRate << 1);
+ 1633              		.loc 1 566 4 view .LVU389
+ 567:Src/LoRa.c    **** 			LoRa_write(_LoRa, RegModemConfig1, data);
+ 1634              		.loc 1 567 4 view .LVU390
+ 567:Src/LoRa.c    **** 			LoRa_write(_LoRa, RegModemConfig1, data);
+ 1635              		.loc 1 567 17 is_stmt 0 view .LVU391
+ 1636 0082 94F82520 		ldrb	r2, [r4, #37]	@ zero_extendqisi2
+ 567:Src/LoRa.c    **** 			LoRa_write(_LoRa, RegModemConfig1, data);
+ 1637              		.loc 1 567 29 view .LVU392
+ 1638 0086 1201     		lsls	r2, r2, #4
+ 1639 0088 D2B2     		uxtb	r2, r2
+ 567:Src/LoRa.c    **** 			LoRa_write(_LoRa, RegModemConfig1, data);
+ 1640              		.loc 1 567 43 view .LVU393
+ 1641 008a 94F82630 		ldrb	r3, [r4, #38]	@ zero_extendqisi2
+ 567:Src/LoRa.c    **** 			LoRa_write(_LoRa, RegModemConfig1, data);
+ 1642              		.loc 1 567 53 view .LVU394
+ 1643 008e 5B00     		lsls	r3, r3, #1
+ 1644 0090 DBB2     		uxtb	r3, r3
+ 567:Src/LoRa.c    **** 			LoRa_write(_LoRa, RegModemConfig1, data);
+ 1645              		.loc 1 567 9 view .LVU395
+ 1646 0092 1A44     		add	r2, r2, r3
+ 1647              	.LVL194:
+ 568:Src/LoRa.c    **** 			LoRa_setAutoLDO(_LoRa);
+ 1648              		.loc 1 568 4 is_stmt 1 view .LVU396
+ 1649 0094 02F0FE02 		and	r2, r2, #254
+ 1650              	.LVL195:
+ 568:Src/LoRa.c    **** 			LoRa_setAutoLDO(_LoRa);
+ 1651              		.loc 1 568 4 is_stmt 0 view .LVU397
+ 1652 0098 1D21     		movs	r1, #29
+ 1653 009a 2046     		mov	r0, r4
+ 1654 009c FFF7FEFF 		bl	LoRa_write
+ 1655              	.LVL196:
+ 569:Src/LoRa.c    **** 
+ 1656              		.loc 1 569 4 is_stmt 1 view .LVU398
+ 1657 00a0 2046     		mov	r0, r4
+ 1658 00a2 FFF7FEFF 		bl	LoRa_setAutoLDO
+ 1659              	.LVL197:
+ 572:Src/LoRa.c    **** 			LoRa_write(_LoRa, RegPreambleLsb, _LoRa->preamble >> 0);
+ 1660              		.loc 1 572 4 view .LVU399
+ 572:Src/LoRa.c    **** 			LoRa_write(_LoRa, RegPreambleLsb, _LoRa->preamble >> 0);
+ 1661              		.loc 1 572 43 is_stmt 0 view .LVU400
+ 1662 00a6 228D     		ldrh	r2, [r4, #40]
+ 572:Src/LoRa.c    **** 			LoRa_write(_LoRa, RegPreambleLsb, _LoRa->preamble >> 0);
+ 1663              		.loc 1 572 4 view .LVU401
+ 1664 00a8 120A     		lsrs	r2, r2, #8
+ 1665 00aa 2021     		movs	r1, #32
+ 1666 00ac 2046     		mov	r0, r4
+ 1667 00ae FFF7FEFF 		bl	LoRa_write
+ 1668              	.LVL198:
+ 573:Src/LoRa.c    **** 
+ 1669              		.loc 1 573 4 is_stmt 1 view .LVU402
+ 1670 00b2 94F82820 		ldrb	r2, [r4, #40]	@ zero_extendqisi2
+ 1671 00b6 2121     		movs	r1, #33
+ 1672 00b8 2046     		mov	r0, r4
+ 1673 00ba FFF7FEFF 		bl	LoRa_write
+ARM GAS  /tmp/ccnyvPUC.s 			page 44
+
+
+ 1674              	.LVL199:
+ 576:Src/LoRa.c    **** 			data = read | 0x3F;
+ 1675              		.loc 1 576 4 view .LVU403
+ 576:Src/LoRa.c    **** 			data = read | 0x3F;
+ 1676              		.loc 1 576 11 is_stmt 0 view .LVU404
+ 1677 00be 4021     		movs	r1, #64
+ 1678 00c0 2046     		mov	r0, r4
+ 1679 00c2 FFF7FEFF 		bl	LoRa_read
+ 1680              	.LVL200:
+ 577:Src/LoRa.c    **** 			LoRa_write(_LoRa, RegDioMapping1, data);
+ 1681              		.loc 1 577 4 is_stmt 1 view .LVU405
+ 577:Src/LoRa.c    **** 			LoRa_write(_LoRa, RegDioMapping1, data);
+ 1682              		.loc 1 577 9 is_stmt 0 view .LVU406
+ 1683 00c6 40F03F02 		orr	r2, r0, #63
+ 1684              	.LVL201:
+ 578:Src/LoRa.c    **** 
+ 1685              		.loc 1 578 4 is_stmt 1 view .LVU407
+ 1686 00ca D2B2     		uxtb	r2, r2
+ 578:Src/LoRa.c    **** 
+ 1687              		.loc 1 578 4 is_stmt 0 view .LVU408
+ 1688 00cc 4021     		movs	r1, #64
+ 1689 00ce 2046     		mov	r0, r4
+ 1690              	.LVL202:
+ 578:Src/LoRa.c    **** 
+ 1691              		.loc 1 578 4 view .LVU409
+ 1692 00d0 FFF7FEFF 		bl	LoRa_write
+ 1693              	.LVL203:
+ 581:Src/LoRa.c    **** 			_LoRa->current_mode = STNBY_MODE;
+ 1694              		.loc 1 581 4 is_stmt 1 view .LVU410
+ 1695 00d4 0121     		movs	r1, #1
+ 1696 00d6 2046     		mov	r0, r4
+ 1697 00d8 FFF7FEFF 		bl	LoRa_gotoMode
+ 1698              	.LVL204:
+ 582:Src/LoRa.c    **** 			HAL_Delay(10);
+ 1699              		.loc 1 582 4 view .LVU411
+ 582:Src/LoRa.c    **** 			HAL_Delay(10);
+ 1700              		.loc 1 582 24 is_stmt 0 view .LVU412
+ 1701 00dc 0123     		movs	r3, #1
+ 1702 00de E361     		str	r3, [r4, #28]
+ 583:Src/LoRa.c    **** 
+ 1703              		.loc 1 583 4 is_stmt 1 view .LVU413
+ 1704 00e0 0A20     		movs	r0, #10
+ 1705 00e2 FFF7FEFF 		bl	HAL_Delay
+ 1706              	.LVL205:
+ 585:Src/LoRa.c    **** 			if(read == 0x12)
+ 1707              		.loc 1 585 4 view .LVU414
+ 585:Src/LoRa.c    **** 			if(read == 0x12)
+ 1708              		.loc 1 585 11 is_stmt 0 view .LVU415
+ 1709 00e6 4221     		movs	r1, #66
+ 1710 00e8 2046     		mov	r0, r4
+ 1711 00ea FFF7FEFF 		bl	LoRa_read
+ 1712              	.LVL206:
+ 586:Src/LoRa.c    **** 				return LORA_OK;
+ 1713              		.loc 1 586 4 is_stmt 1 view .LVU416
+ 586:Src/LoRa.c    **** 				return LORA_OK;
+ 1714              		.loc 1 586 6 is_stmt 0 view .LVU417
+ 1715 00ee 1228     		cmp	r0, #18
+ARM GAS  /tmp/ccnyvPUC.s 			page 45
+
+
+ 1716 00f0 02D0     		beq	.L87
+ 589:Src/LoRa.c    **** 	}
+ 1717              		.loc 1 589 12 view .LVU418
+ 1718 00f2 4FF4CA70 		mov	r0, #404
+ 1719              	.LVL207:
+ 589:Src/LoRa.c    **** 	}
+ 1720              		.loc 1 589 12 view .LVU419
+ 1721 00f6 8AE7     		b	.L82
+ 1722              	.LVL208:
+ 1723              	.L87:
+ 587:Src/LoRa.c    **** 			else
+ 1724              		.loc 1 587 12 view .LVU420
+ 1725 00f8 C820     		movs	r0, #200
+ 1726              	.LVL209:
+ 587:Src/LoRa.c    **** 			else
+ 1727              		.loc 1 587 12 view .LVU421
+ 1728 00fa 88E7     		b	.L82
+ 1729              		.cfi_endproc
+ 1730              	.LFE155:
+ 1732              		.section	.rodata
+ 1733              		.align	3
+ 1734              		.set	.LANCHOR0,. + 0
+ 1735              	.LC0:
+ 1736 0000 33333333 		.word	858993459
+ 1737 0004 33331F40 		.word	1075786547
+ 1738 0008 CDCCCCCC 		.word	-858993459
+ 1739 000c CCCC2440 		.word	1076153548
+ 1740 0010 33333333 		.word	858993459
+ 1741 0014 33332F40 		.word	1076835123
+ 1742 0018 CDCCCCCC 		.word	-858993459
+ 1743 001c CCCC3440 		.word	1077202124
+ 1744 0020 00000000 		.word	0
+ 1745 0024 00403F40 		.word	1077886976
+ 1746 0028 9A999999 		.word	-1717986918
+ 1747 002c 99D94440 		.word	1078253977
+ 1748 0030 00000000 		.word	0
+ 1749 0034 00404F40 		.word	1078935552
+ 1750 0038 00000000 		.word	0
+ 1751 003c 00405F40 		.word	1079984128
+ 1752 0040 00000000 		.word	0
+ 1753 0044 00406F40 		.word	1081032704
+ 1754 0048 00000000 		.word	0
+ 1755 004c 00407F40 		.word	1082081280
+ 1756              		.text
+ 1757              	.Letext0:
+ 1758              		.file 2 "/usr/arm-none-eabi/include/machine/_default_types.h"
+ 1759              		.file 3 "/usr/arm-none-eabi/include/sys/_stdint.h"
+ 1760              		.file 4 "Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f446xx.h"
+ 1761              		.file 5 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_def.h"
+ 1762              		.file 6 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_gpio.h"
+ 1763              		.file 7 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_dma.h"
+ 1764              		.file 8 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_spi.h"
+ 1765              		.file 9 "Inc/LoRa.h"
+ 1766              		.file 10 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h"
+ 1767              		.file 11 "<built-in>"
+ARM GAS  /tmp/ccnyvPUC.s 			page 46
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 LoRa.c
+     /tmp/ccnyvPUC.s:21     .text.newLoRa:00000000 $t
+     /tmp/ccnyvPUC.s:27     .text.newLoRa:00000000 newLoRa
+     /tmp/ccnyvPUC.s:70     .text.LoRa_reset:00000000 $t
+     /tmp/ccnyvPUC.s:76     .text.LoRa_reset:00000000 LoRa_reset
+     /tmp/ccnyvPUC.s:119    .text.LoRa_readReg:00000000 $t
+     /tmp/ccnyvPUC.s:125    .text.LoRa_readReg:00000000 LoRa_readReg
+     /tmp/ccnyvPUC.s:205    .text.LoRa_writeReg:00000000 $t
+     /tmp/ccnyvPUC.s:211    .text.LoRa_writeReg:00000000 LoRa_writeReg
+     /tmp/ccnyvPUC.s:291    .text.LoRa_read:00000000 $t
+     /tmp/ccnyvPUC.s:297    .text.LoRa_read:00000000 LoRa_read
+     /tmp/ccnyvPUC.s:339    .text.LoRa_write:00000000 $t
+     /tmp/ccnyvPUC.s:345    .text.LoRa_write:00000000 LoRa_write
+     /tmp/ccnyvPUC.s:392    .text.LoRa_gotoMode:00000000 $t
+     /tmp/ccnyvPUC.s:398    .text.LoRa_gotoMode:00000000 LoRa_gotoMode
+     /tmp/ccnyvPUC.s:433    .text.LoRa_gotoMode:00000016 $d
+     /tmp/ccnyvPUC.s:513    .text.LoRa_setLowDaraRateOptimization:00000000 $t
+     /tmp/ccnyvPUC.s:519    .text.LoRa_setLowDaraRateOptimization:00000000 LoRa_setLowDaraRateOptimization
+     /tmp/ccnyvPUC.s:577    .text.LoRa_setAutoLDO:00000000 $t
+     /tmp/ccnyvPUC.s:583    .text.LoRa_setAutoLDO:00000000 LoRa_setAutoLDO
+     /tmp/ccnyvPUC.s:660    .text.LoRa_setAutoLDO:00000058 $d
+     /tmp/ccnyvPUC.s:665    .text.LoRa_setFrequency:00000000 $t
+     /tmp/ccnyvPUC.s:671    .text.LoRa_setFrequency:00000000 LoRa_setFrequency
+     /tmp/ccnyvPUC.s:742    .text.LoRa_setSpreadingFactor:00000000 $t
+     /tmp/ccnyvPUC.s:748    .text.LoRa_setSpreadingFactor:00000000 LoRa_setSpreadingFactor
+     /tmp/ccnyvPUC.s:828    .text.LoRa_setPower:00000000 $t
+     /tmp/ccnyvPUC.s:834    .text.LoRa_setPower:00000000 LoRa_setPower
+     /tmp/ccnyvPUC.s:864    .text.LoRa_setOCP:00000000 $t
+     /tmp/ccnyvPUC.s:870    .text.LoRa_setOCP:00000000 LoRa_setOCP
+     /tmp/ccnyvPUC.s:961    .text.LoRa_setOCP:00000050 $d
+     /tmp/ccnyvPUC.s:966    .text.LoRa_setTOMsb_setCRCon:00000000 $t
+     /tmp/ccnyvPUC.s:972    .text.LoRa_setTOMsb_setCRCon:00000000 LoRa_setTOMsb_setCRCon
+     /tmp/ccnyvPUC.s:1016   .text.LoRa_setSyncWord:00000000 $t
+     /tmp/ccnyvPUC.s:1022   .text.LoRa_setSyncWord:00000000 LoRa_setSyncWord
+     /tmp/ccnyvPUC.s:1052   .text.LoRa_BurstWrite:00000000 $t
+     /tmp/ccnyvPUC.s:1058   .text.LoRa_BurstWrite:00000000 LoRa_BurstWrite
+     /tmp/ccnyvPUC.s:1147   .text.LoRa_isvalid:00000000 $t
+     /tmp/ccnyvPUC.s:1153   .text.LoRa_isvalid:00000000 LoRa_isvalid
+     /tmp/ccnyvPUC.s:1171   .text.LoRa_transmit:00000000 $t
+     /tmp/ccnyvPUC.s:1177   .text.LoRa_transmit:00000000 LoRa_transmit
+     /tmp/ccnyvPUC.s:1311   .text.LoRa_startReceiving:00000000 $t
+     /tmp/ccnyvPUC.s:1317   .text.LoRa_startReceiving:00000000 LoRa_startReceiving
+     /tmp/ccnyvPUC.s:1340   .text.LoRa_receive:00000000 $t
+     /tmp/ccnyvPUC.s:1346   .text.LoRa_receive:00000000 LoRa_receive
+     /tmp/ccnyvPUC.s:1489   .text.LoRa_getRSSI:00000000 $t
+     /tmp/ccnyvPUC.s:1495   .text.LoRa_getRSSI:00000000 LoRa_getRSSI
+     /tmp/ccnyvPUC.s:1524   .text.LoRa_init:00000000 $t
+     /tmp/ccnyvPUC.s:1530   .text.LoRa_init:00000000 LoRa_init
+     /tmp/ccnyvPUC.s:1733   .rodata:00000000 $d
+     /tmp/ccnyvPUC.s:440    .text.LoRa_gotoMode:0000001d $d
+     /tmp/ccnyvPUC.s:440    .text.LoRa_gotoMode:0000001e $t
+
+UNDEFINED SYMBOLS
+HAL_GPIO_WritePin
+HAL_Delay
+HAL_SPI_Transmit
+ARM GAS  /tmp/ccnyvPUC.s 			page 47
+
+
+HAL_SPI_GetState
+HAL_SPI_Receive
+memcpy
+__aeabi_i2d
+__aeabi_ddiv
+__aeabi_d2iz

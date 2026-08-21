@@ -1,0 +1,327 @@
+ARM GAS  /tmp/ccYaSLgY.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"gpio.c"
+  16              		.text
+  17              	.Ltext0:
+  18              		.cfi_sections	.debug_frame
+  19              		.file 1 "Src/gpio.c"
+  20              		.section	.text.MX_GPIO_Init,"ax",%progbits
+  21              		.align	1
+  22              		.global	MX_GPIO_Init
+  23              		.syntax unified
+  24              		.thumb
+  25              		.thumb_func
+  27              	MX_GPIO_Init:
+  28              	.LFB134:
+   1:Src/gpio.c    **** /* USER CODE BEGIN Header */
+   2:Src/gpio.c    **** /**
+   3:Src/gpio.c    ****   ******************************************************************************
+   4:Src/gpio.c    ****   * @file    gpio.c
+   5:Src/gpio.c    ****   * @brief   This file provides code for the configuration
+   6:Src/gpio.c    ****   *          of all used GPIO pins.
+   7:Src/gpio.c    ****   ******************************************************************************
+   8:Src/gpio.c    ****   * @attention
+   9:Src/gpio.c    ****   *
+  10:Src/gpio.c    ****   * Copyright (c) 2026 STMicroelectronics.
+  11:Src/gpio.c    ****   * All rights reserved.
+  12:Src/gpio.c    ****   *
+  13:Src/gpio.c    ****   * This software is licensed under terms that can be found in the LICENSE file
+  14:Src/gpio.c    ****   * in the root directory of this software component.
+  15:Src/gpio.c    ****   * If no LICENSE file comes with this software, it is provided AS-IS.
+  16:Src/gpio.c    ****   *
+  17:Src/gpio.c    ****   ******************************************************************************
+  18:Src/gpio.c    ****   */
+  19:Src/gpio.c    **** /* USER CODE END Header */
+  20:Src/gpio.c    **** 
+  21:Src/gpio.c    **** /* Includes ------------------------------------------------------------------*/
+  22:Src/gpio.c    **** #include "gpio.h"
+  23:Src/gpio.c    **** 
+  24:Src/gpio.c    **** /* USER CODE BEGIN 0 */
+  25:Src/gpio.c    **** 
+  26:Src/gpio.c    **** /* USER CODE END 0 */
+  27:Src/gpio.c    **** 
+  28:Src/gpio.c    **** /*----------------------------------------------------------------------------*/
+  29:Src/gpio.c    **** /* Configure GPIO                                                             */
+  30:Src/gpio.c    **** /*----------------------------------------------------------------------------*/
+ARM GAS  /tmp/ccYaSLgY.s 			page 2
+
+
+  31:Src/gpio.c    **** /* USER CODE BEGIN 1 */
+  32:Src/gpio.c    **** 
+  33:Src/gpio.c    **** /* USER CODE END 1 */
+  34:Src/gpio.c    **** 
+  35:Src/gpio.c    **** /** Configure pins as
+  36:Src/gpio.c    ****         * Analog
+  37:Src/gpio.c    ****         * Input
+  38:Src/gpio.c    ****         * Output
+  39:Src/gpio.c    ****         * EVENT_OUT
+  40:Src/gpio.c    ****         * EXTI
+  41:Src/gpio.c    **** */
+  42:Src/gpio.c    **** void MX_GPIO_Init(void)
+  43:Src/gpio.c    **** {
+  29              		.loc 1 43 1 view -0
+  30              		.cfi_startproc
+  31              		@ args = 0, pretend = 0, frame = 40
+  32              		@ frame_needed = 0, uses_anonymous_args = 0
+  33 0000 2DE9F047 		push	{r4, r5, r6, r7, r8, r9, r10, lr}
+  34              	.LCFI0:
+  35              		.cfi_def_cfa_offset 32
+  36              		.cfi_offset 4, -32
+  37              		.cfi_offset 5, -28
+  38              		.cfi_offset 6, -24
+  39              		.cfi_offset 7, -20
+  40              		.cfi_offset 8, -16
+  41              		.cfi_offset 9, -12
+  42              		.cfi_offset 10, -8
+  43              		.cfi_offset 14, -4
+  44 0004 8AB0     		sub	sp, sp, #40
+  45              	.LCFI1:
+  46              		.cfi_def_cfa_offset 72
+  44:Src/gpio.c    **** 
+  45:Src/gpio.c    ****   GPIO_InitTypeDef GPIO_InitStruct = {0};
+  47              		.loc 1 45 3 view .LVU1
+  48              		.loc 1 45 20 is_stmt 0 view .LVU2
+  49 0006 05AD     		add	r5, sp, #20
+  50 0008 0024     		movs	r4, #0
+  51 000a 0594     		str	r4, [sp, #20]
+  52 000c 0694     		str	r4, [sp, #24]
+  53 000e 0794     		str	r4, [sp, #28]
+  54 0010 0894     		str	r4, [sp, #32]
+  55 0012 0994     		str	r4, [sp, #36]
+  46:Src/gpio.c    **** 
+  47:Src/gpio.c    ****   /* GPIO Ports Clock Enable */
+  48:Src/gpio.c    ****   __HAL_RCC_GPIOH_CLK_ENABLE();
+  56              		.loc 1 48 3 is_stmt 1 view .LVU3
+  57              	.LBB2:
+  58              		.loc 1 48 3 view .LVU4
+  59 0014 0194     		str	r4, [sp, #4]
+  60              		.loc 1 48 3 view .LVU5
+  61 0016 2E4B     		ldr	r3, .L3
+  62 0018 1A6B     		ldr	r2, [r3, #48]
+  63 001a 42F08002 		orr	r2, r2, #128
+  64 001e 1A63     		str	r2, [r3, #48]
+  65              		.loc 1 48 3 view .LVU6
+  66 0020 1A6B     		ldr	r2, [r3, #48]
+  67 0022 02F08002 		and	r2, r2, #128
+ARM GAS  /tmp/ccYaSLgY.s 			page 3
+
+
+  68 0026 0192     		str	r2, [sp, #4]
+  69              		.loc 1 48 3 view .LVU7
+  70 0028 019A     		ldr	r2, [sp, #4]
+  71              	.LBE2:
+  72              		.loc 1 48 3 view .LVU8
+  49:Src/gpio.c    ****   __HAL_RCC_GPIOC_CLK_ENABLE();
+  73              		.loc 1 49 3 view .LVU9
+  74              	.LBB3:
+  75              		.loc 1 49 3 view .LVU10
+  76 002a 0294     		str	r4, [sp, #8]
+  77              		.loc 1 49 3 view .LVU11
+  78 002c 1A6B     		ldr	r2, [r3, #48]
+  79 002e 42F00402 		orr	r2, r2, #4
+  80 0032 1A63     		str	r2, [r3, #48]
+  81              		.loc 1 49 3 view .LVU12
+  82 0034 1A6B     		ldr	r2, [r3, #48]
+  83 0036 02F00402 		and	r2, r2, #4
+  84 003a 0292     		str	r2, [sp, #8]
+  85              		.loc 1 49 3 view .LVU13
+  86 003c 029A     		ldr	r2, [sp, #8]
+  87              	.LBE3:
+  88              		.loc 1 49 3 view .LVU14
+  50:Src/gpio.c    ****   __HAL_RCC_GPIOA_CLK_ENABLE();
+  89              		.loc 1 50 3 view .LVU15
+  90              	.LBB4:
+  91              		.loc 1 50 3 view .LVU16
+  92 003e 0394     		str	r4, [sp, #12]
+  93              		.loc 1 50 3 view .LVU17
+  94 0040 1A6B     		ldr	r2, [r3, #48]
+  95 0042 42F00102 		orr	r2, r2, #1
+  96 0046 1A63     		str	r2, [r3, #48]
+  97              		.loc 1 50 3 view .LVU18
+  98 0048 1A6B     		ldr	r2, [r3, #48]
+  99 004a 02F00102 		and	r2, r2, #1
+ 100 004e 0392     		str	r2, [sp, #12]
+ 101              		.loc 1 50 3 view .LVU19
+ 102 0050 039A     		ldr	r2, [sp, #12]
+ 103              	.LBE4:
+ 104              		.loc 1 50 3 view .LVU20
+  51:Src/gpio.c    ****   __HAL_RCC_GPIOB_CLK_ENABLE();
+ 105              		.loc 1 51 3 view .LVU21
+ 106              	.LBB5:
+ 107              		.loc 1 51 3 view .LVU22
+ 108 0052 0494     		str	r4, [sp, #16]
+ 109              		.loc 1 51 3 view .LVU23
+ 110 0054 1A6B     		ldr	r2, [r3, #48]
+ 111 0056 42F00202 		orr	r2, r2, #2
+ 112 005a 1A63     		str	r2, [r3, #48]
+ 113              		.loc 1 51 3 view .LVU24
+ 114 005c 1B6B     		ldr	r3, [r3, #48]
+ 115 005e 03F00203 		and	r3, r3, #2
+ 116 0062 0493     		str	r3, [sp, #16]
+ 117              		.loc 1 51 3 view .LVU25
+ 118 0064 049B     		ldr	r3, [sp, #16]
+ 119              	.LBE5:
+ 120              		.loc 1 51 3 view .LVU26
+  52:Src/gpio.c    **** 
+ARM GAS  /tmp/ccYaSLgY.s 			page 4
+
+
+  53:Src/gpio.c    ****   /*Configure GPIO pin Output Level */
+  54:Src/gpio.c    ****   HAL_GPIO_WritePin(GPIOA, GPIO_PIN_4, GPIO_PIN_SET);
+ 121              		.loc 1 54 3 view .LVU27
+ 122 0066 DFF870A0 		ldr	r10, .L3+8
+ 123 006a 0122     		movs	r2, #1
+ 124 006c 1021     		movs	r1, #16
+ 125 006e 5046     		mov	r0, r10
+ 126 0070 FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 127              	.LVL0:
+  55:Src/gpio.c    **** 
+  56:Src/gpio.c    ****   /*Configure GPIO pin Output Level */
+  57:Src/gpio.c    ****   HAL_GPIO_WritePin(GPIOC, GPIO_PIN_4, GPIO_PIN_RESET);
+ 128              		.loc 1 57 3 view .LVU28
+ 129 0074 DFF86480 		ldr	r8, .L3+12
+ 130 0078 2246     		mov	r2, r4
+ 131 007a 1021     		movs	r1, #16
+ 132 007c 4046     		mov	r0, r8
+ 133 007e FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 134              	.LVL1:
+  58:Src/gpio.c    **** 
+  59:Src/gpio.c    ****   /*Configure GPIO pin Output Level */
+  60:Src/gpio.c    ****   HAL_GPIO_WritePin(GPIOB, GPIO_PIN_0, GPIO_PIN_SET);
+ 135              		.loc 1 60 3 view .LVU29
+ 136 0082 144F     		ldr	r7, .L3+4
+ 137 0084 0122     		movs	r2, #1
+ 138 0086 1146     		mov	r1, r2
+ 139 0088 3846     		mov	r0, r7
+ 140 008a FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 141              	.LVL2:
+  61:Src/gpio.c    **** 
+  62:Src/gpio.c    ****   /*Configure GPIO pin : PA4 */
+  63:Src/gpio.c    ****   GPIO_InitStruct.Pin = GPIO_PIN_4;
+ 142              		.loc 1 63 3 view .LVU30
+ 143              		.loc 1 63 23 is_stmt 0 view .LVU31
+ 144 008e 4FF01009 		mov	r9, #16
+ 145 0092 CDF81490 		str	r9, [sp, #20]
+  64:Src/gpio.c    ****   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+ 146              		.loc 1 64 3 is_stmt 1 view .LVU32
+ 147              		.loc 1 64 24 is_stmt 0 view .LVU33
+ 148 0096 0126     		movs	r6, #1
+ 149 0098 0696     		str	r6, [sp, #24]
+  65:Src/gpio.c    ****   GPIO_InitStruct.Pull = GPIO_NOPULL;
+ 150              		.loc 1 65 3 is_stmt 1 view .LVU34
+ 151              		.loc 1 65 24 is_stmt 0 view .LVU35
+ 152 009a 0794     		str	r4, [sp, #28]
+  66:Src/gpio.c    ****   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+ 153              		.loc 1 66 3 is_stmt 1 view .LVU36
+ 154              		.loc 1 66 25 is_stmt 0 view .LVU37
+ 155 009c 0894     		str	r4, [sp, #32]
+  67:Src/gpio.c    ****   HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
+ 156              		.loc 1 67 3 is_stmt 1 view .LVU38
+ 157 009e 2946     		mov	r1, r5
+ 158 00a0 5046     		mov	r0, r10
+ 159 00a2 FFF7FEFF 		bl	HAL_GPIO_Init
+ 160              	.LVL3:
+  68:Src/gpio.c    **** 
+  69:Src/gpio.c    ****   /*Configure GPIO pin : PC4 */
+ARM GAS  /tmp/ccYaSLgY.s 			page 5
+
+
+  70:Src/gpio.c    ****   GPIO_InitStruct.Pin = GPIO_PIN_4;
+ 161              		.loc 1 70 3 view .LVU39
+ 162              		.loc 1 70 23 is_stmt 0 view .LVU40
+ 163 00a6 CDF81490 		str	r9, [sp, #20]
+  71:Src/gpio.c    ****   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+ 164              		.loc 1 71 3 is_stmt 1 view .LVU41
+ 165              		.loc 1 71 24 is_stmt 0 view .LVU42
+ 166 00aa 0696     		str	r6, [sp, #24]
+  72:Src/gpio.c    ****   GPIO_InitStruct.Pull = GPIO_NOPULL;
+ 167              		.loc 1 72 3 is_stmt 1 view .LVU43
+ 168              		.loc 1 72 24 is_stmt 0 view .LVU44
+ 169 00ac 0794     		str	r4, [sp, #28]
+  73:Src/gpio.c    ****   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+ 170              		.loc 1 73 3 is_stmt 1 view .LVU45
+ 171              		.loc 1 73 25 is_stmt 0 view .LVU46
+ 172 00ae 0894     		str	r4, [sp, #32]
+  74:Src/gpio.c    ****   HAL_GPIO_Init(GPIOC, &GPIO_InitStruct);
+ 173              		.loc 1 74 3 is_stmt 1 view .LVU47
+ 174 00b0 2946     		mov	r1, r5
+ 175 00b2 4046     		mov	r0, r8
+ 176 00b4 FFF7FEFF 		bl	HAL_GPIO_Init
+ 177              	.LVL4:
+  75:Src/gpio.c    **** 
+  76:Src/gpio.c    ****   /*Configure GPIO pin : PB0 */
+  77:Src/gpio.c    ****   GPIO_InitStruct.Pin = GPIO_PIN_0;
+ 178              		.loc 1 77 3 view .LVU48
+ 179              		.loc 1 77 23 is_stmt 0 view .LVU49
+ 180 00b8 0596     		str	r6, [sp, #20]
+  78:Src/gpio.c    ****   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+ 181              		.loc 1 78 3 is_stmt 1 view .LVU50
+ 182              		.loc 1 78 24 is_stmt 0 view .LVU51
+ 183 00ba 0696     		str	r6, [sp, #24]
+  79:Src/gpio.c    ****   GPIO_InitStruct.Pull = GPIO_NOPULL;
+ 184              		.loc 1 79 3 is_stmt 1 view .LVU52
+ 185              		.loc 1 79 24 is_stmt 0 view .LVU53
+ 186 00bc 0794     		str	r4, [sp, #28]
+  80:Src/gpio.c    ****   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+ 187              		.loc 1 80 3 is_stmt 1 view .LVU54
+ 188              		.loc 1 80 25 is_stmt 0 view .LVU55
+ 189 00be 0894     		str	r4, [sp, #32]
+  81:Src/gpio.c    ****   HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
+ 190              		.loc 1 81 3 is_stmt 1 view .LVU56
+ 191 00c0 2946     		mov	r1, r5
+ 192 00c2 3846     		mov	r0, r7
+ 193 00c4 FFF7FEFF 		bl	HAL_GPIO_Init
+ 194              	.LVL5:
+  82:Src/gpio.c    **** 
+  83:Src/gpio.c    **** }
+ 195              		.loc 1 83 1 is_stmt 0 view .LVU57
+ 196 00c8 0AB0     		add	sp, sp, #40
+ 197              	.LCFI2:
+ 198              		.cfi_def_cfa_offset 32
+ 199              		@ sp needed
+ 200 00ca BDE8F087 		pop	{r4, r5, r6, r7, r8, r9, r10, pc}
+ 201              	.L4:
+ 202 00ce 00BF     		.align	2
+ 203              	.L3:
+ARM GAS  /tmp/ccYaSLgY.s 			page 6
+
+
+ 204 00d0 00380240 		.word	1073887232
+ 205 00d4 00040240 		.word	1073873920
+ 206 00d8 00000240 		.word	1073872896
+ 207 00dc 00080240 		.word	1073874944
+ 208              		.cfi_endproc
+ 209              	.LFE134:
+ 211              		.text
+ 212              	.Letext0:
+ 213              		.file 2 "/usr/arm-none-eabi/include/machine/_default_types.h"
+ 214              		.file 3 "/usr/arm-none-eabi/include/sys/_stdint.h"
+ 215              		.file 4 "Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f446xx.h"
+ 216              		.file 5 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_gpio.h"
+ARM GAS  /tmp/ccYaSLgY.s 			page 7
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 gpio.c
+     /tmp/ccYaSLgY.s:21     .text.MX_GPIO_Init:00000000 $t
+     /tmp/ccYaSLgY.s:27     .text.MX_GPIO_Init:00000000 MX_GPIO_Init
+     /tmp/ccYaSLgY.s:204    .text.MX_GPIO_Init:000000d0 $d
+
+UNDEFINED SYMBOLS
+HAL_GPIO_WritePin
+HAL_GPIO_Init

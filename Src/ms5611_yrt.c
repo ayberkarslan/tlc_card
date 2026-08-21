@@ -110,7 +110,7 @@ YRT_STATUS_t MS5611_Init(MS5611_t *sensor_data){
   sensor_data->C6 = (buffer[0] << 8) | buffer[1];
 
 
-  return YRT_OK;
+  return MS5611_OK;
 }
 
 
@@ -175,7 +175,7 @@ if(sensor_data->i2c_receive(MS5611_I2C_ADDR, buffer, 3) != 0){
 sensor_data->D2 = (buffer[0]<<16) | (buffer[1]<<8) | buffer[2];
 
 
-return YRT_OK;
+return MS5611_OK;
 
 }
 

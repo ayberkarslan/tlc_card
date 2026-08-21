@@ -1,0 +1,269 @@
+ARM GAS  /tmp/ccMxPmM1.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"tlc_implement.c"
+  16              		.text
+  17              	.Ltext0:
+  18              		.cfi_sections	.debug_frame
+  19              		.file 1 "Src/tlc_implement.c"
+  20              		.section	.text.TLC_Board_Init,"ax",%progbits
+  21              		.align	1
+  22              		.global	TLC_Board_Init
+  23              		.syntax unified
+  24              		.thumb
+  25              		.thumb_func
+  27              	TLC_Board_Init:
+  28              	.LFB142:
+   1:Src/tlc_implement.c **** #include "yrt_api.h"
+   2:Src/tlc_implement.c **** #include "LoRa.h"
+   3:Src/tlc_implement.c **** #include <stdint.h>
+   4:Src/tlc_implement.c **** #include "stm32f4xx_hal.h" // HAL katmanı
+   5:Src/tlc_implement.c **** #include "tlc_implement.h"
+   6:Src/tlc_implement.c **** 
+   7:Src/tlc_implement.c **** 
+   8:Src/tlc_implement.c **** 
+   9:Src/tlc_implement.c **** //LoRa pin configurations
+  10:Src/tlc_implement.c **** #define LoRa_NSS_GPIO_Port             GPIOA
+  11:Src/tlc_implement.c **** #define LoRa_NSS_Pin                   GPIO_PIN_4
+  12:Src/tlc_implement.c **** #define LoRa_RESET_GPIO_Port           GPIOB
+  13:Src/tlc_implement.c **** #define LoRa_RESET_Pin                 GPIO_PIN_0
+  14:Src/tlc_implement.c **** #define LoRa_DIO0_GPIO_Port            GPIOC
+  15:Src/tlc_implement.c **** #define LoRa_DIO0_Pin                  GPIO_PIN_4
+  16:Src/tlc_implement.c **** 
+  17:Src/tlc_implement.c **** //LoRa configurations
+  18:Src/tlc_implement.c **** #define LoRa_frequency                 433
+  19:Src/tlc_implement.c **** #define LoRa_spreadingFactor           SF_7
+  20:Src/tlc_implement.c **** #define LoRa_bandWidth                 BW_125KHz
+  21:Src/tlc_implement.c **** #define LoRa_crcRate                   CR_4_5
+  22:Src/tlc_implement.c **** #define LoRa_power                     POWER_20db // SX1278'in desteklediği en düşük güç sevi
+  23:Src/tlc_implement.c **** #define LoRa_overCurrentProtection     100
+  24:Src/tlc_implement.c **** #define LoRa_preamble                  10
+  25:Src/tlc_implement.c **** 
+  26:Src/tlc_implement.c **** 
+  27:Src/tlc_implement.c **** 
+  28:Src/tlc_implement.c **** 
+  29:Src/tlc_implement.c **** 
+  30:Src/tlc_implement.c **** // cubemx'in oluşturduğu spi donanım pini
+ARM GAS  /tmp/ccMxPmM1.s 			page 2
+
+
+  31:Src/tlc_implement.c **** extern SPI_HandleTypeDef hspi1; 
+  32:Src/tlc_implement.c **** extern UART_HandleTypeDef huart4;    
+  33:Src/tlc_implement.c **** extern uint16_t init_durumu;
+  34:Src/tlc_implement.c **** extern CAN_HandleTypeDef hcan1;
+  35:Src/tlc_implement.c **** 
+  36:Src/tlc_implement.c **** 
+  37:Src/tlc_implement.c **** 
+  38:Src/tlc_implement.c **** 
+  39:Src/tlc_implement.c ****     
+  40:Src/tlc_implement.c ****     // kartı hazırladığımız yer
+  41:Src/tlc_implement.c ****     void TLC_Board_Init(void) {
+  29              		.loc 1 41 31 view -0
+  30              		.cfi_startproc
+  31              		@ args = 0, pretend = 0, frame = 48
+  32              		@ frame_needed = 0, uses_anonymous_args = 0
+  33 0000 10B5     		push	{r4, lr}
+  34              	.LCFI0:
+  35              		.cfi_def_cfa_offset 8
+  36              		.cfi_offset 4, -8
+  37              		.cfi_offset 14, -4
+  38 0002 8CB0     		sub	sp, sp, #48
+  39              	.LCFI1:
+  40              		.cfi_def_cfa_offset 56
+  42:Src/tlc_implement.c ****         
+  43:Src/tlc_implement.c ****         // apideki structu burada inşa ediyoruz.
+  44:Src/tlc_implement.c ****         yrt_LoRa_conf_t myLoRa;
+  41              		.loc 1 44 9 view .LVU1
+  45:Src/tlc_implement.c ****         YRT_GPS_Config_t myGPS;
+  42              		.loc 1 45 9 view .LVU2
+  46:Src/tlc_implement.c ****         myGPS.huart = &huart4;
+  43              		.loc 1 46 9 view .LVU3
+  44              		.loc 1 46 21 is_stmt 0 view .LVU4
+  45 0004 1B4B     		ldr	r3, .L3
+  46 0006 0193     		str	r3, [sp, #4]
+  47:Src/tlc_implement.c ****         
+  48:Src/tlc_implement.c **** 
+  49:Src/tlc_implement.c ****     
+  50:Src/tlc_implement.c ****     
+  51:Src/tlc_implement.c ****         
+  52:Src/tlc_implement.c **** //LoRa parameters
+  53:Src/tlc_implement.c ****     myLoRa.frequency             = LoRa_frequency;             // default = 433 MHz
+  47              		.loc 1 53 5 is_stmt 1 view .LVU5
+  48              		.loc 1 53 34 is_stmt 0 view .LVU6
+  49 0008 40F2B113 		movw	r3, #433
+  50 000c 0293     		str	r3, [sp, #8]
+  54:Src/tlc_implement.c ****     myLoRa.spredingFactor        = LoRa_spreadingFactor;       // default = SF_7
+  51              		.loc 1 54 5 is_stmt 1 view .LVU7
+  52              		.loc 1 54 34 is_stmt 0 view .LVU8
+  53 000e 0723     		movs	r3, #7
+  54 0010 8DF80C30 		strb	r3, [sp, #12]
+  55:Src/tlc_implement.c ****     myLoRa.bandWidth             = LoRa_bandWidth;             // default = BW_125KHz
+  55              		.loc 1 55 5 is_stmt 1 view .LVU9
+  56              		.loc 1 55 34 is_stmt 0 view .LVU10
+  57 0014 8DF80D30 		strb	r3, [sp, #13]
+  56:Src/tlc_implement.c ****     myLoRa.crcRate               = LoRa_crcRate;               // default = CR_4_5
+  58              		.loc 1 56 5 is_stmt 1 view .LVU11
+  59              		.loc 1 56 34 is_stmt 0 view .LVU12
+ARM GAS  /tmp/ccMxPmM1.s 			page 3
+
+
+  60 0018 0122     		movs	r2, #1
+  61 001a 8DF80E20 		strb	r2, [sp, #14]
+  57:Src/tlc_implement.c ****     myLoRa.power                 = LoRa_power;                 // default = 20db
+  62              		.loc 1 57 5 is_stmt 1 view .LVU13
+  63              		.loc 1 57 34 is_stmt 0 view .LVU14
+  64 001e FF23     		movs	r3, #255
+  65 0020 8DF80F30 		strb	r3, [sp, #15]
+  58:Src/tlc_implement.c ****     myLoRa.overCurrentProtection = LoRa_overCurrentProtection; // default = 100 mA
+  66              		.loc 1 58 5 is_stmt 1 view .LVU15
+  67              		.loc 1 58 34 is_stmt 0 view .LVU16
+  68 0024 6423     		movs	r3, #100
+  69 0026 8DF81030 		strb	r3, [sp, #16]
+  59:Src/tlc_implement.c ****     myLoRa.preamble              = LoRa_preamble;   
+  70              		.loc 1 59 5 is_stmt 1 view .LVU17
+  71              		.loc 1 59 34 is_stmt 0 view .LVU18
+  72 002a 0A23     		movs	r3, #10
+  73 002c ADF81230 		strh	r3, [sp, #18]	@ movhi
+  60:Src/tlc_implement.c ****         
+  61:Src/tlc_implement.c ****     myLoRa.nss_port              = LoRa_NSS_GPIO_Port;
+  74              		.loc 1 61 5 is_stmt 1 view .LVU19
+  75              		.loc 1 61 34 is_stmt 0 view .LVU20
+  76 0030 114B     		ldr	r3, .L3+4
+  77 0032 0693     		str	r3, [sp, #24]
+  62:Src/tlc_implement.c ****     myLoRa.nss_pin               = LoRa_NSS_Pin;
+  78              		.loc 1 62 5 is_stmt 1 view .LVU21
+  79              		.loc 1 62 34 is_stmt 0 view .LVU22
+  80 0034 1023     		movs	r3, #16
+  81 0036 ADF81C30 		strh	r3, [sp, #28]	@ movhi
+  63:Src/tlc_implement.c ****     myLoRa.reset_port            = LoRa_RESET_GPIO_Port;
+  82              		.loc 1 63 5 is_stmt 1 view .LVU23
+  83              		.loc 1 63 34 is_stmt 0 view .LVU24
+  84 003a 1049     		ldr	r1, .L3+8
+  85 003c 0891     		str	r1, [sp, #32]
+  64:Src/tlc_implement.c ****     myLoRa.reset_pin             = LoRa_RESET_Pin;
+  86              		.loc 1 64 5 is_stmt 1 view .LVU25
+  87              		.loc 1 64 34 is_stmt 0 view .LVU26
+  88 003e ADF82420 		strh	r2, [sp, #36]	@ movhi
+  65:Src/tlc_implement.c ****     myLoRa.dio0_port             = LoRa_DIO0_GPIO_Port;
+  89              		.loc 1 65 5 is_stmt 1 view .LVU27
+  90              		.loc 1 65 34 is_stmt 0 view .LVU28
+  91 0042 0F4A     		ldr	r2, .L3+12
+  92 0044 0A92     		str	r2, [sp, #40]
+  66:Src/tlc_implement.c ****     myLoRa.dio0_pin              = LoRa_DIO0_Pin;
+  93              		.loc 1 66 5 is_stmt 1 view .LVU29
+  94              		.loc 1 66 34 is_stmt 0 view .LVU30
+  95 0046 ADF82C30 		strh	r3, [sp, #44]	@ movhi
+  67:Src/tlc_implement.c ****     myLoRa.hspi                  = &hspi1;
+  96              		.loc 1 67 5 is_stmt 1 view .LVU31
+  97              		.loc 1 67 34 is_stmt 0 view .LVU32
+  98 004a 0E4B     		ldr	r3, .L3+16
+  99 004c 0593     		str	r3, [sp, #20]
+  68:Src/tlc_implement.c ****         
+  69:Src/tlc_implement.c **** 
+  70:Src/tlc_implement.c ****     //CAN BUS parameters
+  71:Src/tlc_implement.c ****     myCAN1.hcan = &hcan1;
+ 100              		.loc 1 71 5 is_stmt 1 view .LVU33
+ 101              		.loc 1 71 17 is_stmt 0 view .LVU34
+ARM GAS  /tmp/ccMxPmM1.s 			page 4
+
+
+ 102 004e 0E4C     		ldr	r4, .L3+20
+ 103 0050 0E4B     		ldr	r3, .L3+24
+ 104 0052 2360     		str	r3, [r4]
+  72:Src/tlc_implement.c ****     myCAN1.fifo_num = YRT_CAN_FIFO0;
+ 105              		.loc 1 72 5 is_stmt 1 view .LVU35
+ 106              		.loc 1 72 21 is_stmt 0 view .LVU36
+ 107 0054 0023     		movs	r3, #0
+ 108 0056 2371     		strb	r3, [r4, #4]
+  73:Src/tlc_implement.c ****         
+  74:Src/tlc_implement.c **** 
+  75:Src/tlc_implement.c ****     //Initler
+  76:Src/tlc_implement.c ****     init_durumu = yrt_LoRa_init(&myLoRa);
+ 109              		.loc 1 76 5 is_stmt 1 view .LVU37
+ 110              		.loc 1 76 19 is_stmt 0 view .LVU38
+ 111 0058 02A8     		add	r0, sp, #8
+ 112 005a FFF7FEFF 		bl	yrt_LoRa_init
+ 113              	.LVL0:
+ 114              		.loc 1 76 17 discriminator 1 view .LVU39
+ 115 005e 0C4B     		ldr	r3, .L3+28
+ 116 0060 1880     		strh	r0, [r3]	@ movhi
+  77:Src/tlc_implement.c ****     YRT_GPS_Init(&myGPS);
+ 117              		.loc 1 77 5 is_stmt 1 view .LVU40
+ 118 0062 01A8     		add	r0, sp, #4
+ 119 0064 FFF7FEFF 		bl	YRT_GPS_Init
+ 120              	.LVL1:
+  78:Src/tlc_implement.c ****     YRT_CAN_Init(&myCAN1);
+ 121              		.loc 1 78 5 view .LVU41
+ 122 0068 2046     		mov	r0, r4
+ 123 006a FFF7FEFF 		bl	YRT_CAN_Init
+ 124              	.LVL2:
+  79:Src/tlc_implement.c ****     
+  80:Src/tlc_implement.c ****     }...
+ 125              		.loc 1 80 5 is_stmt 0 view .LVU42
+ 126 006e 0CB0     		add	sp, sp, #48
+ 127              	.LCFI2:
+ 128              		.cfi_def_cfa_offset 8
+ 129              		@ sp needed
+ 130 0070 10BD     		pop	{r4, pc}
+ 131              	.L4:
+ 132 0072 00BF     		.align	2
+ 133              	.L3:
+ 134 0074 00000000 		.word	huart4
+ 135 0078 00000240 		.word	1073872896
+ 136 007c 00040240 		.word	1073873920
+ 137 0080 00080240 		.word	1073874944
+ 138 0084 00000000 		.word	hspi1
+ 139 0088 00000000 		.word	myCAN1
+ 140 008c 00000000 		.word	hcan1
+ 141 0090 00000000 		.word	init_durumu
+ 142              		.cfi_endproc
+ 143              	.LFE142:
+ 145              		.text
+ 146              	.Letext0:
+ 147              		.file 2 "/usr/arm-none-eabi/include/machine/_default_types.h"
+ 148              		.file 3 "/usr/arm-none-eabi/include/sys/_stdint.h"
+ 149              		.file 4 "Inc/yrt_api.h"
+ 150              		.file 5 "Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f446xx.h"
+ARM GAS  /tmp/ccMxPmM1.s 			page 5
+
+
+ 151              		.file 6 "Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f4xx.h"
+ 152              		.file 7 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_def.h"
+ 153              		.file 8 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_dma.h"
+ 154              		.file 9 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_can.h"
+ 155              		.file 10 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_spi.h"
+ 156              		.file 11 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_uart.h"
+ 157              		.file 12 "Inc/can.h"
+ 158              		.file 13 "Inc/tlc_implement.h"
+ARM GAS  /tmp/ccMxPmM1.s 			page 6
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 tlc_implement.c
+     /tmp/ccMxPmM1.s:21     .text.TLC_Board_Init:00000000 $t
+     /tmp/ccMxPmM1.s:27     .text.TLC_Board_Init:00000000 TLC_Board_Init
+     /tmp/ccMxPmM1.s:134    .text.TLC_Board_Init:00000074 $d
+
+UNDEFINED SYMBOLS
+yrt_LoRa_init
+YRT_GPS_Init
+YRT_CAN_Init
+huart4
+hspi1
+myCAN1
+hcan1
+init_durumu

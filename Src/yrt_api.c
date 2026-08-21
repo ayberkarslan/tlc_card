@@ -1,3 +1,5 @@
+//YRT_API_C
+
 #include "yrt_api.h"
 
 
@@ -13,6 +15,19 @@ BMI088IMU bmi088;
 
 #endif
 #endif
+
+
+
+
+void YRT_Delay(uint32_t period)
+{
+#if YRT_IS_RTOS_ENABLED
+    osDelay(period);
+#else
+    HAL_Delay(period);
+#endif
+}
+
 
 #if YRT_IS_BARO_ENABLED
 
@@ -80,7 +95,7 @@ static uint8_t ms5611_i2c_read(uint8_t addr, uint8_t *data, uint16_t len) {
                 if (LoRa_init(&my_lora) == 200) { 
                     return YRT_OK; 
                 }
-            return YRT_ERROR;
+            return YRT_ERR;
     }
 
         // LoRa transmit
@@ -134,14 +149,6 @@ static uint8_t ms5611_i2c_read(uint8_t addr, uint8_t *data, uint16_t len) {
 //IMU
 #if YRT_IS_IMU_ENABLED
 
-void YRT_Delay(uint32_t period)
-{
-#if YRT_IS_RTOS_ENABLED
-    osDelay(period);
-#else
-    HAL_Delay(period);
-#endif
-}
 
 YRT_Status_t YRT_IMU_Config(YRT_IMU_t *yrt_imu)
 {
@@ -475,24 +482,17 @@ float YRT_CalculateAltitude(float p, float pi, float ti)
 }
 #endif
 
-/* ==========================================================================
- *  Cevre birim katmani — CAN / GPIO / Serial
- *  Not: Hangi CAN, hangi UART, hangi pin sorularinin cevabi burada DEGIL,
- *       BPC_SET.c icinde. Bu katman sadece "nasil" bilir.
- * ========================================================================== */
 
-/**
- * @brief CAN BUS Functions
- */
+
+//CAN BUS
 #if YRT_IS_CAN_ENABLED
 
 static CAN_FilterTypeDef   canFilterConfig;
-static CAN_TxHeaderTypeDef TxHeader;
-static uint32_t            TxMailbox;
+
 
 YRT_Status_t YRT_CAN_Init(YRT_CAN_DEV_t *can_dev)
 {
-    if (can_dev == NULL || can_dev->hcan == NULL) return YRT_INVALID_PARAM;
+    if (can_dev == NULL || can_dev->hcan == NULL) return YRT_ERR;
 
     canFilterConfig.FilterActivation = CAN_FILTER_ENABLE;
 	canFilterConfig.FilterBank = 0;
@@ -515,13 +515,75 @@ YRT_Status_t YRT_CAN_Init(YRT_CAN_DEV_t *can_dev)
         return YRT_CAN_ERR;
     }
 
-    /* Bu olmadan HAL_CAN_RxFifo0MsgPendingCallback hic tetiklenmez. */
+    /* bu olmadan HAL_CAN_RxFifo0MsgPendingCallback hic tetiklenmez. */
     if(HAL_CAN_ActivateNotification(can_dev->hcan, CAN_IT_RX_FIFO0_MSG_PENDING) != HAL_OK)
     {
         return YRT_CAN_ERR;
     }
 
     return YRT_OK;
+}
+
+YRT_Status_t YRT_CAN_Send(YRT_CAN_DEV_t *can_dev, uint32_t target_id, uint8_t *data, uint16_t len)
+{
+    CAN_TxHeaderTypeDef TxHeader = {0};
+    uint32_t            TxMailbox = 0;
+    if (can_dev == NULL || can_dev->hcan == NULL || data == NULL || len == 0) return YRT_ERR;
+
+    uint16_t sent_bytes = 0;
+    TxHeader.StdId = target_id;
+    TxHeader.ExtId = 0;
+    TxHeader.IDE = CAN_ID_STD;
+    TxHeader.RTR = CAN_RTR_DATA;
+
+    while (sent_bytes < len) {
+        // en fazla 8 byte aldık 
+        uint8_t dlc = (len - sent_bytes > 8) ? 8 : (uint8_t)(len - sent_bytes);
+        TxHeader.DLC = dlc;
+
+        // mailboxların boşalmasını bekliyor
+       uint32_t timeout = 0;
+            while (HAL_CAN_GetTxMailboxesFreeLevel(can_dev->hcan) == 0) {
+                YRT_Delay(1); // 1 ms bekle ve tekrar kontrol et
+                timeout++;
+                if (timeout > 10) return YRT_TIMEOUT; // kilitlenmeyi çözen satır
+            }
+
+        if (HAL_CAN_AddTxMessage(can_dev->hcan, &TxHeader, &data[sent_bytes], &TxMailbox) != HAL_OK)
+        {
+            return YRT_CAN_ERR;
+        }
+        sent_bytes += dlc;
+    }
+    return YRT_OK;
+}
+
+YRT_Status_t YRT_CAN_Receive(YRT_CAN_DEV_t *can_dev, uint32_t *sender_id, uint8_t *data, uint16_t *len)
+{
+#if YRT_IS_RTOS_ENABLED
+    if (canRxQueueHandle == NULL) return YRT_ERR;
+    CAN_Msg_t msg;
+
+    if (xQueueReceive((QueueHandle_t)canRxQueueHandle, &msg, 0) == pdPASS){
+        if (sender_id != NULL) *sender_id = msg.header.StdId;
+        if (len != NULL) *len = msg.header.DLC;
+        if (data != NULL) memcpy(data, msg.data, msg.header.DLC);
+        return YRT_OK;
+    }
+    return YRT_ERR; // Kuyruk boş
+#else
+    // RTOS kapalıysa direkt donanım FIFO'sundan kontrol et
+    uint32_t fifo = (can_dev->fifo_num == YRT_CAN_FIFO0) ? CAN_RX_FIFO0 : CAN_RX_FIFO1;
+    if (HAL_CAN_GetRxFifoFillLevel(can_dev->hcan, fifo) > 0) {
+        CAN_RxHeaderTypeDef rxHeader;
+        if (HAL_CAN_GetRxMessage(can_dev->hcan, fifo, &rxHeader, data) == HAL_OK) {
+            if (sender_id != NULL) *sender_id = rxHeader.StdId;
+            if (len != NULL) *len = rxHeader.DLC;
+            return YRT_OK;
+        }
+    }
+    return YRT_ERR;
+#endif
 }
 
 /**
@@ -535,7 +597,7 @@ void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan){
         HAL_CAN_GetRxMessage(hcan, CAN_RX_FIFO0, &newMsg.header, newMsg.data);
 #if YRT_IS_RTOS_ENABLED
         if (canRxQueueHandle != NULL) {
-            osMessageQueuePut(canRxQueueHandle, &newMsg, 0, 0);
+            xQueueSendFromISR((QueueHandle_t)canRxQueueHandle, &newMsg, NULL);
         }
 #endif
     }
@@ -553,7 +615,7 @@ void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan){
  */
 YRT_Status_t YRT_GPIO_Init(YRT_GPIO *gpio, GPIO_TypeDef *port, uint16_t pin, YRT_OP_MODE mode)
 {
-    if (gpio == NULL || port == NULL) return YRT_INVALID_PARAM;
+    if (gpio == NULL || port == NULL) return YRT_ERR;
 
     gpio->port = port;
     gpio->pin = pin;
@@ -612,7 +674,7 @@ YRT_Status_t YRT_Serial_Send(YRT_SERIAL_DEV *dev, uint8_t *data, uint16_t len) {
 
     switch (dev->protocol) {
         case YRT_SERIAL_UART:
-            if (dev->huart == NULL) return YRT_INVALID_PARAM;
+            if (dev->huart == NULL) return YRT_ERR;
             if (HAL_UART_Transmit(dev->huart, data, len, HAL_MAX_DELAY) != HAL_OK) return YRT_COMM_ERR;
             dev->bytesSent += len;
             break;
@@ -629,7 +691,7 @@ YRT_Status_t YRT_Serial_Send(YRT_SERIAL_DEV *dev, uint8_t *data, uint16_t len) {
         case YRT_SERIAL_CAN:
 #if YRT_IS_CAN_ENABLED
             {
-        if (dev->hcan == NULL) return YRT_INVALID_PARAM;
+        if (dev->hcan == NULL) return YRT_ERR;
 
         uint16_t sent_bytes = 0;
         TxHeader.StdId = dev->target_id;
@@ -649,12 +711,12 @@ YRT_Status_t YRT_Serial_Send(YRT_SERIAL_DEV *dev, uint8_t *data, uint16_t len) {
                 dev->bytesSent += len;
             }
 #else
-            return YRT_ERROR; // CAN makrosu kapaliysa hata don
+            return YRT_ERR; // CAN makrosu kapaliysa hata don
 #endif
             break;
 
         default:
-            return YRT_INVALID_PARAM;
+            return YRT_ERR;
     }
 
     return YRT_OK;
@@ -672,7 +734,7 @@ YRT_Status_t YRT_Serial_Receive(YRT_SERIAL_DEV *dev, uint8_t *data, uint16_t len
 
     switch (dev->protocol) {
         case YRT_SERIAL_UART:
-            if (dev->huart == NULL) return YRT_INVALID_PARAM;
+            if (dev->huart == NULL) return YRT_ERR;
             if (HAL_UART_Receive(dev->huart, data, len, HAL_MAX_DELAY) != HAL_OK) return YRT_COMM_ERR;
             dev->bytesReceived += len;
             break;
@@ -700,7 +762,7 @@ YRT_Status_t YRT_Serial_Receive(YRT_SERIAL_DEV *dev, uint8_t *data, uint16_t len
             break;
 
         default:
-            return YRT_INVALID_PARAM;
+            return YRT_ERR;
     }
 
     return YRT_OK;
@@ -722,7 +784,7 @@ static uint8_t gps_rx_buffer[100]; //GNGGA bufferi
 
 YRT_Status_t YRT_GPS_Init(const YRT_GPS_Config_t *config){
     if(config == NULL || config->huart == NULL){
-       return YRT_ERROR;
+       return YRT_ERR;
     }
     gps_uart = config->huart;
 
@@ -818,7 +880,7 @@ YRT_Status_t YRT_GPS_Init(const YRT_GPS_Config_t *config){
         
         // uydulara henüz kilitlenmemişse saçma sapan veriler okumamak için direkt çıktık
         if (out_data->fix_status == 0) {
-            return YRT_ERROR; 
+            return YRT_ERR; 
         }
 
         // uydu sayısı

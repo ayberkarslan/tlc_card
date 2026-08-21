@@ -28,7 +28,7 @@
 
 
 typedef enum{
-YRT_OK, // 0, her şey yolunda
+MS5611_OK, // 0, her şey yolunda
 YRT_ERROR, //1, sensör ya da i2c bağlantı hatası
 
 }YRT_STATUS_t;

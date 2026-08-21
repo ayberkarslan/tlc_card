@@ -63,7 +63,8 @@ void HAL_MspInit(void)
 {
 
   /* USER CODE BEGIN MspInit 0 */
-
+ HAL_NVIC_SetPriority(CAN1_RX0_IRQn, 5, 0);
+ HAL_NVIC_EnableIRQ(CAN1_RX0_IRQn);
   /* USER CODE END MspInit 0 */
 
   __HAL_RCC_SYSCFG_CLK_ENABLE();

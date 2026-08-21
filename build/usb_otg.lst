@@ -1,0 +1,532 @@
+ARM GAS  /tmp/ccqrMzKD.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"usb_otg.c"
+  16              		.text
+  17              	.Ltext0:
+  18              		.cfi_sections	.debug_frame
+  19              		.file 1 "Src/usb_otg.c"
+  20              		.section	.text.MX_USB_OTG_FS_PCD_Init,"ax",%progbits
+  21              		.align	1
+  22              		.global	MX_USB_OTG_FS_PCD_Init
+  23              		.syntax unified
+  24              		.thumb
+  25              		.thumb_func
+  27              	MX_USB_OTG_FS_PCD_Init:
+  28              	.LFB134:
+   1:Src/usb_otg.c **** /* USER CODE BEGIN Header */
+   2:Src/usb_otg.c **** /**
+   3:Src/usb_otg.c ****   ******************************************************************************
+   4:Src/usb_otg.c ****   * @file    usb_otg.c
+   5:Src/usb_otg.c ****   * @brief   This file provides code for the configuration
+   6:Src/usb_otg.c ****   *          of the USB_OTG instances.
+   7:Src/usb_otg.c ****   ******************************************************************************
+   8:Src/usb_otg.c ****   * @attention
+   9:Src/usb_otg.c ****   *
+  10:Src/usb_otg.c ****   * Copyright (c) 2026 STMicroelectronics.
+  11:Src/usb_otg.c ****   * All rights reserved.
+  12:Src/usb_otg.c ****   *
+  13:Src/usb_otg.c ****   * This software is licensed under terms that can be found in the LICENSE file
+  14:Src/usb_otg.c ****   * in the root directory of this software component.
+  15:Src/usb_otg.c ****   * If no LICENSE file comes with this software, it is provided AS-IS.
+  16:Src/usb_otg.c ****   *
+  17:Src/usb_otg.c ****   ******************************************************************************
+  18:Src/usb_otg.c ****   */
+  19:Src/usb_otg.c **** /* USER CODE END Header */
+  20:Src/usb_otg.c **** /* Includes ------------------------------------------------------------------*/
+  21:Src/usb_otg.c **** #include "usb_otg.h"
+  22:Src/usb_otg.c **** 
+  23:Src/usb_otg.c **** /* USER CODE BEGIN 0 */
+  24:Src/usb_otg.c **** 
+  25:Src/usb_otg.c **** /* USER CODE END 0 */
+  26:Src/usb_otg.c **** 
+  27:Src/usb_otg.c **** PCD_HandleTypeDef hpcd_USB_OTG_FS;
+  28:Src/usb_otg.c **** 
+  29:Src/usb_otg.c **** /* USB_OTG_FS init function */
+  30:Src/usb_otg.c **** 
+ARM GAS  /tmp/ccqrMzKD.s 			page 2
+
+
+  31:Src/usb_otg.c **** void MX_USB_OTG_FS_PCD_Init(void)
+  32:Src/usb_otg.c **** {
+  29              		.loc 1 32 1 view -0
+  30              		.cfi_startproc
+  31              		@ args = 0, pretend = 0, frame = 0
+  32              		@ frame_needed = 0, uses_anonymous_args = 0
+  33 0000 08B5     		push	{r3, lr}
+  34              	.LCFI0:
+  35              		.cfi_def_cfa_offset 8
+  36              		.cfi_offset 3, -8
+  37              		.cfi_offset 14, -4
+  33:Src/usb_otg.c **** 
+  34:Src/usb_otg.c ****   /* USER CODE BEGIN USB_OTG_FS_Init 0 */
+  35:Src/usb_otg.c **** 
+  36:Src/usb_otg.c ****   /* USER CODE END USB_OTG_FS_Init 0 */
+  37:Src/usb_otg.c **** 
+  38:Src/usb_otg.c ****   /* USER CODE BEGIN USB_OTG_FS_Init 1 */
+  39:Src/usb_otg.c **** 
+  40:Src/usb_otg.c ****   /* USER CODE END USB_OTG_FS_Init 1 */
+  41:Src/usb_otg.c ****   hpcd_USB_OTG_FS.Instance = USB_OTG_FS;
+  38              		.loc 1 41 3 view .LVU1
+  39              		.loc 1 41 28 is_stmt 0 view .LVU2
+  40 0002 0B48     		ldr	r0, .L5
+  41 0004 4FF0A043 		mov	r3, #1342177280
+  42 0008 0360     		str	r3, [r0]
+  42:Src/usb_otg.c ****   hpcd_USB_OTG_FS.Init.dev_endpoints = 6;
+  43              		.loc 1 42 3 is_stmt 1 view .LVU3
+  44              		.loc 1 42 38 is_stmt 0 view .LVU4
+  45 000a 0623     		movs	r3, #6
+  46 000c 0371     		strb	r3, [r0, #4]
+  43:Src/usb_otg.c ****   hpcd_USB_OTG_FS.Init.speed = PCD_SPEED_FULL;
+  47              		.loc 1 43 3 is_stmt 1 view .LVU5
+  48              		.loc 1 43 30 is_stmt 0 view .LVU6
+  49 000e 0222     		movs	r2, #2
+  50 0010 C271     		strb	r2, [r0, #7]
+  44:Src/usb_otg.c ****   hpcd_USB_OTG_FS.Init.dma_enable = DISABLE;
+  51              		.loc 1 44 3 is_stmt 1 view .LVU7
+  52              		.loc 1 44 35 is_stmt 0 view .LVU8
+  53 0012 0023     		movs	r3, #0
+  54 0014 8371     		strb	r3, [r0, #6]
+  45:Src/usb_otg.c ****   hpcd_USB_OTG_FS.Init.phy_itface = PCD_PHY_EMBEDDED;
+  55              		.loc 1 45 3 is_stmt 1 view .LVU9
+  56              		.loc 1 45 35 is_stmt 0 view .LVU10
+  57 0016 4272     		strb	r2, [r0, #9]
+  46:Src/usb_otg.c ****   hpcd_USB_OTG_FS.Init.Sof_enable = DISABLE;
+  58              		.loc 1 46 3 is_stmt 1 view .LVU11
+  59              		.loc 1 46 35 is_stmt 0 view .LVU12
+  60 0018 8372     		strb	r3, [r0, #10]
+  47:Src/usb_otg.c ****   hpcd_USB_OTG_FS.Init.low_power_enable = DISABLE;
+  61              		.loc 1 47 3 is_stmt 1 view .LVU13
+  62              		.loc 1 47 41 is_stmt 0 view .LVU14
+  63 001a C372     		strb	r3, [r0, #11]
+  48:Src/usb_otg.c ****   hpcd_USB_OTG_FS.Init.lpm_enable = DISABLE;
+  64              		.loc 1 48 3 is_stmt 1 view .LVU15
+  65              		.loc 1 48 35 is_stmt 0 view .LVU16
+  66 001c 0373     		strb	r3, [r0, #12]
+  49:Src/usb_otg.c ****   hpcd_USB_OTG_FS.Init.vbus_sensing_enable = DISABLE;
+ARM GAS  /tmp/ccqrMzKD.s 			page 3
+
+
+  67              		.loc 1 49 3 is_stmt 1 view .LVU17
+  68              		.loc 1 49 44 is_stmt 0 view .LVU18
+  69 001e 8373     		strb	r3, [r0, #14]
+  50:Src/usb_otg.c ****   hpcd_USB_OTG_FS.Init.use_dedicated_ep1 = DISABLE;
+  70              		.loc 1 50 3 is_stmt 1 view .LVU19
+  71              		.loc 1 50 42 is_stmt 0 view .LVU20
+  72 0020 C373     		strb	r3, [r0, #15]
+  51:Src/usb_otg.c ****   if (HAL_PCD_Init(&hpcd_USB_OTG_FS) != HAL_OK)
+  73              		.loc 1 51 3 is_stmt 1 view .LVU21
+  74              		.loc 1 51 7 is_stmt 0 view .LVU22
+  75 0022 FFF7FEFF 		bl	HAL_PCD_Init
+  76              	.LVL0:
+  77              		.loc 1 51 6 discriminator 1 view .LVU23
+  78 0026 00B9     		cbnz	r0, .L4
+  79              	.L1:
+  52:Src/usb_otg.c ****   {
+  53:Src/usb_otg.c ****     Error_Handler();
+  54:Src/usb_otg.c ****   }
+  55:Src/usb_otg.c ****   /* USER CODE BEGIN USB_OTG_FS_Init 2 */
+  56:Src/usb_otg.c **** 
+  57:Src/usb_otg.c ****   /* USER CODE END USB_OTG_FS_Init 2 */
+  58:Src/usb_otg.c **** 
+  59:Src/usb_otg.c **** }
+  80              		.loc 1 59 1 view .LVU24
+  81 0028 08BD     		pop	{r3, pc}
+  82              	.L4:
+  53:Src/usb_otg.c ****   }
+  83              		.loc 1 53 5 is_stmt 1 view .LVU25
+  84 002a FFF7FEFF 		bl	Error_Handler
+  85              	.LVL1:
+  86              		.loc 1 59 1 is_stmt 0 view .LVU26
+  87 002e FBE7     		b	.L1
+  88              	.L6:
+  89              		.align	2
+  90              	.L5:
+  91 0030 00000000 		.word	hpcd_USB_OTG_FS
+  92              		.cfi_endproc
+  93              	.LFE134:
+  95              		.section	.text.HAL_PCD_MspInit,"ax",%progbits
+  96              		.align	1
+  97              		.global	HAL_PCD_MspInit
+  98              		.syntax unified
+  99              		.thumb
+ 100              		.thumb_func
+ 102              	HAL_PCD_MspInit:
+ 103              	.LVL2:
+ 104              	.LFB135:
+  60:Src/usb_otg.c **** 
+  61:Src/usb_otg.c **** void HAL_PCD_MspInit(PCD_HandleTypeDef* pcdHandle)
+  62:Src/usb_otg.c **** {
+ 105              		.loc 1 62 1 is_stmt 1 view -0
+ 106              		.cfi_startproc
+ 107              		@ args = 0, pretend = 0, frame = 120
+ 108              		@ frame_needed = 0, uses_anonymous_args = 0
+ 109              		.loc 1 62 1 is_stmt 0 view .LVU28
+ 110 0000 30B5     		push	{r4, r5, lr}
+ 111              	.LCFI1:
+ARM GAS  /tmp/ccqrMzKD.s 			page 4
+
+
+ 112              		.cfi_def_cfa_offset 12
+ 113              		.cfi_offset 4, -12
+ 114              		.cfi_offset 5, -8
+ 115              		.cfi_offset 14, -4
+ 116 0002 9FB0     		sub	sp, sp, #124
+ 117              	.LCFI2:
+ 118              		.cfi_def_cfa_offset 136
+ 119 0004 0446     		mov	r4, r0
+  63:Src/usb_otg.c **** 
+  64:Src/usb_otg.c ****   GPIO_InitTypeDef GPIO_InitStruct = {0};
+ 120              		.loc 1 64 3 is_stmt 1 view .LVU29
+ 121              		.loc 1 64 20 is_stmt 0 view .LVU30
+ 122 0006 0021     		movs	r1, #0
+ 123 0008 1991     		str	r1, [sp, #100]
+ 124 000a 1A91     		str	r1, [sp, #104]
+ 125 000c 1B91     		str	r1, [sp, #108]
+ 126 000e 1C91     		str	r1, [sp, #112]
+ 127 0010 1D91     		str	r1, [sp, #116]
+  65:Src/usb_otg.c ****   RCC_PeriphCLKInitTypeDef PeriphClkInitStruct = {0};
+ 128              		.loc 1 65 3 is_stmt 1 view .LVU31
+ 129              		.loc 1 65 28 is_stmt 0 view .LVU32
+ 130 0012 5C22     		movs	r2, #92
+ 131 0014 02A8     		add	r0, sp, #8
+ 132              	.LVL3:
+ 133              		.loc 1 65 28 view .LVU33
+ 134 0016 FFF7FEFF 		bl	memset
+ 135              	.LVL4:
+  66:Src/usb_otg.c ****   if(pcdHandle->Instance==USB_OTG_FS)
+ 136              		.loc 1 66 3 is_stmt 1 view .LVU34
+ 137              		.loc 1 66 15 is_stmt 0 view .LVU35
+ 138 001a 2368     		ldr	r3, [r4]
+ 139              		.loc 1 66 5 view .LVU36
+ 140 001c B3F1A04F 		cmp	r3, #1342177280
+ 141 0020 01D0     		beq	.L11
+ 142              	.LVL5:
+ 143              	.L7:
+  67:Src/usb_otg.c ****   {
+  68:Src/usb_otg.c ****   /* USER CODE BEGIN USB_OTG_FS_MspInit 0 */
+  69:Src/usb_otg.c **** 
+  70:Src/usb_otg.c ****   /* USER CODE END USB_OTG_FS_MspInit 0 */
+  71:Src/usb_otg.c **** 
+  72:Src/usb_otg.c ****   /** Initializes the peripherals clock
+  73:Src/usb_otg.c ****   */
+  74:Src/usb_otg.c ****     PeriphClkInitStruct.PeriphClockSelection = RCC_PERIPHCLK_CLK48;
+  75:Src/usb_otg.c ****     PeriphClkInitStruct.Clk48ClockSelection = RCC_CLK48CLKSOURCE_PLLQ;
+  76:Src/usb_otg.c ****     if (HAL_RCCEx_PeriphCLKConfig(&PeriphClkInitStruct) != HAL_OK)
+  77:Src/usb_otg.c ****     {
+  78:Src/usb_otg.c ****       Error_Handler();
+  79:Src/usb_otg.c ****     }
+  80:Src/usb_otg.c **** 
+  81:Src/usb_otg.c ****     __HAL_RCC_GPIOA_CLK_ENABLE();
+  82:Src/usb_otg.c ****     /**USB_OTG_FS GPIO Configuration
+  83:Src/usb_otg.c ****     PA11     ------> USB_OTG_FS_DM
+  84:Src/usb_otg.c ****     PA12     ------> USB_OTG_FS_DP
+  85:Src/usb_otg.c ****     */
+  86:Src/usb_otg.c ****     GPIO_InitStruct.Pin = GPIO_PIN_11|GPIO_PIN_12;
+  87:Src/usb_otg.c ****     GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
+ARM GAS  /tmp/ccqrMzKD.s 			page 5
+
+
+  88:Src/usb_otg.c ****     GPIO_InitStruct.Pull = GPIO_NOPULL;
+  89:Src/usb_otg.c ****     GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_VERY_HIGH;
+  90:Src/usb_otg.c ****     GPIO_InitStruct.Alternate = GPIO_AF10_OTG_FS;
+  91:Src/usb_otg.c ****     HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
+  92:Src/usb_otg.c **** 
+  93:Src/usb_otg.c ****     /* USB_OTG_FS clock enable */
+  94:Src/usb_otg.c ****     __HAL_RCC_USB_OTG_FS_CLK_ENABLE();
+  95:Src/usb_otg.c ****   /* USER CODE BEGIN USB_OTG_FS_MspInit 1 */
+  96:Src/usb_otg.c **** 
+  97:Src/usb_otg.c ****   /* USER CODE END USB_OTG_FS_MspInit 1 */
+  98:Src/usb_otg.c ****   }
+  99:Src/usb_otg.c **** }
+ 144              		.loc 1 99 1 view .LVU37
+ 145 0022 1FB0     		add	sp, sp, #124
+ 146              	.LCFI3:
+ 147              		.cfi_remember_state
+ 148              		.cfi_def_cfa_offset 12
+ 149              		@ sp needed
+ 150 0024 30BD     		pop	{r4, r5, pc}
+ 151              	.LVL6:
+ 152              	.L11:
+ 153              	.LCFI4:
+ 154              		.cfi_restore_state
+  74:Src/usb_otg.c ****     PeriphClkInitStruct.Clk48ClockSelection = RCC_CLK48CLKSOURCE_PLLQ;
+ 155              		.loc 1 74 5 is_stmt 1 view .LVU38
+  74:Src/usb_otg.c ****     PeriphClkInitStruct.Clk48ClockSelection = RCC_CLK48CLKSOURCE_PLLQ;
+ 156              		.loc 1 74 46 is_stmt 0 view .LVU39
+ 157 0026 4FF48073 		mov	r3, #256
+ 158 002a 0293     		str	r3, [sp, #8]
+  75:Src/usb_otg.c ****     if (HAL_RCCEx_PeriphCLKConfig(&PeriphClkInitStruct) != HAL_OK)
+ 159              		.loc 1 75 5 is_stmt 1 view .LVU40
+  76:Src/usb_otg.c ****     {
+ 160              		.loc 1 76 5 view .LVU41
+  76:Src/usb_otg.c ****     {
+ 161              		.loc 1 76 9 is_stmt 0 view .LVU42
+ 162 002c 02A8     		add	r0, sp, #8
+ 163 002e FFF7FEFF 		bl	HAL_RCCEx_PeriphCLKConfig
+ 164              	.LVL7:
+  76:Src/usb_otg.c ****     {
+ 165              		.loc 1 76 8 discriminator 1 view .LVU43
+ 166 0032 48BB     		cbnz	r0, .L12
+ 167              	.L9:
+  81:Src/usb_otg.c ****     /**USB_OTG_FS GPIO Configuration
+ 168              		.loc 1 81 5 is_stmt 1 view .LVU44
+ 169              	.LBB2:
+  81:Src/usb_otg.c ****     /**USB_OTG_FS GPIO Configuration
+ 170              		.loc 1 81 5 view .LVU45
+ 171 0034 0022     		movs	r2, #0
+ 172 0036 0092     		str	r2, [sp]
+  81:Src/usb_otg.c ****     /**USB_OTG_FS GPIO Configuration
+ 173              		.loc 1 81 5 view .LVU46
+ 174 0038 154C     		ldr	r4, .L13
+ 175              	.LVL8:
+  81:Src/usb_otg.c ****     /**USB_OTG_FS GPIO Configuration
+ 176              		.loc 1 81 5 is_stmt 0 view .LVU47
+ 177 003a 236B     		ldr	r3, [r4, #48]
+ 178 003c 43F00103 		orr	r3, r3, #1
+ARM GAS  /tmp/ccqrMzKD.s 			page 6
+
+
+ 179 0040 2363     		str	r3, [r4, #48]
+  81:Src/usb_otg.c ****     /**USB_OTG_FS GPIO Configuration
+ 180              		.loc 1 81 5 is_stmt 1 view .LVU48
+ 181 0042 236B     		ldr	r3, [r4, #48]
+ 182 0044 03F00103 		and	r3, r3, #1
+ 183 0048 0093     		str	r3, [sp]
+  81:Src/usb_otg.c ****     /**USB_OTG_FS GPIO Configuration
+ 184              		.loc 1 81 5 view .LVU49
+ 185 004a 009B     		ldr	r3, [sp]
+ 186              	.LBE2:
+  81:Src/usb_otg.c ****     /**USB_OTG_FS GPIO Configuration
+ 187              		.loc 1 81 5 view .LVU50
+  86:Src/usb_otg.c ****     GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
+ 188              		.loc 1 86 5 view .LVU51
+  86:Src/usb_otg.c ****     GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
+ 189              		.loc 1 86 25 is_stmt 0 view .LVU52
+ 190 004c 4FF4C053 		mov	r3, #6144
+ 191 0050 1993     		str	r3, [sp, #100]
+  87:Src/usb_otg.c ****     GPIO_InitStruct.Pull = GPIO_NOPULL;
+ 192              		.loc 1 87 5 is_stmt 1 view .LVU53
+  87:Src/usb_otg.c ****     GPIO_InitStruct.Pull = GPIO_NOPULL;
+ 193              		.loc 1 87 26 is_stmt 0 view .LVU54
+ 194 0052 0223     		movs	r3, #2
+ 195 0054 1A93     		str	r3, [sp, #104]
+  88:Src/usb_otg.c ****     GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_VERY_HIGH;
+ 196              		.loc 1 88 5 is_stmt 1 view .LVU55
+  88:Src/usb_otg.c ****     GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_VERY_HIGH;
+ 197              		.loc 1 88 26 is_stmt 0 view .LVU56
+ 198 0056 1546     		mov	r5, r2
+ 199 0058 1B92     		str	r2, [sp, #108]
+  89:Src/usb_otg.c ****     GPIO_InitStruct.Alternate = GPIO_AF10_OTG_FS;
+ 200              		.loc 1 89 5 is_stmt 1 view .LVU57
+  89:Src/usb_otg.c ****     GPIO_InitStruct.Alternate = GPIO_AF10_OTG_FS;
+ 201              		.loc 1 89 27 is_stmt 0 view .LVU58
+ 202 005a 0323     		movs	r3, #3
+ 203 005c 1C93     		str	r3, [sp, #112]
+  90:Src/usb_otg.c ****     HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
+ 204              		.loc 1 90 5 is_stmt 1 view .LVU59
+  90:Src/usb_otg.c ****     HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
+ 205              		.loc 1 90 31 is_stmt 0 view .LVU60
+ 206 005e 0A23     		movs	r3, #10
+ 207 0060 1D93     		str	r3, [sp, #116]
+  91:Src/usb_otg.c **** 
+ 208              		.loc 1 91 5 is_stmt 1 view .LVU61
+ 209 0062 19A9     		add	r1, sp, #100
+ 210 0064 0B48     		ldr	r0, .L13+4
+ 211 0066 FFF7FEFF 		bl	HAL_GPIO_Init
+ 212              	.LVL9:
+  94:Src/usb_otg.c ****   /* USER CODE BEGIN USB_OTG_FS_MspInit 1 */
+ 213              		.loc 1 94 5 view .LVU62
+  94:Src/usb_otg.c ****   /* USER CODE BEGIN USB_OTG_FS_MspInit 1 */
+ 214              		.loc 1 94 5 view .LVU63
+ 215 006a 636B     		ldr	r3, [r4, #52]
+ 216 006c 43F08003 		orr	r3, r3, #128
+ 217 0070 6363     		str	r3, [r4, #52]
+  94:Src/usb_otg.c ****   /* USER CODE BEGIN USB_OTG_FS_MspInit 1 */
+ 218              		.loc 1 94 5 view .LVU64
+ARM GAS  /tmp/ccqrMzKD.s 			page 7
+
+
+ 219              	.LBB3:
+  94:Src/usb_otg.c ****   /* USER CODE BEGIN USB_OTG_FS_MspInit 1 */
+ 220              		.loc 1 94 5 view .LVU65
+ 221 0072 0195     		str	r5, [sp, #4]
+  94:Src/usb_otg.c ****   /* USER CODE BEGIN USB_OTG_FS_MspInit 1 */
+ 222              		.loc 1 94 5 view .LVU66
+ 223 0074 636C     		ldr	r3, [r4, #68]
+ 224 0076 43F48043 		orr	r3, r3, #16384
+ 225 007a 6364     		str	r3, [r4, #68]
+  94:Src/usb_otg.c ****   /* USER CODE BEGIN USB_OTG_FS_MspInit 1 */
+ 226              		.loc 1 94 5 view .LVU67
+ 227 007c 636C     		ldr	r3, [r4, #68]
+ 228 007e 03F48043 		and	r3, r3, #16384
+ 229 0082 0193     		str	r3, [sp, #4]
+  94:Src/usb_otg.c ****   /* USER CODE BEGIN USB_OTG_FS_MspInit 1 */
+ 230              		.loc 1 94 5 view .LVU68
+ 231 0084 019B     		ldr	r3, [sp, #4]
+ 232              	.LBE3:
+  94:Src/usb_otg.c ****   /* USER CODE BEGIN USB_OTG_FS_MspInit 1 */
+ 233              		.loc 1 94 5 discriminator 1 view .LVU69
+  94:Src/usb_otg.c ****   /* USER CODE BEGIN USB_OTG_FS_MspInit 1 */
+ 234              		.loc 1 94 5 discriminator 1 view .LVU70
+ 235              		.loc 1 99 1 is_stmt 0 view .LVU71
+ 236 0086 CCE7     		b	.L7
+ 237              	.LVL10:
+ 238              	.L12:
+  78:Src/usb_otg.c ****     }
+ 239              		.loc 1 78 7 is_stmt 1 view .LVU72
+ 240 0088 FFF7FEFF 		bl	Error_Handler
+ 241              	.LVL11:
+ 242 008c D2E7     		b	.L9
+ 243              	.L14:
+ 244 008e 00BF     		.align	2
+ 245              	.L13:
+ 246 0090 00380240 		.word	1073887232
+ 247 0094 00000240 		.word	1073872896
+ 248              		.cfi_endproc
+ 249              	.LFE135:
+ 251              		.section	.text.HAL_PCD_MspDeInit,"ax",%progbits
+ 252              		.align	1
+ 253              		.global	HAL_PCD_MspDeInit
+ 254              		.syntax unified
+ 255              		.thumb
+ 256              		.thumb_func
+ 258              	HAL_PCD_MspDeInit:
+ 259              	.LVL12:
+ 260              	.LFB136:
+ 100:Src/usb_otg.c **** 
+ 101:Src/usb_otg.c **** void HAL_PCD_MspDeInit(PCD_HandleTypeDef* pcdHandle)
+ 102:Src/usb_otg.c **** {
+ 261              		.loc 1 102 1 view -0
+ 262              		.cfi_startproc
+ 263              		@ args = 0, pretend = 0, frame = 0
+ 264              		@ frame_needed = 0, uses_anonymous_args = 0
+ 265              		.loc 1 102 1 is_stmt 0 view .LVU74
+ 266 0000 08B5     		push	{r3, lr}
+ 267              	.LCFI5:
+ARM GAS  /tmp/ccqrMzKD.s 			page 8
+
+
+ 268              		.cfi_def_cfa_offset 8
+ 269              		.cfi_offset 3, -8
+ 270              		.cfi_offset 14, -4
+ 103:Src/usb_otg.c **** 
+ 104:Src/usb_otg.c ****   if(pcdHandle->Instance==USB_OTG_FS)
+ 271              		.loc 1 104 3 is_stmt 1 view .LVU75
+ 272              		.loc 1 104 15 is_stmt 0 view .LVU76
+ 273 0002 0368     		ldr	r3, [r0]
+ 274              		.loc 1 104 5 view .LVU77
+ 275 0004 B3F1A04F 		cmp	r3, #1342177280
+ 276 0008 00D0     		beq	.L18
+ 277              	.LVL13:
+ 278              	.L15:
+ 105:Src/usb_otg.c ****   {
+ 106:Src/usb_otg.c ****   /* USER CODE BEGIN USB_OTG_FS_MspDeInit 0 */
+ 107:Src/usb_otg.c **** 
+ 108:Src/usb_otg.c ****   /* USER CODE END USB_OTG_FS_MspDeInit 0 */
+ 109:Src/usb_otg.c ****     /* Peripheral clock disable */
+ 110:Src/usb_otg.c ****     __HAL_RCC_USB_OTG_FS_CLK_DISABLE();
+ 111:Src/usb_otg.c **** 
+ 112:Src/usb_otg.c ****     /**USB_OTG_FS GPIO Configuration
+ 113:Src/usb_otg.c ****     PA11     ------> USB_OTG_FS_DM
+ 114:Src/usb_otg.c ****     PA12     ------> USB_OTG_FS_DP
+ 115:Src/usb_otg.c ****     */
+ 116:Src/usb_otg.c ****     HAL_GPIO_DeInit(GPIOA, GPIO_PIN_11|GPIO_PIN_12);
+ 117:Src/usb_otg.c **** 
+ 118:Src/usb_otg.c ****   /* USER CODE BEGIN USB_OTG_FS_MspDeInit 1 */
+ 119:Src/usb_otg.c **** 
+ 120:Src/usb_otg.c ****   /* USER CODE END USB_OTG_FS_MspDeInit 1 */
+ 121:Src/usb_otg.c ****   }
+ 122:Src/usb_otg.c **** }
+ 279              		.loc 1 122 1 view .LVU78
+ 280 000a 08BD     		pop	{r3, pc}
+ 281              	.LVL14:
+ 282              	.L18:
+ 110:Src/usb_otg.c **** 
+ 283              		.loc 1 110 5 is_stmt 1 view .LVU79
+ 284 000c 054A     		ldr	r2, .L19
+ 285 000e 536B     		ldr	r3, [r2, #52]
+ 286 0010 23F08003 		bic	r3, r3, #128
+ 287 0014 5363     		str	r3, [r2, #52]
+ 116:Src/usb_otg.c **** 
+ 288              		.loc 1 116 5 view .LVU80
+ 289 0016 4FF4C051 		mov	r1, #6144
+ 290 001a 0348     		ldr	r0, .L19+4
+ 291              	.LVL15:
+ 116:Src/usb_otg.c **** 
+ 292              		.loc 1 116 5 is_stmt 0 view .LVU81
+ 293 001c FFF7FEFF 		bl	HAL_GPIO_DeInit
+ 294              	.LVL16:
+ 295              		.loc 1 122 1 view .LVU82
+ 296 0020 F3E7     		b	.L15
+ 297              	.L20:
+ 298 0022 00BF     		.align	2
+ 299              	.L19:
+ 300 0024 00380240 		.word	1073887232
+ 301 0028 00000240 		.word	1073872896
+ARM GAS  /tmp/ccqrMzKD.s 			page 9
+
+
+ 302              		.cfi_endproc
+ 303              	.LFE136:
+ 305              		.global	hpcd_USB_OTG_FS
+ 306              		.section	.bss.hpcd_USB_OTG_FS,"aw",%nobits
+ 307              		.align	2
+ 310              	hpcd_USB_OTG_FS:
+ 311 0000 00000000 		.space	1252
+ 311      00000000 
+ 311      00000000 
+ 311      00000000 
+ 311      00000000 
+ 312              		.text
+ 313              	.Letext0:
+ 314              		.file 2 "/usr/arm-none-eabi/include/machine/_default_types.h"
+ 315              		.file 3 "/usr/arm-none-eabi/include/sys/_stdint.h"
+ 316              		.file 4 "Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f446xx.h"
+ 317              		.file 5 "Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f4xx.h"
+ 318              		.file 6 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_def.h"
+ 319              		.file 7 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_rcc_ex.h"
+ 320              		.file 8 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_gpio.h"
+ 321              		.file 9 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_ll_usb.h"
+ 322              		.file 10 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_pcd.h"
+ 323              		.file 11 "Inc/usb_otg.h"
+ 324              		.file 12 "Inc/main.h"
+ 325              		.file 13 "<built-in>"
+ARM GAS  /tmp/ccqrMzKD.s 			page 10
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 usb_otg.c
+     /tmp/ccqrMzKD.s:21     .text.MX_USB_OTG_FS_PCD_Init:00000000 $t
+     /tmp/ccqrMzKD.s:27     .text.MX_USB_OTG_FS_PCD_Init:00000000 MX_USB_OTG_FS_PCD_Init
+     /tmp/ccqrMzKD.s:91     .text.MX_USB_OTG_FS_PCD_Init:00000030 $d
+     /tmp/ccqrMzKD.s:310    .bss.hpcd_USB_OTG_FS:00000000 hpcd_USB_OTG_FS
+     /tmp/ccqrMzKD.s:96     .text.HAL_PCD_MspInit:00000000 $t
+     /tmp/ccqrMzKD.s:102    .text.HAL_PCD_MspInit:00000000 HAL_PCD_MspInit
+     /tmp/ccqrMzKD.s:246    .text.HAL_PCD_MspInit:00000090 $d
+     /tmp/ccqrMzKD.s:252    .text.HAL_PCD_MspDeInit:00000000 $t
+     /tmp/ccqrMzKD.s:258    .text.HAL_PCD_MspDeInit:00000000 HAL_PCD_MspDeInit
+     /tmp/ccqrMzKD.s:300    .text.HAL_PCD_MspDeInit:00000024 $d
+     /tmp/ccqrMzKD.s:307    .bss.hpcd_USB_OTG_FS:00000000 $d
+
+UNDEFINED SYMBOLS
+HAL_PCD_Init
+Error_Handler
+memset
+HAL_RCCEx_PeriphCLKConfig
+HAL_GPIO_Init
+HAL_GPIO_DeInit

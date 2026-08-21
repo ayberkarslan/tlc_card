@@ -1,11 +1,82 @@
+//YRT_API_H
 /*
 
+                /\
+                ||
+               ====
+               |  |
+               |  |
+               ====
+               XXXX
+               |\/|
+               |/\|
+               |\/|
+               |/\|
+               |\/|
+               |/\|
+              /____\
+              |    |
+              |    |
+             /      \
+            /        \
+           /          \
+          /            \
+         /              \
+         ----------------
+         |--------------|
+         |              |
+         |              |
+         |              |
+         |       _      |
+         |      / \     |
+         |     /___\    |
+         |    /     \   |
+         |     _____    |
+         |     |    \   |
+         |     |____/   |
+         |     |   \    |
+         |    _______   |
+         |       |      |
+         |       |      |
+         |       |      |
+         |       _      |
+         |      / \     |
+         |     /___\    |
+         |    /     \   |
+         |              |
+         |    |\   /|   |
+         |    | \_/ |   |
+         |    |     |   |
+         |              |
+         |              |
+         |              |
+         |      __      |
+        /|      ||      |\
+       / |      ||      | \
+      /  |      ||      |  \
+     /   |      ||      |   \
+-----    |      HH      |    -----
+|   |    |      HH      |    |   |
+|   |    |      HH      |    |   |
+|   |    |      HH      |    |   |
+|   |    |______HH______|    |   |
+--------/       HH       \--------
+
+
 */
+
 
 #ifndef YRT_API_H
 #define YRT_API_H
 
-#include "cmsis_os.h"
+
+//#include "cmsis_os.h"
+#include <stdint.h>
+
+
+//fonksiyon prototipleri
+uint32_t YRT_Get_Time(void);  //kendisi aşağıda, hata vermesin diye üste alanzi
+
 
 typedef enum {
     YRT_OK = 0,
@@ -23,13 +94,13 @@ typedef enum {
 
 #define YRT_IS_RTOS_ENABLED YRT_ENABLED
 #define YRT_IS_LORA_ENABLED YRT_ENABLED
-#define YRT_IS_IMU_ENABLED YRT_ENABLED
-#define YRT_IS_BARO_ENABLED YRT_ENABLED
-#define YRT_IS_SERIAL_ENABLED YRT_ENABLED
+#define YRT_IS_IMU_ENABLED YRT_DISABLED
+#define YRT_IS_BARO_ENABLED YRT_DISABLED
+#define YRT_IS_SERIAL_ENABLED YRT_DISABLED
 
-#if YRT_IS_SERIAL_ENABLED
-#define YRT_IS_CAN_ENABLED YRT_DISABLED
-#endif
+#define YRT_IS_SERIAL_ENABLED YRT_DISABLED
+
+#define YRT_IS_CAN_ENABLED YRT_ENABLED
 
 #include "stm32f4xx_hal.h"
 #include "math.h"
@@ -70,7 +141,7 @@ typedef struct {
     float w;
 } YRT_Vec4;
 
-uint32_t YRT_Get_Time(void);  //kendisi aşağıda, hata vermesin diye üste alanzi
+
 
 
 #if YRT_IMU_BNO055_SELECTED
@@ -342,7 +413,12 @@ void YRT_Delay(uint32_t period);
 #if YRT_IS_CAN_ENABLED
 
 #include "can.h"
+
+#if YRT_IS_RTOS_ENABLED
 #include "cmsis_os.h"
+#include "FreeRTOS.h"
+#include "queue.h"
+#endif
 
 typedef enum {
     YRT_CAN_FIFO0 = 0,
@@ -360,7 +436,7 @@ typedef struct {
 } YRT_CAN_DEV_t;
 
 #if YRT_IS_RTOS_ENABLED
-extern osMessageQueueId_t canRxQueueHandle;
+extern osMessageQId canRxQueueHandle;
 #endif
 
 /**
@@ -370,6 +446,16 @@ extern osMessageQueueId_t canRxQueueHandle;
  * @return YRT_Status_t
  */
 YRT_Status_t YRT_CAN_Init(YRT_CAN_DEV_t *can_dev);
+
+/**
+ * @brief Özel CAN veri gonderme fonksiyonu
+ */
+YRT_Status_t YRT_CAN_Send(YRT_CAN_DEV_t *can_dev, uint32_t target_id, uint8_t *data, uint16_t len);
+
+/**
+ * @brief Ozel CAN veri alma fonksiyonu
+ */
+YRT_Status_t YRT_CAN_Receive(YRT_CAN_DEV_t *can_dev, uint32_t *sender_id, uint8_t *data, uint16_t *len);
 
 #endif
 

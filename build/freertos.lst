@@ -1,0 +1,1076 @@
+ARM GAS  /tmp/ccrqvXuq.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"freertos.c"
+  16              		.text
+  17              	.Ltext0:
+  18              		.cfi_sections	.debug_frame
+  19              		.file 1 "Src/freertos.c"
+  20              		.section	.rodata.StartDefaultTask.str1.4,"aMS",%progbits,1
+  21              		.align	2
+  22              	.LC5:
+  23 0000 4C41543A 		.ascii	"LAT:%d.%06d LON:%d.%06d ALT:%d FIX:%d BPC_ALT:%d AC"
+  23      25642E25 
+  23      30366420 
+  23      4C4F4E3A 
+  23      25642E25 
+  24 0033 43583A25 		.ascii	"CX:%d\000"
+  24      6400
+  25 0039 000000   		.align	2
+  26              	.LC4:
+  27 003c 42455247 		.ascii	"BERGAMOT\000"
+  27      414D4F54 
+  27      00
+  28              		.section	.text.StartDefaultTask,"ax",%progbits
+  29              		.align	1
+  30              		.global	StartDefaultTask
+  31              		.syntax unified
+  32              		.thumb
+  33              		.thumb_func
+  35              	StartDefaultTask:
+  36              	.LVL0:
+  37              	.LFB144:
+   1:Src/freertos.c **** /* USER CODE BEGIN Header */
+   2:Src/freertos.c **** /**
+   3:Src/freertos.c ****   ******************************************************************************
+   4:Src/freertos.c ****   * File Name          : freertos.c
+   5:Src/freertos.c ****   * Description        : Code for freertos applications
+   6:Src/freertos.c ****   ******************************************************************************
+   7:Src/freertos.c ****   * @attention
+   8:Src/freertos.c ****   *
+   9:Src/freertos.c ****   * Copyright (c) 2026 STMicroelectronics.
+  10:Src/freertos.c ****   * All rights reserved.
+  11:Src/freertos.c ****   *
+  12:Src/freertos.c ****   * This software is licensed under terms that can be found in the LICENSE file
+  13:Src/freertos.c ****   * in the root directory of this software component.
+  14:Src/freertos.c ****   * If no LICENSE file comes with this software, it is provided AS-IS.
+ARM GAS  /tmp/ccrqvXuq.s 			page 2
+
+
+  15:Src/freertos.c ****   *
+  16:Src/freertos.c ****   ******************************************************************************
+  17:Src/freertos.c ****   */
+  18:Src/freertos.c **** /* USER CODE END Header */
+  19:Src/freertos.c **** 
+  20:Src/freertos.c **** /* Includes ------------------------------------------------------------------*/
+  21:Src/freertos.c **** #include "FreeRTOS.h"
+  22:Src/freertos.c **** #include "task.h"
+  23:Src/freertos.c **** #include "main.h"
+  24:Src/freertos.c **** #include "cmsis_os.h"
+  25:Src/freertos.c **** 
+  26:Src/freertos.c **** /* Private includes ----------------------------------------------------------*/
+  27:Src/freertos.c **** /* USER CODE BEGIN Includes */
+  28:Src/freertos.c **** #include "yrt_api.h"
+  29:Src/freertos.c **** #include <stdio.h>
+  30:Src/freertos.c **** 
+  31:Src/freertos.c **** extern YRT_Status_t tx_durumu; // main'deki değişkene ulaşmak için
+  32:Src/freertos.c **** YRT_CAN_DEV_t myCAN1;
+  33:Src/freertos.c **** 
+  34:Src/freertos.c **** /* USER CODE END Includes */
+  35:Src/freertos.c **** 
+  36:Src/freertos.c **** /* Private typedef -----------------------------------------------------------*/
+  37:Src/freertos.c **** /* USER CODE BEGIN PTD */
+  38:Src/freertos.c **** 
+  39:Src/freertos.c **** /* USER CODE END PTD */
+  40:Src/freertos.c **** 
+  41:Src/freertos.c **** /* Private define ------------------------------------------------------------*/
+  42:Src/freertos.c **** /* USER CODE BEGIN PD */
+  43:Src/freertos.c **** 
+  44:Src/freertos.c **** /* USER CODE END PD */
+  45:Src/freertos.c **** 
+  46:Src/freertos.c **** /* Private macro -------------------------------------------------------------*/
+  47:Src/freertos.c **** /* USER CODE BEGIN PM */
+  48:Src/freertos.c **** 
+  49:Src/freertos.c **** /* USER CODE END PM */
+  50:Src/freertos.c **** 
+  51:Src/freertos.c **** /* Private variables ---------------------------------------------------------*/
+  52:Src/freertos.c **** /* USER CODE BEGIN Variables */
+  53:Src/freertos.c **** YRT_GPS_t global_gps_data; 
+  54:Src/freertos.c ****     YRT_GPS_t global_gps_data; 
+  55:Src/freertos.c ****     uint32_t gelen_id;
+  56:Src/freertos.c ****     uint8_t gelen_veri[8];
+  57:Src/freertos.c ****     uint16_t uzunluk;
+  58:Src/freertos.c **** osMessageQId canRxQueueHandle;
+  59:Src/freertos.c **** 
+  60:Src/freertos.c **** float bpc_altitude=0.0f;
+  61:Src/freertos.c **** float bpc_temperature=0.0f;
+  62:Src/freertos.c **** 
+  63:Src/freertos.c **** int16_t bpc_accX = 0, bpc_accY = 0, bpc_accZ = 0;
+  64:Src/freertos.c **** int16_t bpc_gyrX = 0, bpc_gyrY = 0, bpc_gyrZ = 0;
+  65:Src/freertos.c **** 
+  66:Src/freertos.c **** float obc_altitude=0.0f;
+  67:Src/freertos.c **** float obc_temperature=0.0f;
+  68:Src/freertos.c **** 
+  69:Src/freertos.c **** int16_t obc_accX = 0, obc_accY = 0, obc_accZ = 0;
+  70:Src/freertos.c **** int16_t obc_gyrX = 0, obc_gyrY = 0, obc_gyrZ = 0;
+  71:Src/freertos.c **** 
+ARM GAS  /tmp/ccrqvXuq.s 			page 3
+
+
+  72:Src/freertos.c **** static char telemetri_paketi[128]; // static yaparak freertos stack çökmesini engelliyoruz!
+  73:Src/freertos.c **** /* USER CODE END Variables */
+  74:Src/freertos.c **** osThreadId defaultTaskHandle;
+  75:Src/freertos.c **** osThreadId TaskGPSHandle;
+  76:Src/freertos.c **** 
+  77:Src/freertos.c **** /* Private function prototypes -----------------------------------------------*/
+  78:Src/freertos.c **** /* USER CODE BEGIN FunctionPrototypes */
+  79:Src/freertos.c **** 
+  80:Src/freertos.c **** /* USER CODE END FunctionPrototypes */
+  81:Src/freertos.c **** 
+  82:Src/freertos.c **** void StartDefaultTask(void const * argument);
+  83:Src/freertos.c **** void StartTaskGPS(void const * argument);
+  84:Src/freertos.c **** 
+  85:Src/freertos.c **** void MX_FREERTOS_Init(void); /* (MISRA C 2004 rule 8.1) */
+  86:Src/freertos.c **** 
+  87:Src/freertos.c **** /* GetIdleTaskMemory prototype (linked to static allocation support) */
+  88:Src/freertos.c **** void vApplicationGetIdleTaskMemory( StaticTask_t **ppxIdleTaskTCBBuffer, StackType_t **ppxIdleTaskS
+  89:Src/freertos.c **** 
+  90:Src/freertos.c **** /* USER CODE BEGIN GET_IDLE_TASK_MEMORY */
+  91:Src/freertos.c **** static StaticTask_t xIdleTaskTCBBuffer;
+  92:Src/freertos.c **** static StackType_t xIdleStack[configMINIMAL_STACK_SIZE];
+  93:Src/freertos.c **** 
+  94:Src/freertos.c **** void vApplicationGetIdleTaskMemory( StaticTask_t **ppxIdleTaskTCBBuffer, StackType_t **ppxIdleTaskS
+  95:Src/freertos.c **** {
+  96:Src/freertos.c ****   *ppxIdleTaskTCBBuffer = &xIdleTaskTCBBuffer;
+  97:Src/freertos.c ****   *ppxIdleTaskStackBuffer = &xIdleStack[0];
+  98:Src/freertos.c ****   *pulIdleTaskStackSize = configMINIMAL_STACK_SIZE;
+  99:Src/freertos.c ****   /* place for user code */
+ 100:Src/freertos.c **** }
+ 101:Src/freertos.c **** /* USER CODE END GET_IDLE_TASK_MEMORY */
+ 102:Src/freertos.c **** 
+ 103:Src/freertos.c **** /**
+ 104:Src/freertos.c ****   * @brief  FreeRTOS initialization
+ 105:Src/freertos.c ****   * @param  None
+ 106:Src/freertos.c ****   * @retval None
+ 107:Src/freertos.c ****   */
+ 108:Src/freertos.c **** void MX_FREERTOS_Init(void) {
+ 109:Src/freertos.c ****   /* USER CODE BEGIN Init */
+ 110:Src/freertos.c **** 
+ 111:Src/freertos.c ****   /* USER CODE END Init */
+ 112:Src/freertos.c **** 
+ 113:Src/freertos.c ****   /* USER CODE BEGIN RTOS_MUTEX */
+ 114:Src/freertos.c ****   /* add mutexes, ... */
+ 115:Src/freertos.c ****   canRxQueueHandle = (osMessageQId)xQueueCreate(10, sizeof(CAN_Msg_t));
+ 116:Src/freertos.c ****   /* USER CODE END RTOS_MUTEX */
+ 117:Src/freertos.c **** 
+ 118:Src/freertos.c ****   /* USER CODE BEGIN RTOS_SEMAPHORES */
+ 119:Src/freertos.c ****   /* add semaphores, ... */
+ 120:Src/freertos.c ****   /* USER CODE END RTOS_SEMAPHORES */
+ 121:Src/freertos.c **** 
+ 122:Src/freertos.c ****   /* USER CODE BEGIN RTOS_TIMERS */
+ 123:Src/freertos.c ****   /* start timers, add new ones, ... */
+ 124:Src/freertos.c ****   /* USER CODE END RTOS_TIMERS */
+ 125:Src/freertos.c **** 
+ 126:Src/freertos.c ****   /* USER CODE BEGIN RTOS_QUEUES */
+ 127:Src/freertos.c ****   /* add queues, ... */
+ 128:Src/freertos.c ****   /* USER CODE END RTOS_QUEUES */
+ARM GAS  /tmp/ccrqvXuq.s 			page 4
+
+
+ 129:Src/freertos.c **** 
+ 130:Src/freertos.c ****   /* Create the thread(s) */
+ 131:Src/freertos.c ****   /* definition and creation of defaultTask */
+ 132:Src/freertos.c ****   osThreadDef(defaultTask, StartDefaultTask, osPriorityAboveNormal, 0, 512);
+ 133:Src/freertos.c ****   defaultTaskHandle = osThreadCreate(osThread(defaultTask), NULL);
+ 134:Src/freertos.c **** 
+ 135:Src/freertos.c ****   /* definition and creation of TaskGPS */
+ 136:Src/freertos.c ****   osThreadDef(TaskGPS, StartTaskGPS, osPriorityNormal, 0, 512);
+ 137:Src/freertos.c ****   TaskGPSHandle = osThreadCreate(osThread(TaskGPS), NULL);
+ 138:Src/freertos.c **** 
+ 139:Src/freertos.c ****   /* USER CODE BEGIN RTOS_THREADS */
+ 140:Src/freertos.c ****   /* add threads, ... */
+ 141:Src/freertos.c ****   /* USER CODE END RTOS_THREADS */
+ 142:Src/freertos.c **** 
+ 143:Src/freertos.c **** }
+ 144:Src/freertos.c **** 
+ 145:Src/freertos.c **** /* USER CODE BEGIN Header_StartDefaultTask */
+ 146:Src/freertos.c **** /**
+ 147:Src/freertos.c ****   * @brief  Function implementing the defaultTask thread.
+ 148:Src/freertos.c ****   * @param  argument: Not used
+ 149:Src/freertos.c ****   * @retval None
+ 150:Src/freertos.c ****   */
+ 151:Src/freertos.c **** 
+ 152:Src/freertos.c **** 
+ 153:Src/freertos.c **** /* USER CODE END Header_StartDefaultTask */
+ 154:Src/freertos.c **** void StartDefaultTask(void const * argument)
+ 155:Src/freertos.c **** {
+  38              		.loc 1 155 1 view -0
+  39              		.cfi_startproc
+  40              		@ args = 0, pretend = 0, frame = 16
+  41              		@ frame_needed = 0, uses_anonymous_args = 0
+  42              		.loc 1 155 1 is_stmt 0 view .LVU1
+  43 0000 10B5     		push	{r4, lr}
+  44              	.LCFI0:
+  45              		.cfi_def_cfa_offset 8
+  46              		.cfi_offset 4, -8
+  47              		.cfi_offset 14, -4
+  48 0002 8CB0     		sub	sp, sp, #48
+  49              	.LCFI1:
+  50              		.cfi_def_cfa_offset 56
+ 156:Src/freertos.c ****   /* USER CODE BEGIN StartDefaultTask */
+ 157:Src/freertos.c ****  char mesaj[]="BERGAMOT";
+  51              		.loc 1 157 2 is_stmt 1 view .LVU2
+  52              		.loc 1 157 7 is_stmt 0 view .LVU3
+  53 0004 254A     		ldr	r2, .L4
+  54 0006 09AB     		add	r3, sp, #36
+  55 0008 07CA     		ldm	r2, {r0, r1, r2}
+  56              	.LVL1:
+  57              		.loc 1 157 7 view .LVU4
+  58 000a 03C3     		stmia	r3!, {r0, r1}
+  59 000c 1A70     		strb	r2, [r3]
+  60              	.L2:
+ 158:Src/freertos.c ****   /* Infinite loop */
+ 159:Src/freertos.c ****   for(;;)
+  61              		.loc 1 159 3 is_stmt 1 view .LVU5
+  62              	.LBB2:
+ 160:Src/freertos.c ****   {
+ARM GAS  /tmp/ccrqvXuq.s 			page 5
+
+
+ 161:Src/freertos.c **** 
+ 162:Src/freertos.c **** /*
+ 163:Src/freertos.c ****       YRT_Delay(1000); 
+ 164:Src/freertos.c ****         char msj[10] = "Bergamot\n";
+ 165:Src/freertos.c ****        CDC_Transmit_FS((uint8_t*)msj, strlen(msj));
+ 166:Src/freertos.c **** */
+ 167:Src/freertos.c **** 
+ 168:Src/freertos.c **** 
+ 169:Src/freertos.c **** 
+ 170:Src/freertos.c **** 
+ 171:Src/freertos.c ****  /*
+ 172:Src/freertos.c ****    tx_durumu = yrt_LoRa_Transmit((uint8_t*)&mesaj, sizeof(mesaj), 1000);
+ 173:Src/freertos.c ****           YRT_Delay(100);
+ 174:Src/freertos.c ****   */     
+ 175:Src/freertos.c ****    
+ 176:Src/freertos.c ****  YRT_GPS_Read(&global_gps_data);
+  63              		.loc 1 176 2 view .LVU6
+  64 000e 244C     		ldr	r4, .L4+4
+  65 0010 2046     		mov	r0, r4
+  66 0012 FFF7FEFF 		bl	YRT_GPS_Read
+  67              	.LVL2:
+ 177:Src/freertos.c ****     YRT_Delay(500);
+  68              		.loc 1 177 5 view .LVU7
+  69 0016 4FF4FA70 		mov	r0, #500
+  70 001a FFF7FEFF 		bl	YRT_Delay
+  71              	.LVL3:
+ 178:Src/freertos.c ****    
+ 179:Src/freertos.c ****   
+ 180:Src/freertos.c ****         // Float basmak bazı derleyicilerde sorun yapabildiği için güvenli tamsayı parçalama 
+ 181:Src/freertos.c ****         int lat_int = (int)global_gps_data.latitude;
+  72              		.loc 1 181 9 view .LVU8
+  73              		.loc 1 181 43 is_stmt 0 view .LVU9
+  74 001e D4ED007A 		vldr.32	s15, [r4]
+  75              		.loc 1 181 13 view .LVU10
+  76 0022 FDEEE75A 		vcvt.s32.f32	s11, s15
+  77              	.LVL4:
+ 182:Src/freertos.c ****         int lat_frac = (int)((global_gps_data.latitude - lat_int) * 1000000);
+  78              		.loc 1 182 9 is_stmt 1 view .LVU11
+  79              		.loc 1 182 56 is_stmt 0 view .LVU12
+  80 0026 B8EEE57A 		vcvt.f32.s32	s14, s11
+  81 002a 77EEC77A 		vsub.f32	s15, s15, s14
+  82              		.loc 1 182 67 view .LVU13
+  83 002e DFED1D6A 		vldr.32	s13, .L4+8
+  84 0032 67EEA67A 		vmul.f32	s15, s15, s13
+  85              		.loc 1 182 13 view .LVU14
+  86 0036 FDEEE77A 		vcvt.s32.f32	s15, s15
+  87              	.LVL5:
+ 183:Src/freertos.c ****         int lon_int = (int)global_gps_data.longitude;
+  88              		.loc 1 183 9 is_stmt 1 view .LVU15
+  89              		.loc 1 183 43 is_stmt 0 view .LVU16
+  90 003a 94ED017A 		vldr.32	s14, [r4, #4]
+  91              		.loc 1 183 13 view .LVU17
+  92 003e BDEEC75A 		vcvt.s32.f32	s10, s14
+  93              	.LVL6:
+ 184:Src/freertos.c ****         int lon_frac = (int)((global_gps_data.longitude - lon_int) * 1000000);
+  94              		.loc 1 184 9 is_stmt 1 view .LVU18
+  95              		.loc 1 184 57 is_stmt 0 view .LVU19
+ARM GAS  /tmp/ccrqvXuq.s 			page 6
+
+
+  96 0042 B8EEC56A 		vcvt.f32.s32	s12, s10
+  97 0046 37EE467A 		vsub.f32	s14, s14, s12
+  98              		.loc 1 184 68 view .LVU20
+  99 004a 27EE267A 		vmul.f32	s14, s14, s13
+ 100              		.loc 1 184 13 view .LVU21
+ 101 004e BDEEC77A 		vcvt.s32.f32	s14, s14
+ 102              	.LVL7:
+ 185:Src/freertos.c ****         int alt_int = (int)global_gps_data.altitude;
+ 103              		.loc 1 185 9 is_stmt 1 view .LVU22
+ 104              		.loc 1 185 43 is_stmt 0 view .LVU23
+ 105 0052 D4ED026A 		vldr.32	s13, [r4, #8]
+ 106              		.loc 1 185 13 view .LVU24
+ 107 0056 FDEEE66A 		vcvt.s32.f32	s13, s13
+ 108              	.LVL8:
+ 186:Src/freertos.c ****         
+ 187:Src/freertos.c ****         
+ 188:Src/freertos.c ****         int uzunluk = snprintf(telemetri_paketi, sizeof(telemetri_paketi), 
+ 109              		.loc 1 188 9 is_stmt 1 view .LVU25
+ 189:Src/freertos.c ****                                "LAT:%d.%06d LON:%d.%06d ALT:%d FIX:%d BPC_ALT:%d ACCX:%d",
+ 190:Src/freertos.c ****                                lat_int, lat_frac, lon_int, lon_frac, alt_int, global_gps_data.fix_s
+ 110              		.loc 1 190 94 is_stmt 0 view .LVU26
+ 111 005a 637C     		ldrb	r3, [r4, #17]	@ zero_extendqisi2
+ 188:Src/freertos.c ****                                "LAT:%d.%06d LON:%d.%06d ALT:%d FIX:%d BPC_ALT:%d ACCX:%d",
+ 112              		.loc 1 188 23 view .LVU27
+ 113 005c 124A     		ldr	r2, .L4+12
+ 114 005e B2F90020 		ldrsh	r2, [r2]
+ 115 0062 0692     		str	r2, [sp, #24]
+ 116 0064 114A     		ldr	r2, .L4+16
+ 117 0066 92ED006A 		vldr.32	s12, [r2]
+ 118 006a BDEEC66A 		vcvt.s32.f32	s12, s12
+ 119 006e 8DED056A 		vstr.32	s12, [sp, #20]	@ int
+ 120 0072 0493     		str	r3, [sp, #16]
+ 121 0074 CDED036A 		vstr.32	s13, [sp, #12]	@ int
+ 122 0078 8DED027A 		vstr.32	s14, [sp, #8]	@ int
+ 123 007c 8DED015A 		vstr.32	s10, [sp, #4]	@ int
+ 124 0080 CDED007A 		vstr.32	s15, [sp]	@ int
+ 125 0084 15EE903A 		vmov	r3, s11	@ int
+ 126 0088 094A     		ldr	r2, .L4+20
+ 127 008a 8021     		movs	r1, #128
+ 128 008c 0948     		ldr	r0, .L4+24
+ 129 008e FFF7FEFF 		bl	snprintf
+ 130              	.LVL9:
+ 191:Src/freertos.c ****                                
+ 192:Src/freertos.c ****      //  tx_durumu = yrt_LoRa_Transmit((uint8_t*)telemetri_paketi, uzunluk, 1000);
+ 193:Src/freertos.c ****         YRT_Delay(200); 
+ 131              		.loc 1 193 9 is_stmt 1 view .LVU28
+ 132 0092 C820     		movs	r0, #200
+ 133 0094 FFF7FEFF 		bl	YRT_Delay
+ 134              	.LVL10:
+ 135              	.LBE2:
+ 159:Src/freertos.c ****   {
+ 136              		.loc 1 159 3 discriminator 1 view .LVU29
+ 137 0098 B9E7     		b	.L2
+ 138              	.L5:
+ 139 009a 00BF     		.align	2
+ 140              	.L4:
+ 141 009c 3C000000 		.word	.LC4
+ARM GAS  /tmp/ccrqvXuq.s 			page 7
+
+
+ 142 00a0 00000000 		.word	global_gps_data
+ 143 00a4 00247449 		.word	1232348160
+ 144 00a8 00000000 		.word	bpc_accX
+ 145 00ac 00000000 		.word	bpc_altitude
+ 146 00b0 00000000 		.word	.LC5
+ 147 00b4 00000000 		.word	telemetri_paketi
+ 148              		.cfi_endproc
+ 149              	.LFE144:
+ 151              		.section	.text.StartTaskGPS,"ax",%progbits
+ 152              		.align	1
+ 153              		.global	StartTaskGPS
+ 154              		.syntax unified
+ 155              		.thumb
+ 156              		.thumb_func
+ 158              	StartTaskGPS:
+ 159              	.LFB145:
+ 194:Src/freertos.c **** 
+ 195:Src/freertos.c **** 
+ 196:Src/freertos.c **** 
+ 197:Src/freertos.c ****       
+ 198:Src/freertos.c ****   }
+ 199:Src/freertos.c ****   /* USER CODE END StartDefaultTask */
+ 200:Src/freertos.c **** }
+ 201:Src/freertos.c **** 
+ 202:Src/freertos.c **** /* USER CODE BEGIN Header_StartTaskGPS */
+ 203:Src/freertos.c **** /**
+ 204:Src/freertos.c **** * @brief Function implementing the TaskGPS thread.
+ 205:Src/freertos.c **** * @param argument: Not used
+ 206:Src/freertos.c **** * @retval None
+ 207:Src/freertos.c **** */
+ 208:Src/freertos.c **** /* USER CODE END Header_StartTaskGPS */
+ 209:Src/freertos.c **** void StartTaskGPS(void const * argument)
+ 210:Src/freertos.c **** {
+ 160              		.loc 1 210 1 view -0
+ 161              		.cfi_startproc
+ 162              		@ Volatile: function does not return.
+ 163              		@ args = 0, pretend = 0, frame = 0
+ 164              		@ frame_needed = 0, uses_anonymous_args = 0
+ 165              	.LVL11:
+ 166              		.loc 1 210 1 is_stmt 0 view .LVU31
+ 167 0000 08B5     		push	{r3, lr}
+ 168              	.LCFI2:
+ 169              		.cfi_def_cfa_offset 8
+ 170              		.cfi_offset 3, -8
+ 171              		.cfi_offset 14, -4
+ 172 0002 18E0     		b	.L15
+ 173              	.LVL12:
+ 174              	.L9:
+ 211:Src/freertos.c ****   /* USER CODE BEGIN StartTaskGPS */
+ 212:Src/freertos.c ****   /* Infinite loop */
+ 213:Src/freertos.c ****   for(;;)
+ 214:Src/freertos.c ****   {
+ 215:Src/freertos.c ****    
+ 216:Src/freertos.c ****     
+ 217:Src/freertos.c ****      
+ 218:Src/freertos.c ****         if (YRT_CAN_Receive(&myCAN1, &gelen_id, gelen_veri, &uzunluk) == YRT_OK) 
+ 219:Src/freertos.c ****         {
+ARM GAS  /tmp/ccrqvXuq.s 			page 8
+
+
+ 220:Src/freertos.c ****          
+ 221:Src/freertos.c ****             switch(gelen_id){
+ 175              		.loc 1 221 13 view .LVU32
+ 176 0004 502B     		cmp	r3, #80
+ 177 0006 31D0     		beq	.L13
+ 178 0008 602B     		cmp	r3, #96
+ 179 000a 11D1     		bne	.L7
+ 222:Src/freertos.c **** 
+ 223:Src/freertos.c ****               case 0x40:
+ 224:Src/freertos.c ****               memcpy(&bpc_altitude, &gelen_veri[0], 4);
+ 225:Src/freertos.c ****     		      memcpy(&bpc_temperature, &gelen_veri[4], 4);
+ 226:Src/freertos.c ****               break;
+ 227:Src/freertos.c **** 
+ 228:Src/freertos.c ****               case 0x50:
+ 229:Src/freertos.c ****               memcpy(&bpc_accX, &gelen_veri[0], 2);
+ 230:Src/freertos.c ****               memcpy(&bpc_accY, &gelen_veri[2], 2);
+ 231:Src/freertos.c ****               memcpy(&bpc_accZ, &gelen_veri[4], 2);
+ 232:Src/freertos.c ****               break;
+ 233:Src/freertos.c **** 
+ 234:Src/freertos.c **** 
+ 235:Src/freertos.c ****               case 0x60:
+ 236:Src/freertos.c ****               memcpy(&bpc_gyrX, &gelen_veri[0], 2);
+ 180              		.loc 1 236 15 is_stmt 1 view .LVU33
+ 181 000c 284B     		ldr	r3, .L17
+ 182 000e 1988     		ldrh	r1, [r3]
+ 183 0010 284A     		ldr	r2, .L17+4
+ 184 0012 1180     		strh	r1, [r2]	@ movhi
+ 237:Src/freertos.c ****               memcpy(&bpc_gyrY, &gelen_veri[2], 2);
+ 185              		.loc 1 237 15 view .LVU34
+ 186 0014 5988     		ldrh	r1, [r3, #2]
+ 187 0016 284A     		ldr	r2, .L17+8
+ 188 0018 1180     		strh	r1, [r2]	@ movhi
+ 238:Src/freertos.c ****               memcpy(&bpc_gyrZ, &gelen_veri[4], 2);
+ 189              		.loc 1 238 15 view .LVU35
+ 190 001a 9A88     		ldrh	r2, [r3, #4]
+ 191 001c 274B     		ldr	r3, .L17+12
+ 192 001e 1A80     		strh	r2, [r3]	@ movhi
+ 239:Src/freertos.c ****               break;
+ 193              		.loc 1 239 15 view .LVU36
+ 194 0020 06E0     		b	.L7
+ 195              	.L8:
+ 224:Src/freertos.c ****     		      memcpy(&bpc_temperature, &gelen_veri[4], 4);
+ 196              		.loc 1 224 15 view .LVU37
+ 197 0022 234B     		ldr	r3, .L17
+ 198 0024 1968     		ldr	r1, [r3]
+ 199 0026 264A     		ldr	r2, .L17+16
+ 200 0028 1160     		str	r1, [r2]
+ 225:Src/freertos.c ****               break;
+ 201              		.loc 1 225 13 view .LVU38
+ 202 002a 5A68     		ldr	r2, [r3, #4]
+ 203 002c 254B     		ldr	r3, .L17+20
+ 204 002e 1A60     		str	r2, [r3]
+ 226:Src/freertos.c **** 
+ 205              		.loc 1 226 15 view .LVU39
+ 206              	.L7:
+ 240:Src/freertos.c **** 
+ 241:Src/freertos.c ****             
+ARM GAS  /tmp/ccrqvXuq.s 			page 9
+
+
+ 242:Src/freertos.c ****              case 0x10:
+ 243:Src/freertos.c ****               memcpy(&obc_altitude, &gelen_veri[0], 4);
+ 244:Src/freertos.c ****     		      memcpy(&obc_temperature, &gelen_veri[4], 4);
+ 245:Src/freertos.c ****               break;
+ 246:Src/freertos.c **** 
+ 247:Src/freertos.c ****              case 0x20:
+ 248:Src/freertos.c ****               memcpy(&obc_accX, &gelen_veri[0], 2);
+ 249:Src/freertos.c ****               memcpy(&obc_accY, &gelen_veri[2], 2);
+ 250:Src/freertos.c ****               memcpy(&obc_accZ, &gelen_veri[4], 2);
+ 251:Src/freertos.c ****               break;
+ 252:Src/freertos.c **** 
+ 253:Src/freertos.c **** 
+ 254:Src/freertos.c ****              case 0x30:
+ 255:Src/freertos.c ****               memcpy(&obc_gyrX, &gelen_veri[0], 2);
+ 256:Src/freertos.c ****               memcpy(&obc_gyrY, &gelen_veri[2], 2);
+ 257:Src/freertos.c ****               memcpy(&obc_gyrZ, &gelen_veri[4], 2);
+ 258:Src/freertos.c ****               break;
+ 259:Src/freertos.c ****             }
+ 260:Src/freertos.c ****         }
+ 261:Src/freertos.c ****         
+ 262:Src/freertos.c ****         YRT_Delay(10); 
+ 207              		.loc 1 262 9 view .LVU40
+ 208 0030 0A20     		movs	r0, #10
+ 209 0032 FFF7FEFF 		bl	YRT_Delay
+ 210              	.LVL13:
+ 213:Src/freertos.c ****   {
+ 211              		.loc 1 213 3 discriminator 1 view .LVU41
+ 212              	.L15:
+ 213:Src/freertos.c ****   {
+ 213              		.loc 1 213 3 view .LVU42
+ 218:Src/freertos.c ****         {
+ 214              		.loc 1 218 9 view .LVU43
+ 218:Src/freertos.c ****         {
+ 215              		.loc 1 218 13 is_stmt 0 view .LVU44
+ 216 0036 244B     		ldr	r3, .L17+24
+ 217 0038 1D4A     		ldr	r2, .L17
+ 218 003a 2449     		ldr	r1, .L17+28
+ 219 003c 2448     		ldr	r0, .L17+32
+ 220 003e FFF7FEFF 		bl	YRT_CAN_Receive
+ 221              	.LVL14:
+ 218:Src/freertos.c ****         {
+ 222              		.loc 1 218 12 discriminator 1 view .LVU45
+ 223 0042 0028     		cmp	r0, #0
+ 224 0044 F4D1     		bne	.L7
+ 221:Src/freertos.c **** 
+ 225              		.loc 1 221 13 is_stmt 1 view .LVU46
+ 226 0046 214B     		ldr	r3, .L17+28
+ 227 0048 1B68     		ldr	r3, [r3]
+ 228 004a 402B     		cmp	r3, #64
+ 229 004c E9D0     		beq	.L8
+ 230 004e D9D8     		bhi	.L9
+ 231 0050 202B     		cmp	r3, #32
+ 232 0052 16D0     		beq	.L10
+ 233 0054 302B     		cmp	r3, #48
+ 234 0056 1FD0     		beq	.L11
+ 235 0058 102B     		cmp	r3, #16
+ 236 005a E9D1     		bne	.L7
+ARM GAS  /tmp/ccrqvXuq.s 			page 10
+
+
+ 243:Src/freertos.c ****     		      memcpy(&obc_temperature, &gelen_veri[4], 4);
+ 237              		.loc 1 243 15 view .LVU47
+ 238 005c 144B     		ldr	r3, .L17
+ 239 005e 1968     		ldr	r1, [r3]
+ 240 0060 1C4A     		ldr	r2, .L17+36
+ 241 0062 1160     		str	r1, [r2]
+ 244:Src/freertos.c ****               break;
+ 242              		.loc 1 244 13 view .LVU48
+ 243 0064 5A68     		ldr	r2, [r3, #4]
+ 244 0066 1C4B     		ldr	r3, .L17+40
+ 245 0068 1A60     		str	r2, [r3]
+ 245:Src/freertos.c **** 
+ 246              		.loc 1 245 15 view .LVU49
+ 247 006a E1E7     		b	.L7
+ 248              	.L13:
+ 229:Src/freertos.c ****               memcpy(&bpc_accY, &gelen_veri[2], 2);
+ 249              		.loc 1 229 15 view .LVU50
+ 250 006c 104B     		ldr	r3, .L17
+ 251 006e 1988     		ldrh	r1, [r3]
+ 252 0070 1A4A     		ldr	r2, .L17+44
+ 253 0072 1180     		strh	r1, [r2]	@ movhi
+ 230:Src/freertos.c ****               memcpy(&bpc_accZ, &gelen_veri[4], 2);
+ 254              		.loc 1 230 15 view .LVU51
+ 255 0074 5988     		ldrh	r1, [r3, #2]
+ 256 0076 1A4A     		ldr	r2, .L17+48
+ 257 0078 1180     		strh	r1, [r2]	@ movhi
+ 231:Src/freertos.c ****               break;
+ 258              		.loc 1 231 15 view .LVU52
+ 259 007a 9A88     		ldrh	r2, [r3, #4]
+ 260 007c 194B     		ldr	r3, .L17+52
+ 261 007e 1A80     		strh	r2, [r3]	@ movhi
+ 232:Src/freertos.c **** 
+ 262              		.loc 1 232 15 view .LVU53
+ 263 0080 D6E7     		b	.L7
+ 264              	.L10:
+ 248:Src/freertos.c ****               memcpy(&obc_accY, &gelen_veri[2], 2);
+ 265              		.loc 1 248 15 view .LVU54
+ 266 0082 0B4B     		ldr	r3, .L17
+ 267 0084 1988     		ldrh	r1, [r3]
+ 268 0086 184A     		ldr	r2, .L17+56
+ 269 0088 1180     		strh	r1, [r2]	@ movhi
+ 249:Src/freertos.c ****               memcpy(&obc_accZ, &gelen_veri[4], 2);
+ 270              		.loc 1 249 15 view .LVU55
+ 271 008a 5988     		ldrh	r1, [r3, #2]
+ 272 008c 174A     		ldr	r2, .L17+60
+ 273 008e 1180     		strh	r1, [r2]	@ movhi
+ 250:Src/freertos.c ****               break;
+ 274              		.loc 1 250 15 view .LVU56
+ 275 0090 9A88     		ldrh	r2, [r3, #4]
+ 276 0092 174B     		ldr	r3, .L17+64
+ 277 0094 1A80     		strh	r2, [r3]	@ movhi
+ 251:Src/freertos.c **** 
+ 278              		.loc 1 251 15 view .LVU57
+ 279 0096 CBE7     		b	.L7
+ 280              	.L11:
+ 255:Src/freertos.c ****               memcpy(&obc_gyrY, &gelen_veri[2], 2);
+ 281              		.loc 1 255 15 view .LVU58
+ARM GAS  /tmp/ccrqvXuq.s 			page 11
+
+
+ 282 0098 054B     		ldr	r3, .L17
+ 283 009a 1988     		ldrh	r1, [r3]
+ 284 009c 154A     		ldr	r2, .L17+68
+ 285 009e 1180     		strh	r1, [r2]	@ movhi
+ 256:Src/freertos.c ****               memcpy(&obc_gyrZ, &gelen_veri[4], 2);
+ 286              		.loc 1 256 15 view .LVU59
+ 287 00a0 5988     		ldrh	r1, [r3, #2]
+ 288 00a2 154A     		ldr	r2, .L17+72
+ 289 00a4 1180     		strh	r1, [r2]	@ movhi
+ 257:Src/freertos.c ****               break;
+ 290              		.loc 1 257 15 view .LVU60
+ 291 00a6 9A88     		ldrh	r2, [r3, #4]
+ 292 00a8 144B     		ldr	r3, .L17+76
+ 293 00aa 1A80     		strh	r2, [r3]	@ movhi
+ 258:Src/freertos.c ****             }
+ 294              		.loc 1 258 15 view .LVU61
+ 295 00ac C0E7     		b	.L7
+ 296              	.L18:
+ 297 00ae 00BF     		.align	2
+ 298              	.L17:
+ 299 00b0 00000000 		.word	gelen_veri
+ 300 00b4 00000000 		.word	bpc_gyrX
+ 301 00b8 00000000 		.word	bpc_gyrY
+ 302 00bc 00000000 		.word	bpc_gyrZ
+ 303 00c0 00000000 		.word	bpc_altitude
+ 304 00c4 00000000 		.word	bpc_temperature
+ 305 00c8 00000000 		.word	uzunluk
+ 306 00cc 00000000 		.word	gelen_id
+ 307 00d0 00000000 		.word	myCAN1
+ 308 00d4 00000000 		.word	obc_altitude
+ 309 00d8 00000000 		.word	obc_temperature
+ 310 00dc 00000000 		.word	bpc_accX
+ 311 00e0 00000000 		.word	bpc_accY
+ 312 00e4 00000000 		.word	bpc_accZ
+ 313 00e8 00000000 		.word	obc_accX
+ 314 00ec 00000000 		.word	obc_accY
+ 315 00f0 00000000 		.word	obc_accZ
+ 316 00f4 00000000 		.word	obc_gyrX
+ 317 00f8 00000000 		.word	obc_gyrY
+ 318 00fc 00000000 		.word	obc_gyrZ
+ 319              		.cfi_endproc
+ 320              	.LFE145:
+ 322              		.section	.text.vApplicationGetIdleTaskMemory,"ax",%progbits
+ 323              		.align	1
+ 324              		.global	vApplicationGetIdleTaskMemory
+ 325              		.syntax unified
+ 326              		.thumb
+ 327              		.thumb_func
+ 329              	vApplicationGetIdleTaskMemory:
+ 330              	.LVL15:
+ 331              	.LFB142:
+  95:Src/freertos.c ****   *ppxIdleTaskTCBBuffer = &xIdleTaskTCBBuffer;
+ 332              		.loc 1 95 1 view -0
+ 333              		.cfi_startproc
+ 334              		@ args = 0, pretend = 0, frame = 0
+ 335              		@ frame_needed = 0, uses_anonymous_args = 0
+ 336              		@ link register save eliminated.
+ARM GAS  /tmp/ccrqvXuq.s 			page 12
+
+
+  96:Src/freertos.c ****   *ppxIdleTaskStackBuffer = &xIdleStack[0];
+ 337              		.loc 1 96 3 view .LVU63
+  96:Src/freertos.c ****   *ppxIdleTaskStackBuffer = &xIdleStack[0];
+ 338              		.loc 1 96 25 is_stmt 0 view .LVU64
+ 339 0000 034B     		ldr	r3, .L20
+ 340 0002 0360     		str	r3, [r0]
+  97:Src/freertos.c ****   *pulIdleTaskStackSize = configMINIMAL_STACK_SIZE;
+ 341              		.loc 1 97 3 is_stmt 1 view .LVU65
+  97:Src/freertos.c ****   *pulIdleTaskStackSize = configMINIMAL_STACK_SIZE;
+ 342              		.loc 1 97 27 is_stmt 0 view .LVU66
+ 343 0004 034B     		ldr	r3, .L20+4
+ 344 0006 0B60     		str	r3, [r1]
+  98:Src/freertos.c ****   /* place for user code */
+ 345              		.loc 1 98 3 is_stmt 1 view .LVU67
+  98:Src/freertos.c ****   /* place for user code */
+ 346              		.loc 1 98 25 is_stmt 0 view .LVU68
+ 347 0008 8023     		movs	r3, #128
+ 348 000a 1360     		str	r3, [r2]
+ 100:Src/freertos.c **** /* USER CODE END GET_IDLE_TASK_MEMORY */
+ 349              		.loc 1 100 1 view .LVU69
+ 350 000c 7047     		bx	lr
+ 351              	.L21:
+ 352 000e 00BF     		.align	2
+ 353              	.L20:
+ 354 0010 00000000 		.word	xIdleTaskTCBBuffer
+ 355 0014 00000000 		.word	xIdleStack
+ 356              		.cfi_endproc
+ 357              	.LFE142:
+ 359              		.section	.text.MX_FREERTOS_Init,"ax",%progbits
+ 360              		.align	1
+ 361              		.global	MX_FREERTOS_Init
+ 362              		.syntax unified
+ 363              		.thumb
+ 364              		.thumb_func
+ 366              	MX_FREERTOS_Init:
+ 367              	.LFB143:
+ 108:Src/freertos.c ****   /* USER CODE BEGIN Init */
+ 368              		.loc 1 108 29 is_stmt 1 view -0
+ 369              		.cfi_startproc
+ 370              		@ args = 0, pretend = 0, frame = 56
+ 371              		@ frame_needed = 0, uses_anonymous_args = 0
+ 372 0000 00B5     		push	{lr}
+ 373              	.LCFI3:
+ 374              		.cfi_def_cfa_offset 4
+ 375              		.cfi_offset 14, -4
+ 376 0002 8FB0     		sub	sp, sp, #60
+ 377              	.LCFI4:
+ 378              		.cfi_def_cfa_offset 64
+ 115:Src/freertos.c ****   /* USER CODE END RTOS_MUTEX */
+ 379              		.loc 1 115 3 view .LVU71
+ 115:Src/freertos.c ****   /* USER CODE END RTOS_MUTEX */
+ 380              		.loc 1 115 36 is_stmt 0 view .LVU72
+ 381 0004 0022     		movs	r2, #0
+ 382 0006 2421     		movs	r1, #36
+ 383 0008 0A20     		movs	r0, #10
+ 384 000a FFF7FEFF 		bl	xQueueGenericCreate
+ 385              	.LVL16:
+ARM GAS  /tmp/ccrqvXuq.s 			page 13
+
+
+ 115:Src/freertos.c ****   /* USER CODE END RTOS_MUTEX */
+ 386              		.loc 1 115 20 discriminator 1 view .LVU73
+ 387 000e 144B     		ldr	r3, .L24
+ 388 0010 1860     		str	r0, [r3]
+ 132:Src/freertos.c ****   defaultTaskHandle = osThreadCreate(osThread(defaultTask), NULL);
+ 389              		.loc 1 132 3 is_stmt 1 view .LVU74
+ 390 0012 0DF11C0C 		add	ip, sp, #28
+ 391 0016 DFF850E0 		ldr	lr, .L24+8
+ 392 001a BEE80F00 		ldmia	lr!, {r0, r1, r2, r3}
+ 393 001e ACE80F00 		stmia	ip!, {r0, r1, r2, r3}
+ 394 0022 9EE80700 		ldm	lr, {r0, r1, r2}
+ 395 0026 8CE80700 		stm	ip, {r0, r1, r2}
+ 133:Src/freertos.c **** 
+ 396              		.loc 1 133 3 view .LVU75
+ 133:Src/freertos.c **** 
+ 397              		.loc 1 133 23 is_stmt 0 view .LVU76
+ 398 002a 0021     		movs	r1, #0
+ 399 002c 07A8     		add	r0, sp, #28
+ 400 002e FFF7FEFF 		bl	osThreadCreate
+ 401              	.LVL17:
+ 133:Src/freertos.c **** 
+ 402              		.loc 1 133 21 discriminator 1 view .LVU77
+ 403 0032 0C4B     		ldr	r3, .L24+4
+ 404 0034 1860     		str	r0, [r3]
+ 136:Src/freertos.c ****   TaskGPSHandle = osThreadCreate(osThread(TaskGPS), NULL);
+ 405              		.loc 1 136 3 is_stmt 1 view .LVU78
+ 406 0036 EE46     		mov	lr, sp
+ 407 0038 0B4B     		ldr	r3, .L24+8
+ 408 003a 03F11C0C 		add	ip, r3, #28
+ 409 003e BCE80F00 		ldmia	ip!, {r0, r1, r2, r3}
+ 410 0042 AEE80F00 		stmia	lr!, {r0, r1, r2, r3}
+ 411 0046 9CE80700 		ldm	ip, {r0, r1, r2}
+ 412 004a 8EE80700 		stm	lr, {r0, r1, r2}
+ 137:Src/freertos.c **** 
+ 413              		.loc 1 137 3 view .LVU79
+ 137:Src/freertos.c **** 
+ 414              		.loc 1 137 19 is_stmt 0 view .LVU80
+ 415 004e 0021     		movs	r1, #0
+ 416 0050 6846     		mov	r0, sp
+ 417 0052 FFF7FEFF 		bl	osThreadCreate
+ 418              	.LVL18:
+ 137:Src/freertos.c **** 
+ 419              		.loc 1 137 17 discriminator 1 view .LVU81
+ 420 0056 054B     		ldr	r3, .L24+12
+ 421 0058 1860     		str	r0, [r3]
+ 143:Src/freertos.c **** 
+ 422              		.loc 1 143 1 view .LVU82
+ 423 005a 0FB0     		add	sp, sp, #60
+ 424              	.LCFI5:
+ 425              		.cfi_def_cfa_offset 4
+ 426              		@ sp needed
+ 427 005c 00BD     		pop	{pc}
+ 428              	.L25:
+ 429 005e 00BF     		.align	2
+ 430              	.L24:
+ 431 0060 00000000 		.word	canRxQueueHandle
+ 432 0064 00000000 		.word	defaultTaskHandle
+ARM GAS  /tmp/ccrqvXuq.s 			page 14
+
+
+ 433 0068 00000000 		.word	.LANCHOR0
+ 434 006c 00000000 		.word	TaskGPSHandle
+ 435              		.cfi_endproc
+ 436              	.LFE143:
+ 438              		.section	.rodata.str1.4,"aMS",%progbits,1
+ 439              		.align	2
+ 440              	.LC2:
+ 441 0000 5461736B 		.ascii	"TaskGPS\000"
+ 441      47505300 
+ 442              		.align	2
+ 443              	.LC0:
+ 444 0008 64656661 		.ascii	"defaultTask\000"
+ 444      756C7454 
+ 444      61736B00 
+ 445              		.section	.bss.xIdleStack,"aw",%nobits
+ 446              		.align	2
+ 449              	xIdleStack:
+ 450 0000 00000000 		.space	512
+ 450      00000000 
+ 450      00000000 
+ 450      00000000 
+ 450      00000000 
+ 451              		.section	.bss.xIdleTaskTCBBuffer,"aw",%nobits
+ 452              		.align	2
+ 455              	xIdleTaskTCBBuffer:
+ 456 0000 00000000 		.space	84
+ 456      00000000 
+ 456      00000000 
+ 456      00000000 
+ 456      00000000 
+ 457              		.global	TaskGPSHandle
+ 458              		.section	.bss.TaskGPSHandle,"aw",%nobits
+ 459              		.align	2
+ 462              	TaskGPSHandle:
+ 463 0000 00000000 		.space	4
+ 464              		.global	defaultTaskHandle
+ 465              		.section	.bss.defaultTaskHandle,"aw",%nobits
+ 466              		.align	2
+ 469              	defaultTaskHandle:
+ 470 0000 00000000 		.space	4
+ 471              		.section	.bss.telemetri_paketi,"aw",%nobits
+ 472              		.align	2
+ 475              	telemetri_paketi:
+ 476 0000 00000000 		.space	128
+ 476      00000000 
+ 476      00000000 
+ 476      00000000 
+ 476      00000000 
+ 477              		.global	obc_gyrZ
+ 478              		.section	.bss.obc_gyrZ,"aw",%nobits
+ 479              		.align	1
+ 482              	obc_gyrZ:
+ 483 0000 0000     		.space	2
+ 484              		.global	obc_gyrY
+ 485              		.section	.bss.obc_gyrY,"aw",%nobits
+ 486              		.align	1
+ 489              	obc_gyrY:
+ARM GAS  /tmp/ccrqvXuq.s 			page 15
+
+
+ 490 0000 0000     		.space	2
+ 491              		.global	obc_gyrX
+ 492              		.section	.bss.obc_gyrX,"aw",%nobits
+ 493              		.align	1
+ 496              	obc_gyrX:
+ 497 0000 0000     		.space	2
+ 498              		.global	obc_accZ
+ 499              		.section	.bss.obc_accZ,"aw",%nobits
+ 500              		.align	1
+ 503              	obc_accZ:
+ 504 0000 0000     		.space	2
+ 505              		.global	obc_accY
+ 506              		.section	.bss.obc_accY,"aw",%nobits
+ 507              		.align	1
+ 510              	obc_accY:
+ 511 0000 0000     		.space	2
+ 512              		.global	obc_accX
+ 513              		.section	.bss.obc_accX,"aw",%nobits
+ 514              		.align	1
+ 517              	obc_accX:
+ 518 0000 0000     		.space	2
+ 519              		.global	obc_temperature
+ 520              		.section	.bss.obc_temperature,"aw",%nobits
+ 521              		.align	2
+ 524              	obc_temperature:
+ 525 0000 00000000 		.space	4
+ 526              		.global	obc_altitude
+ 527              		.section	.bss.obc_altitude,"aw",%nobits
+ 528              		.align	2
+ 531              	obc_altitude:
+ 532 0000 00000000 		.space	4
+ 533              		.global	bpc_gyrZ
+ 534              		.section	.bss.bpc_gyrZ,"aw",%nobits
+ 535              		.align	1
+ 538              	bpc_gyrZ:
+ 539 0000 0000     		.space	2
+ 540              		.global	bpc_gyrY
+ 541              		.section	.bss.bpc_gyrY,"aw",%nobits
+ 542              		.align	1
+ 545              	bpc_gyrY:
+ 546 0000 0000     		.space	2
+ 547              		.global	bpc_gyrX
+ 548              		.section	.bss.bpc_gyrX,"aw",%nobits
+ 549              		.align	1
+ 552              	bpc_gyrX:
+ 553 0000 0000     		.space	2
+ 554              		.global	bpc_accZ
+ 555              		.section	.bss.bpc_accZ,"aw",%nobits
+ 556              		.align	1
+ 559              	bpc_accZ:
+ 560 0000 0000     		.space	2
+ 561              		.global	bpc_accY
+ 562              		.section	.bss.bpc_accY,"aw",%nobits
+ 563              		.align	1
+ 566              	bpc_accY:
+ 567 0000 0000     		.space	2
+ 568              		.global	bpc_accX
+ARM GAS  /tmp/ccrqvXuq.s 			page 16
+
+
+ 569              		.section	.bss.bpc_accX,"aw",%nobits
+ 570              		.align	1
+ 573              	bpc_accX:
+ 574 0000 0000     		.space	2
+ 575              		.global	bpc_temperature
+ 576              		.section	.bss.bpc_temperature,"aw",%nobits
+ 577              		.align	2
+ 580              	bpc_temperature:
+ 581 0000 00000000 		.space	4
+ 582              		.global	bpc_altitude
+ 583              		.section	.bss.bpc_altitude,"aw",%nobits
+ 584              		.align	2
+ 587              	bpc_altitude:
+ 588 0000 00000000 		.space	4
+ 589              		.global	canRxQueueHandle
+ 590              		.section	.bss.canRxQueueHandle,"aw",%nobits
+ 591              		.align	2
+ 594              	canRxQueueHandle:
+ 595 0000 00000000 		.space	4
+ 596              		.global	uzunluk
+ 597              		.section	.bss.uzunluk,"aw",%nobits
+ 598              		.align	1
+ 601              	uzunluk:
+ 602 0000 0000     		.space	2
+ 603              		.global	gelen_veri
+ 604              		.section	.bss.gelen_veri,"aw",%nobits
+ 605              		.align	2
+ 608              	gelen_veri:
+ 609 0000 00000000 		.space	8
+ 609      00000000 
+ 610              		.global	gelen_id
+ 611              		.section	.bss.gelen_id,"aw",%nobits
+ 612              		.align	2
+ 615              	gelen_id:
+ 616 0000 00000000 		.space	4
+ 617              		.global	global_gps_data
+ 618              		.section	.bss.global_gps_data,"aw",%nobits
+ 619              		.align	2
+ 622              	global_gps_data:
+ 623 0000 00000000 		.space	20
+ 623      00000000 
+ 623      00000000 
+ 623      00000000 
+ 623      00000000 
+ 624              		.global	myCAN1
+ 625              		.section	.bss.myCAN1,"aw",%nobits
+ 626              		.align	2
+ 629              	myCAN1:
+ 630 0000 00000000 		.space	8
+ 630      00000000 
+ 631              		.section	.rodata
+ 632              		.align	2
+ 633              		.set	.LANCHOR0,. + 0
+ 634              	.LC6:
+ 635 0000 08000000 		.word	.LC0
+ 636 0004 00000000 		.word	StartDefaultTask
+ 637 0008 0100     		.short	1
+ARM GAS  /tmp/ccrqvXuq.s 			page 17
+
+
+ 638 000a 0000     		.space	2
+ 639 000c 00000000 		.word	0
+ 640 0010 00020000 		.word	512
+ 641 0014 00000000 		.word	0
+ 642 0018 00000000 		.word	0
+ 643              	.LC7:
+ 644 001c 00000000 		.word	.LC2
+ 645 0020 00000000 		.word	StartTaskGPS
+ 646 0024 0000     		.short	0
+ 647 0026 0000     		.space	2
+ 648 0028 00000000 		.word	0
+ 649 002c 00020000 		.word	512
+ 650 0030 00000000 		.word	0
+ 651 0034 00000000 		.word	0
+ 652              		.text
+ 653              	.Letext0:
+ 654              		.file 2 "/usr/arm-none-eabi/include/machine/_default_types.h"
+ 655              		.file 3 "/usr/arm-none-eabi/include/sys/_stdint.h"
+ 656              		.file 4 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h"
+ 657              		.file 5 "Middlewares/Third_Party/FreeRTOS/Source/include/FreeRTOS.h"
+ 658              		.file 6 "Middlewares/Third_Party/FreeRTOS/Source/include/task.h"
+ 659              		.file 7 "Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f446xx.h"
+ 660              		.file 8 "Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f4xx.h"
+ 661              		.file 9 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_can.h"
+ 662              		.file 10 "Middlewares/Third_Party/FreeRTOS/Source/include/queue.h"
+ 663              		.file 11 "Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.h"
+ 664              		.file 12 "Inc/yrt_api.h"
+ 665              		.file 13 "/usr/arm-none-eabi/include/stdio.h"
+ARM GAS  /tmp/ccrqvXuq.s 			page 18
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 freertos.c
+     /tmp/ccrqvXuq.s:21     .rodata.StartDefaultTask.str1.4:00000000 $d
+     /tmp/ccrqvXuq.s:29     .text.StartDefaultTask:00000000 $t
+     /tmp/ccrqvXuq.s:35     .text.StartDefaultTask:00000000 StartDefaultTask
+     /tmp/ccrqvXuq.s:141    .text.StartDefaultTask:0000009c $d
+     /tmp/ccrqvXuq.s:622    .bss.global_gps_data:00000000 global_gps_data
+     /tmp/ccrqvXuq.s:573    .bss.bpc_accX:00000000 bpc_accX
+     /tmp/ccrqvXuq.s:587    .bss.bpc_altitude:00000000 bpc_altitude
+     /tmp/ccrqvXuq.s:475    .bss.telemetri_paketi:00000000 telemetri_paketi
+     /tmp/ccrqvXuq.s:152    .text.StartTaskGPS:00000000 $t
+     /tmp/ccrqvXuq.s:158    .text.StartTaskGPS:00000000 StartTaskGPS
+     /tmp/ccrqvXuq.s:299    .text.StartTaskGPS:000000b0 $d
+     /tmp/ccrqvXuq.s:608    .bss.gelen_veri:00000000 gelen_veri
+     /tmp/ccrqvXuq.s:552    .bss.bpc_gyrX:00000000 bpc_gyrX
+     /tmp/ccrqvXuq.s:545    .bss.bpc_gyrY:00000000 bpc_gyrY
+     /tmp/ccrqvXuq.s:538    .bss.bpc_gyrZ:00000000 bpc_gyrZ
+     /tmp/ccrqvXuq.s:580    .bss.bpc_temperature:00000000 bpc_temperature
+     /tmp/ccrqvXuq.s:601    .bss.uzunluk:00000000 uzunluk
+     /tmp/ccrqvXuq.s:615    .bss.gelen_id:00000000 gelen_id
+     /tmp/ccrqvXuq.s:629    .bss.myCAN1:00000000 myCAN1
+     /tmp/ccrqvXuq.s:531    .bss.obc_altitude:00000000 obc_altitude
+     /tmp/ccrqvXuq.s:524    .bss.obc_temperature:00000000 obc_temperature
+     /tmp/ccrqvXuq.s:566    .bss.bpc_accY:00000000 bpc_accY
+     /tmp/ccrqvXuq.s:559    .bss.bpc_accZ:00000000 bpc_accZ
+     /tmp/ccrqvXuq.s:517    .bss.obc_accX:00000000 obc_accX
+     /tmp/ccrqvXuq.s:510    .bss.obc_accY:00000000 obc_accY
+     /tmp/ccrqvXuq.s:503    .bss.obc_accZ:00000000 obc_accZ
+     /tmp/ccrqvXuq.s:496    .bss.obc_gyrX:00000000 obc_gyrX
+     /tmp/ccrqvXuq.s:489    .bss.obc_gyrY:00000000 obc_gyrY
+     /tmp/ccrqvXuq.s:482    .bss.obc_gyrZ:00000000 obc_gyrZ
+     /tmp/ccrqvXuq.s:323    .text.vApplicationGetIdleTaskMemory:00000000 $t
+     /tmp/ccrqvXuq.s:329    .text.vApplicationGetIdleTaskMemory:00000000 vApplicationGetIdleTaskMemory
+     /tmp/ccrqvXuq.s:354    .text.vApplicationGetIdleTaskMemory:00000010 $d
+     /tmp/ccrqvXuq.s:455    .bss.xIdleTaskTCBBuffer:00000000 xIdleTaskTCBBuffer
+     /tmp/ccrqvXuq.s:449    .bss.xIdleStack:00000000 xIdleStack
+     /tmp/ccrqvXuq.s:360    .text.MX_FREERTOS_Init:00000000 $t
+     /tmp/ccrqvXuq.s:366    .text.MX_FREERTOS_Init:00000000 MX_FREERTOS_Init
+     /tmp/ccrqvXuq.s:431    .text.MX_FREERTOS_Init:00000060 $d
+     /tmp/ccrqvXuq.s:594    .bss.canRxQueueHandle:00000000 canRxQueueHandle
+     /tmp/ccrqvXuq.s:469    .bss.defaultTaskHandle:00000000 defaultTaskHandle
+     /tmp/ccrqvXuq.s:462    .bss.TaskGPSHandle:00000000 TaskGPSHandle
+     /tmp/ccrqvXuq.s:439    .rodata.str1.4:00000000 $d
+     /tmp/ccrqvXuq.s:446    .bss.xIdleStack:00000000 $d
+     /tmp/ccrqvXuq.s:452    .bss.xIdleTaskTCBBuffer:00000000 $d
+     /tmp/ccrqvXuq.s:459    .bss.TaskGPSHandle:00000000 $d
+     /tmp/ccrqvXuq.s:466    .bss.defaultTaskHandle:00000000 $d
+     /tmp/ccrqvXuq.s:472    .bss.telemetri_paketi:00000000 $d
+     /tmp/ccrqvXuq.s:479    .bss.obc_gyrZ:00000000 $d
+     /tmp/ccrqvXuq.s:486    .bss.obc_gyrY:00000000 $d
+     /tmp/ccrqvXuq.s:493    .bss.obc_gyrX:00000000 $d
+     /tmp/ccrqvXuq.s:500    .bss.obc_accZ:00000000 $d
+     /tmp/ccrqvXuq.s:507    .bss.obc_accY:00000000 $d
+     /tmp/ccrqvXuq.s:514    .bss.obc_accX:00000000 $d
+     /tmp/ccrqvXuq.s:521    .bss.obc_temperature:00000000 $d
+     /tmp/ccrqvXuq.s:528    .bss.obc_altitude:00000000 $d
+     /tmp/ccrqvXuq.s:535    .bss.bpc_gyrZ:00000000 $d
+ARM GAS  /tmp/ccrqvXuq.s 			page 19
+
+
+     /tmp/ccrqvXuq.s:542    .bss.bpc_gyrY:00000000 $d
+     /tmp/ccrqvXuq.s:549    .bss.bpc_gyrX:00000000 $d
+     /tmp/ccrqvXuq.s:556    .bss.bpc_accZ:00000000 $d
+     /tmp/ccrqvXuq.s:563    .bss.bpc_accY:00000000 $d
+     /tmp/ccrqvXuq.s:570    .bss.bpc_accX:00000000 $d
+     /tmp/ccrqvXuq.s:577    .bss.bpc_temperature:00000000 $d
+     /tmp/ccrqvXuq.s:584    .bss.bpc_altitude:00000000 $d
+     /tmp/ccrqvXuq.s:591    .bss.canRxQueueHandle:00000000 $d
+     /tmp/ccrqvXuq.s:598    .bss.uzunluk:00000000 $d
+     /tmp/ccrqvXuq.s:605    .bss.gelen_veri:00000000 $d
+     /tmp/ccrqvXuq.s:612    .bss.gelen_id:00000000 $d
+     /tmp/ccrqvXuq.s:619    .bss.global_gps_data:00000000 $d
+     /tmp/ccrqvXuq.s:626    .bss.myCAN1:00000000 $d
+     /tmp/ccrqvXuq.s:632    .rodata:00000000 $d
+
+UNDEFINED SYMBOLS
+YRT_GPS_Read
+YRT_Delay
+snprintf
+YRT_CAN_Receive
+xQueueGenericCreate
+osThreadCreate
